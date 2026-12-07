@@ -12,8 +12,9 @@ import {afterTaxFromText, floatFromText, uwPretaxFromText, eqGainsFromText} from
 import {extractRetailKpis, storesFromFacts} from './retail.js';
 import {naicFor, tokens} from './naic.js';
 import {rng} from './quality.js';
+import {parse13} from './owners.js';
 // Bump when parsing changes, so copies saved on a device are re-read from the (fast) server store.
-export const PARSER = 73;
+export const PARSER = 74;
 import {parseChart} from './yahoo.js';
 import {parseStooq, parseNasdaq, parseTreasury, parseFred, parseFx, parseFilingIndex, pickExhibits, materialKind} from './sources.js';
 
@@ -428,6 +429,19 @@ export async function loadDeep(co, {fresh = false, prev = null, onStep} = {}) {
     out.insider = {v: 2, byAcc, txs, filings: picks.length, read: Object.keys(byAcc).length, from: picks.length ? picks[picks.length - 1].date : null, all: r.filter(f => f.form === '4').length};
     onStep?.(out);
   }
+  // Holders of 5% or more: the structured Schedule 13D and 13G filings naming the company as issuer (owners.js)
+  if (r) {
+    const picks = r.filter(f => /^SCHEDULE 13[DG](\/A)?$/.test(f.form)).slice(0, 60);
+    const seen = old.owners?.v === 1 ? Object.fromEntries((old.owners.filings || []).map(f => [f.acc, f])) : {};
+    const filings = (await Promise.all(picks.map(async f => {
+      if (seen[f.acc] && !fresh) return seen[f.acc];
+      const doc = f.doc.replace(/^xslSCHEDULE_13[DG]_X\d+\//i, '');
+      if (!/\.xml$/i.test(doc)) return null;
+      try { return {acc: f.acc, date: f.date, doc: f.doc, p: parse13(await getDoc(cik, f.acc, doc, false))}; } catch { return null; }
+    }))).filter(Boolean);
+    out.owners = {v: 1, filings, all: r.filter(f => /^(SC 13[DG]|SCHEDULE 13[DG])(\/A)?$/.test(f.form)).length};
+    onStep?.(out);
+  }
   // Management pay: the latest proxy (pay versus performance is tagged; the pay ratio is read from the text)
   const px = r?.find(f => f.form === 'DEF 14A' && /\.htm/i.test(f.doc));
   if (px) {
@@ -645,7 +659,7 @@ export async function loadCompany(sym, {fresh = false} = {}) {
     }
   }
   const sic = subs?.sic || null;
-  const recentForms = recent ? recent.form.map((form, i) => /^(4|8-K|10-K|10-KT|10-Q|20-F|40-F|DEF 14A)$/.test(form) ? {form, date: recent.filingDate[i], acc: recent.accessionNumber[i], doc: recent.primaryDocument[i], period: recent.reportDate[i],
+  const recentForms = recent ? recent.form.map((form, i) => /^(4|8-K|10-K|10-KT|10-Q|20-F|40-F|DEF 14A|SCHEDULE 13[DG](\/A)?)$/.test(form) ? {form, date: recent.filingDate[i], acc: recent.accessionNumber[i], doc: recent.primaryDocument[i], period: recent.reportDate[i],
     ...(form === '8-K' ? {items: recent.items?.[i] || '', desc: recent.primaryDocDescription?.[i] || ''} : {})} : null).filter(Boolean) : null;
   const type = companyType(sic, stm?.data || {});
   // Business development companies usually carry no SEC industry code; their N-2 shelf and N-54A election give them away.

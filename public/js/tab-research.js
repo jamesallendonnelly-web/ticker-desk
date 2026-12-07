@@ -3,6 +3,7 @@ import {researchLock} from './data.js';
 import {periodTable} from './ptable.js';
 import {signed, f0, f2, short, fmt, dateFmt} from './fmt.js';
 import {ago, esc, num} from './ui.js';
+import {holders} from './owners.js';
 
 // ---------- Your research: what your Stock Research Drive folder says about this company ----------
 const driveUrl = u => typeof u === 'string' && /^https:\/\/(docs|drive)\.google\.com\/[^\s"'<>]*$/.test(u) ? u : null;
@@ -108,3 +109,28 @@ export function eventsSection({co, deep}) {
     ${ir.length ? `<h3>Investor days, conferences and other materials</h3><ul class="evl">${ir.map(r => `<li><div class="eh"><b>${dateFmt(r.date)}</b>${r.docs.slice(0, 3).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}</div></li>`).join('')}</ul>` : ''}
     <p class="note">Each results release's outlook is read for guided figures and compared with the one before. Guided figures said on earnings calls are read from the call transcripts saved each day (numbers only; the transcripts aren't shown here) and marked T; investor days and conferences come in through the slides companies file (8-K item 7.01) and your own call notes in the research file.</p></section>`;
 }
+
+// ---------- Holders of 5% or more: Schedule 13D and 13G (owners.js) ----------
+const KIND = {active: ['13D', 'may act to influence the company'], institution: ['13G', 'institution, passive'], passive: ['13G', 'passive'], 'pre-listing': ['13G', 'held since before the listing']};
+const secUrl = (cik, f) => `https://www.sec.gov/Archives/edgar/data/${+cik}/${f.acc.replace(/-/g, '')}/${f.doc}`;
+export function ownersSection({co, deep}) {
+  const o = deep.owners, cik = co.entry?.cik;
+  if (!o || !cik) return '';
+  const rows = holders(o.filings, cik);
+  // stakes the company itself reported in others (Amazon in Agility Robotics)
+  const out = (o.filings || []).filter(f => f.p && f.p.issuerCik !== +cik && f.p.filerCik === +cik);
+  const lastOut = [...new Map(out.sort((a, b) => b.date.localeCompare(a.date)).map(f => [f.p.issuerCik, f])).values()];
+  if (!rows.length && !lastOut.length) return o.all ? `<section id="own"><h2>Holders of 5% or more</h2><p class="note">${o.all} Schedule 13D and 13G filings name ${esc(co.sym)}, all in the text format used before December 2024, which isn't read here; they're on EDGAR.</p></section>` : '';
+  const pct = v => num(v) ? f2.format(v).replace(/\.?0+$/, '') + '%' : '—';
+  const chg = r => num(r.chg) && Math.abs(r.chg) >= 0.05 ? ` <span class="s${r.chg < 0 ? ' neg' : ''}">${r.chg > 0 ? '+' : '−'}${f2.format(Math.abs(r.chg)).replace(/\.?0+$/, '')} pts</span>` : '';
+  const tr = r => { const [f, k] = KIND[r.kind]; return `<tr${r.exit ? ' class="ind"' : ''}><th scope="row" class="lft">${esc(r.name)}${r.others ? ` <span class="s">and ${r.others} related filer${r.others > 1 ? 's' : ''}, one group</span>` : ''}</th>
+    <td>${pct(r.pct)}${chg(r)}</td><td>${num(r.shares) ? fmt.shm(r.shares) : '—'}</td><td>${f} <span class="s">${esc(k)}</span></td><td>${dateFmt(r.event)}</td><td><a href="${esc(secUrl(cik, r))}" target="_blank" rel="noopener">${esc(r.form.replace('SCHEDULE ', ''))}</a> <span class="s">${dateFmt(r.date)}</span></td></tr>`; };
+  const live = rows.filter(r => !r.exit), gone = rows.filter(r => r.exit);
+  const head = '<thead><tr><th scope="col" class="corner lft">Holder</th><th scope="col">Stake</th><th scope="col">Shares</th><th scope="col">Form</th><th scope="col">As of</th><th scope="col">Latest filing</th></tr></thead>';
+  const nOld = Math.max(0, (o.all || 0) - (o.filings || []).length);
+  return `<section id="own"><h2>Holders of 5% or more</h2>
+    ${rows.length ? `<div class="tw"><table class="gtab">${head}<tbody>${live.map(tr).join('')}${gone.length ? `<tr class="sub"><th scope="row" class="lft" colspan="6">Now under 5%</th></tr>${gone.map(tr).join('')}` : ''}</tbody></table></div>` : ''}
+    ${lastOut.length ? `<h3>Stakes ${esc(co.sym)} has reported in other companies</h3><ul class="plain">${lastOut.map(f => { const p = f.p.people[0]; return `<li><a href="${esc(secUrl(cik, f))}" target="_blank" rel="noopener">${esc(f.p.form.replace('SCHEDULE ', ''))}</a> on ${esc(issuerName(f))}: ${pct(p.pct)}${num(p.shares) ? `, ${fmt.shm(p.shares)} shares` : ''}, as of ${dateFmt(f.p.event || f.date)}</li>`; }).join('')}</ul>` : ''}
+    <p class="note">From each holder's latest Schedule 13D or 13G naming ${esc(co.sym)} as the issuer, with the change on that holder's previous one. A 13D is filed by a holder who may act to influence the company (an activist, a founder, a controlling group); a 13G by a passive one. A group's members each report the group's whole stake, so it shows once. The stake is the filing's percent of the class (${esc(rows[0]?.cls || 'common stock')}) on its event date; holders under 5% have to say so, which is how an exit shows.${nOld ? ` ${nOld} older filing${nOld > 1 ? 's' : ''} in the text format used before December 2024 aren't read here; they're on EDGAR.` : ''}</p></section>`;
+}
+const issuerName = f => f.p.issuer || 'another company';
