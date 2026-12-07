@@ -833,6 +833,7 @@ function keyFinancials(co, m, ym, cur) {
   const R = co.financial ? [
     ['Revenue', k => G('bankRevenue', k) ?? G('revenue', k), 'm', 'growth', k => G('revenueYoY', k), 'p'],
     ['Net income to common', k => G('netIncome', k), 'm'], ['Diluted EPS', k => G('eps', k), 's', 'growth', k => G('epsYoY', k), 'p'],
+    ...(m.lines.opEarnings ? [['Operating earnings', k => G('opEarnings', k), 'm', 'per share', k => div(G('opEarnings', k), G('sharesDiluted', k) ?? div(G('netIncome', k), G('eps', k))), 's']] : []),
     ['ROE', k => G('roe', k), 'p', 'ROTCE', k => G('rotce', k), 'p'], ['Book value / share', k => G('bvps', k), 's', 'tangible', k => G('tbvps', k), 's']]
     : [
     ['Revenue', k => G('revenue', k), 'm', 'growth', k => G('revenueYoY', k), 'p'],
