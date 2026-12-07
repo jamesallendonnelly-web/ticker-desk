@@ -100,7 +100,7 @@ Parser fixes already known (from running the checks on 30 saved pages, 23 had at
 - **Left as flagged, because they're real**: operating margins out of range at CRON (tiny early revenue, write-downs)
   and NRP (equity income above revenue), CRON revenue FY16 to FY17.
 - **Gross profit, EBIT above gross profit, balance sheet not balancing**: trace tag choices per company.
-- **Stale built pages** after a parser bump (AMZN, KSS, YOU): rebuild every page when PARSER changes. Done Dec 7 2026: a push that changes PARSER starts the build, which rebuilds every page from an older parser.
+- **Stale built pages** after a parser bump (AMZN, KSS, YOU): rebuild every page when PARSER changes. Done Dec 7 2026: a push that changes data.js starts the build, which rebuilds every page from an older parser (any data.js push, so a bump whose own run was replaced by a newer push still rebuilds).
 
 Also from the $0 plan:
 - **Click-through to source**: every cell records the tag and filing (accession) that filled it; tap a number to
