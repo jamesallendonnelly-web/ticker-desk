@@ -20,6 +20,7 @@ import {COMMODITY, commodityView} from './commodity.js';
 import {marketHistory, kpiMarket} from './markethist.js';
 import {segmentView, breakdownView, tieGaps, segModel, shortName, isTie, revenueConcept, cleanLabel, flatSegments} from './segments.js';
 import {MINUS, signed, f0, f1, f2, big, short, fmt, setCoUnit, dateFmt} from './fmt.js';
+import {AT_LABELS, OP_KEYS} from './brk.js';
 import {stmPrice, computeCtx, FC_TYPES, latestCet1, latestOutlook, segsOf, pxSameCur} from './compute.js';
 import {forecast, extend, guideTargets, kpiSeries, oneOffSeries, DRIVERS, drvFor, SRC as SRC_NAME} from './forecast.js';
 
@@ -298,6 +299,7 @@ function sectionsOf(ctx) {
     S('financials', [m && (co.financial ? ['roe', 'ROE'] : ['roic', 'ROIC'])], () => m ? (co.financial ? roeSection(m) : roicSection(m)) : ''),
     S('financials', [['cap', 'Capital']], () => capSection(ctx) || ''),
     S('valuation', [['val', 'Value']], () => valueSection(ctx)),
+    S('valuation', [ctx.brk && ['brk', 'Value review']], () => ctx.brk ? brkSection(ctx) : ''),
     S('valuation', [m && ['mdl', 'Model']], () => m ? modelSection(ctx) : ''),
     S('valuation', [bridgeOf(ctxB(co, mv)) && ['bridge', 'EPS bridge']], () => bridgeSection(ctx)),
     S('valuation', [m && !co.financial && ['dcf', 'DCF']], () => m && !co.financial ? '<section id="dcf"><h2>DCF</h2><div id="dcfbox"></div></section>'
@@ -847,6 +849,27 @@ function keyFinancials(co, m, ym, cur) {
     const two = v2.some(num);
     return `<tr><th scope="row">${esc(l)}${two ? `<span class="s">${tipd(esc(l2), tip2)}</span>` : ''}</th>${vals.map((x, i) => `<td class="${ym.cols[i].est ? 'est' : ''}${negCls(x)}">${num(x) ? F[u](x) : '—'}${two ? `<span class="s${negCls(v2[i])}">${num(v2[i]) ? F[u2](v2[i]) : '—'}</span>` : ''}</td>`).join('')}</tr>`; }).join('');
   return rows ? `<section id="kf"><h2>Key financials</h2><div class="tw"><table class="gtab kf"><thead><tr><th class="corner lft" scope="col">${esc(cur)}</th>${ym.cols.map(c => `<th scope="col"${c.est ? ' class="est"' : ''}>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${ym.cal ? '' : `<p class="note">Fiscal years end ${esc(new Date(ym.end + 'T00:00:00Z').toLocaleString('en-US', {month: 'long', timeZone: 'UTC'}))}.</p>`}</section>` : '';
+}
+
+// ---------- Berkshire: valued the way its shareholder letters value it (brk.js, docs/berkshire.md) ----------
+// Every money figure in billions, every per-share figure per Class B share; each table names the letters it follows
+const bB = v => v === 0 ? '–' : num(v) ? (v < 0 ? MINUS : '') + '$' + f1.format(Math.abs(v) / 1e9) + 'B' : '—';
+const bPs = v => num(v) ? (v < 0 ? MINUS : '') + '$' + f0.format(Math.abs(v)) : '—';
+const cite = ys => `<span class="cite">letters ${ys}</span>`;
+function brkSection(ctx) {
+  const v = ctx.brk, parts = [];
+  const head = v.cols.map(c => `<th scope="col"${c.ltm ? ' class="ltm"' : ''}>${esc(c.label)}</th>`).join('');
+  const row = (label, vals, f = bB, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row" class="lft">${label}</th>${vals.map(x => `<td${cls === 'total' ? ' class="calc"' : ''}>${f(x)}</td>`).join('')}</tr>`;
+  // 1. Operating earnings by business
+  const opRows = OP_KEYS.map(k => row(esc(AT_LABELS[k]), v.at[k])).join('')
+    + row('Operating earnings', v.at.op, bB, 'total') + row('Per B share', v.opPs, x => num(x) ? '$' + f2.format(x) : '—', 'total')
+    + row(esc(AT_LABELS.gains), v.at.gains) + row(esc(AT_LABELS.impair), v.at.impair) + row('Net earnings (GAAP)', v.at.ni, bB, 'total');
+  parts.push(`<h3>Operating earnings by business, after tax</h3>
+    <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">After tax</th>${head}</tr></thead><tbody>${opRows}</tbody></table></div>
+    <p class="note">Operating earnings leave out investment gains and losses, realized or not: "focus on operating earnings, paying little attention to gains or losses of any variety" (2018); GAAP earnings are "100% misleading when viewed quarterly or even annually" (2022) and "worse-than-useless" (2023), and the 2025 letter calls operating earnings "the best measure". The 10-K and 10-Q table, after tax and minority interests; LTM is the 10-K year plus this year to date less last year's. ${cite('2017, 2018, 2022, 2023, 2024, 2025')}</p>
+    <p class="note"><b>P / operating earnings:</b> ${num(v.pOp) ? fmt.x(v.pOp) : '—'} on LTM (an operating earnings yield of ${num(v.opYield) ? fmt.pct(v.opYield) : '—'} on today's market cap), against ${num(v.at.ni.at(-1)) && num(v.price) && v.shares > 0 ? fmt.x(v.price * v.shares / v.at.ni.at(-1)) : '—'} on GAAP net income.</p>`);
+  return `<section id="brk"><h2>Value review: Berkshire's own yardsticks</h2>
+    <p class="lead">How Berkshire's shareholder letters (1977 to 2025) say to value the company, worked out on the latest 10-K and 10-Q. Per-share figures are per Class B share.</p>${parts.join('')}</section>`;
 }
 
 // ---------- value: fully diluted shares, EV, multiples by industry ----------

@@ -423,3 +423,4 @@ main[data-tab]>section,main[data-tab]>.lead{content-visibility:auto;contain-intr
   .gtab.hmt td,.gtab.hmt thead th{padding-left:.3rem;padding-right:.4rem;min-width:0}
   .gtab.hmt tr.lim th{padding-left:.8rem}
 }
+.cite{color:var(--mut);font-size:.85em;white-space:nowrap}.cite::before{content:'· '}

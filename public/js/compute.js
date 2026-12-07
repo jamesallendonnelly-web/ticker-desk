@@ -15,6 +15,7 @@ import {tieGaps, segModel, isTie, revenueConcept, flatSegments} from './segments
 import {forecast, extend, guideTargets, kpiSeries, oneOffSeries, groupInputs} from './forecast.js';
 import {big, dateFmt} from './fmt.js';
 import {headMultiples} from './hmult.js';
+import {brkValue} from './brk.js';
 
 const num = v => typeof v === 'number' && isFinite(v);
 export const latestOutlook = deep => Object.values(deep?.outlooks || {}).filter(o => o.items?.length && o.kind !== 'IM').sort((a, b) => b.date.localeCompare(a.date))[0] || null;
@@ -46,6 +47,8 @@ export function computeCtx(co0, o = {}) {
   if (m) { m.fc = fc; m.cv = cv; m.held = p.held || []; m.restated = p.restated || []; m.proForma = p.proForma || null; periodLines(m, cv); }
   if (mv) { mv.fc = fc; mv.proForma = p.proForma || null; periodLines(mv, cv); }
   const val = mv ? valuation(mv, px?.last, shares, co.financial) : {};
+  // Berkshire: the yardsticks its shareholder letters use (brk.js, docs/berkshire.md), from the figures read at build time
+  const brk = co.brk && mv ? brkValue(co, {m: mv, shares: shares?.value, price: pxSameCur(co, p) ? px?.last : null, seg: segsOf(deep), rf: co.rf}) : null;
   // A company that listed with no 10-K yet: its prospectus years' dividends went to private owners before the
   // listing (Liftoff's pre-IPO recap distributions), so they make no yield on today's price
   const listedOn = (() => { const d = (co.stm?.fromProspectus || []).filter(x => x.form === '424B4').map(x => Date.parse(x.filed)).filter(num); return d.length ? Math.min(...d) : null; })();
@@ -72,7 +75,7 @@ export function computeCtx(co0, o = {}) {
   const hk = type === 'bank' ? 'bank' : type === 'insurer' ? 'ins' : co.bdc ? 'bdc' : co.financial ? 'cap' : 'std';
   const ho = {price: pxSameCur(co, p) ? px?.last : null, ev: val.ev, mcap: val.mcap, kind: hk, terms: co.terms, listedOn, cet1Now: hk === 'bank' ? latestCet1(co, o.adj) : null, cet1Fy: hk === 'bank' ? co.bankCapital?.fy || null : null, cet1Min: co.bankCapital?.head?.cet1Min?.v};
   const hm = mv && num(val.mcap) ? {fy: headMultiples(mv, ho, 'fy'), cy: headMultiples(mv, ho, 'cy')} : null;
-  return {co: co0, px: co.price, fx: fxr, p, m, mv, val, cur, fd, shares, type, deep, typeSecs, empRows, tv, ntm, dc, dcfRes, checks, kpis, fc, cv, fcWhy, tr, hm};
+  return {co: co0, px: co.price, fx: fxr, p, m, mv, val, cur, fd, shares, type, deep, typeSecs, empRows, tv, ntm, dc, dcfRes, checks, kpis, fc, cv, fcWhy, tr, hm, brk};
 }
 
 // ---------- NTM: your numbers, then the company's guidance, then the Base case ----------
