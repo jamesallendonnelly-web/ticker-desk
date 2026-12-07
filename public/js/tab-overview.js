@@ -76,10 +76,11 @@ function drawChart(co, m, range, bench, sec) {
   const lines = [{k: co.sym, name: co.sym, cls: 'ln', pts: s}];
   // On Max, a benchmark that starts well after the stock is left off rather than drawn from a later zero
   const late = [];
-  const bs = (k, name) => { const v = (isMax && maxV.get(k)) || bench[k]?.series; if (v && isMax && v[0]?.[0] > ts + 31 * 864e5) { late.push(`${name} starts ${new Date(v[0][0]).getUTCFullYear()}`); return null; } return v; };
+  // (and isn't drawn at all until its own full history has loaded, so a five-year series isn't taken for its start)
+  const bs = (k, name) => { if (isMax && !maxV.has(k)) return null; const v = (isMax && maxV.get(k)) || bench[k]?.series; if (v && isMax && v[0]?.[0] > ts + 31 * 864e5) { late.push(`${name} starts ${new Date(v[0][0]).getUTCFullYear()}`); return null; } return v; };
   const spy = bs('SPY', 'S&P 500'), sx = sec ? bs(sec.sym, sec.name) : null;
-  if (spy) lines.push({k: 'SPY', name: 'S&P 500', cls: 'b1', pts: rebase(spy, t0).filter(x => x[0] <= te)});
-  if (sec && sx) lines.push({k: sec.sym, name: sec.name, cls: 'b2', pts: rebase(sx, t0).filter(x => x[0] <= te)});
+  if (spy) lines.push({k: 'SPY', name: 'S&P 500', cls: 'b1', pts: rebase(spy, isMax ? ts : t0).filter(x => x[0] <= te)});
+  if (sec && sx) lines.push({k: sec.sym, name: sec.name, cls: 'b2', pts: rebase(sx, isMax ? ts : t0).filter(x => x[0] <= te)});
   const thin = p => { const st = Math.ceil(p.length / 400); return st > 1 ? p.filter((_, i) => i % st === 0 || i === p.length - 1) : p; };
   const W = Math.max(280, Math.round(box.clientWidth) || 600), H = W > 900 ? 300 : 210, top = 12, bot = 16;
   const vals = lines.flatMap(l => l.pts.map(x => x[1]));
@@ -118,8 +119,8 @@ function drawChart(co, m, range, bench, sec) {
   relHover(box, lines, X, Y, W, ts, te); tipify(box);
   const sg = v => `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(1)}%</span>`;
   $('#chlg').innerHTML = lines.map(l => `<span class="lk ${l.cls}"><i></i>${esc(l.name)} ${sg(l.pts.at(-1)?.[1] ?? 0)}</span>`).join('')
-    + (spy ? `<span class="lk">vs S&amp;P ${sg((1 + s.at(-1)[1]) / (1 + (lines.find(l => l.k === 'SPY').pts.at(-1)?.[1] ?? 0)) - 1)}</span>` : late.length ? '' : '<span class="lk mut">loading S&amp;P 500…</span>')
-    + (isMax && !maxV.has(co.sym) ? '<span class="lk mut">loading the full history…</span>' : isMax && !full ? '<span class="lk mut">no history before five years</span>' : '')
+    + (spy ? `<span class="lk">vs S&amp;P ${sg((1 + s.at(-1)[1]) / (1 + (lines.find(l => l.k === 'SPY').pts.at(-1)?.[1] ?? 0)) - 1)}</span>` : late.length || isMax ? '' : '<span class="lk mut">loading S&amp;P 500…</span>')
+    + (isMax && [co.sym, 'SPY', ...(sec ? [sec.sym] : [])].some(k => !maxV.has(k)) ? '<span class="lk mut">loading the full history…</span>' : isMax && !full ? '<span class="lk mut">no history before five years</span>' : '')
     + (late.length ? `<span class="lk mut">${esc(late.join('; '))}, so left off</span>` : '');
   // Reasons, folded away: the filing behind each move; a results release shows the quarter it reported
   const L = (n, k) => m?.lines?.[n]?.[k]?.v;
