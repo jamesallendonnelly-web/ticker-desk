@@ -7,6 +7,7 @@ import {COMMODITY, commodityView} from './commodity.js';
 import {MINUS, f2, fmt, setCoUnit, dateFmt} from './fmt.js';
 import {stmPrice, computeCtx} from './compute.js';
 import {asRepSection, capSection, roeSection, roicSection, statements, typeSection} from './tab-financials.js';
+import {showScreen} from './screen.js';
 import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection, peersHas, peersLive, peersSection} from './tab-industry.js';
 import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, shortLine, wireHead} from './tab-overview.js';
 import {eventsSection, paySection, researchSection} from './tab-research.js';
@@ -19,7 +20,7 @@ import {watchSummary, nextResults, newSince} from './watch.js';
 Object.assign(st, {redraw});
 
 let MODELS = {};          // ticker -> link to a hand-built model page (models.json)
-fetch('/models.json').then(r => r.ok ? r.json() : {}).then(j => { MODELS = j || {}; if (!/^#\/[tc]\//.test(location.hash)) showHome(); }).catch(() => {});
+fetch('/models.json').then(r => r.ok ? r.json() : {}).then(j => { MODELS = j || {}; if (!/^#\/([tc]\/|s\b)/.test(location.hash)) showHome(); }).catch(() => {});
 let VERIFIED = {};        // ticker -> {date, figures, marks}: figures checked by hand against the filings (verified.json, docs/plan.md)
 fetch('/verified.json').then(r => r.ok ? r.json() : {}).then(j => { VERIFIED = j || {}; if (current && VERIFIED[current.sym]) { bumpExt(); redraw(); } }).catch(() => {});
 let SPOT = {};            // ticker -> guidance figures checked by reading the release (spotcheck.json, docs/spotcheck.md)
@@ -82,6 +83,7 @@ function route() {
       else if (onPage(raw)) showCompany(raw);
     });
   }
+  else if (/^#\/s\b/.test(location.hash)) showScreen();
   else if (c) showCompare(canonSym(decodeURIComponent(c[1] || '')), canonSym(decodeURIComponent(c[2] || '')));
   else showHome();
 }
@@ -90,7 +92,7 @@ async function showHome() {
   document.title = 'Ticker Desk';
   const watch = store.get('watch', []);
   const saved = await listCompanies();
-  if (/^#\/[tc]\//.test(location.hash)) return;
+  if (/^#\/([tc]\/|s\b)/.test(location.hash)) return;
   const recent = store.get('recent', []);
   const chip = t => `<a class="chip" href="#/t/${encodeURIComponent(t)}">${esc(t)}</a>`;
   $('#app').innerHTML = `<div class="wrap home">
@@ -101,6 +103,7 @@ async function showHome() {
       <tbody>${watch.map(t => `<tr data-s="${esc(t)}"><th scope="row" class="lft"><a href="#/t/${encodeURIComponent(t)}">${esc(t)}</a>${VERIFIED[t] ? ' <span class="vbadge" title="Figures checked by hand against the filings">checked</span>' : ''}</th><td class="px">…</td><td class="chg"></td><td class="pe"></td><td class="nr"></td><td class="nf"></td></tr>`).join('')}</tbody></table></div>` : '<p>Tap the star on a company page to add it here.</p>'}
     ${saved.length ? `<p class="lbl">Saved companies</p><p class="sub">Everything you've opened is kept, so it opens instantly. Each page shows when it was last refreshed.</p>
       <ul class="saved">${saved.map(c => `<li><a href="#/t/${encodeURIComponent(c.sym)}"><span class="st">${esc(c.sym)}</span><span class="sn">${esc(c.name || '')}</span><span class="sx">${esc(ago(c.refreshedAt))}</span></a></li>`).join('')}</ul>` : ''}
+    <p class="lbl">Screen</p><p><a href="#/s">Every company built here in one table</a>: calendar-year P / E and EV / EBITDA (P / TBV for financials), leverage, returns and growth, sortable.</p>
     <p class="lbl">Compare</p><p><a href="#/c/${recent[0] ? encodeURIComponent(recent[0]) + '/' + (recent[1] ? encodeURIComponent(recent[1]) : '') : ''}">Put two companies side by side</a>: valuation, growth, margins and returns in one table.</p>
     ${Object.keys(MODELS).length ? `<p class="lbl">Your hand-built model pages</p><div class="chips">${Object.entries(MODELS).map(([t, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} <small>model</small></a>`).join('')}</div>` : ''}
     <p class="foot">Data: SEC EDGAR filings, FDIC call reports, the Fed's H.8, NAIC market share reports, Stooq or Nasdaq prices and the Treasury's 10-year yield, with Yahoo Finance only as a last resort for prices. Analysis, not investment advice.</p></div>`;

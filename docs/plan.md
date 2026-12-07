@@ -162,7 +162,9 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
   wholesale and finance). Calendar-year P / E and EV / EBITDA (P / TBV or NAV and yield for financials), leverage,
   ROIC or ROE, growth, and the peer median. The build saves each page's multiples at its build price (index.json "pr",
   public/js/peers.js); the page re-prices them with today's quotes. No research numbers: every row is the model.
-- Later: Form 4/13D/13F hub, alerts (web push or Telegram), screens.
+- **Screen**: done Dec 7 2026. #/s, linked from the home page: every built company in one sortable table per kind,
+  the peer table's columns, re-priced with today's quotes four at a time (public/js/screen.js).
+- Later: Form 4/13D/13F hub, alerts (web push or Telegram), filters on the screen.
 - **Yahoo dropped** (Dec 5 2026; its terms forbid this use): statements only from EDGAR, search only from SEC's
   ticker list; /api/yf removed. Yahoo's chart stays as the last-resort price after Stooq and Nasdaq (James's call), and as the last-resort FX rate
   after FRED, which Workers can't reach (James, Dec 6 2026);
