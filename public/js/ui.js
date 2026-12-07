@@ -160,6 +160,12 @@ export function table(m, spec, caption, opts = {}) {
   }
   return `<div class="tw" tabindex="0" aria-label="${esc(caption || 'table')}, scrolls sideways"><table class="st${store.get('qs', false) ? ' qopen' : ''}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
+// A <details> that stays open or shut across redraws and visits: keepOpen('key') gives its attributes
+export const keepOpen = k => ` data-keep="${esc(k)}"${store.get('open:' + k, false) ? ' open' : ''}`;
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('toggle', e => {
+  const d = e.target; if (d?.dataset?.keep) store.set('open:' + d.dataset.keep, d.open);
+}, true);
+
 // ---------- segments ----------
 export function segBlock(ctx, block, opt) {
   const {co, m} = ctx, seg = segsOf(ctx.deep), p = co.stm;
@@ -175,7 +181,9 @@ export function segBlock(ctx, block, opt) {
   if (v.specs.growth.length) H(`<h3>Growth and mix</h3>`, T(v.specs.growth, '%'));
   if (v.specs.profit.length && H(`<h3>Segment profit as ${esc(shortName(co.name))} measures it: ${esc(seg.profit?.label || 'segment profit')}</h3>`, T(v.specs.profit, unit))) {}
   else if (seg.profitUntagged && (opt.id === 's' || opt.id === 'ms')) parts.push(`<h3>Segment profit</h3><p class="note">${esc(shortName(co.name))} doesn't tag its segment profit measure for each segment in the XBRL data, so it isn't shown here rather than worked out from other lines. The filing's segment note has it in text.</p>`);
-  if (v.specs.other.length) H(`<h3>Other figures by segment</h3><p class="note">Significant expenses the chief operating decision maker sees (ASU 2023-07), D&amp;A, capex, assets and other lines the company tags by segment.</p>`, T(v.specs.other, unit));
+  // the long tail (expenses the CODM sees, D&A, capex, assets): behind a summary, so the tab stays short
+  const oth = T(v.specs.other, unit);
+  if (oth) parts.push(`<details class="more"${keepOpen('segoth')}><summary>Other figures by segment (${v.specs.other.filter(r => r[1] && !String(r[0]).startsWith('#')).length} lines: significant expenses, D&amp;A, capex, assets)</summary><p class="note">Significant expenses the chief operating decision maker sees (ASU 2023-07), D&amp;A, capex, assets and other lines the company tags by segment.</p>${oth}</details>`);
   if (v.specs.kpi.length) H(`<h3>Segment KPIs</h3>`, T(v.specs.kpi, ''));
   return parts.join('');
 }

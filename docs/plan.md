@@ -129,7 +129,9 @@ filing, and a Max range (needs a longer price feed).
 Done Dec 6 2026 on a preview branch (docs/tabs.md): six tabs, bottom bar on the phone and a left column on desktop,
 only the open tab drawn; figures worked out once in a background worker (compute.js) and kept until their inputs
 change; redraws folded together; off-screen sections not laid out. AMZN first open 4.2 s → 1.5 s, longest freeze
-1.4 s → 0.2 s, Overview 5 screens. app.js split by tab Dec 7 2026 (docs/tabs.md). Left: Financials is still long.
+1.4 s → 0.2 s, Overview 5 screens. app.js split by tab Dec 7 2026 (docs/tabs.md). Financials shortened Dec 7 2026: the long tail of segment
+lines (expenses the CODM sees, D&A, capex, assets) and the non-revenue product and region splits sit behind
+summaries that remember being opened; JPM's tab went from about 460 table rows to 160, AMZN's from 290 to 230.
 - Tabs: Overview · Financials · Valuation & DCF · Industry · Research · Sources. Bottom bar on the phone, side
   navigation on desktop. Only the open tab is drawn.
 - Calculate once; a price update changes the price and multiples only. Heavy calculations off the main thread.

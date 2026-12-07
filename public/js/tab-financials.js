@@ -4,7 +4,7 @@ import {capitalAllocation} from './capalloc.js';
 import {breakdownView, segModel, shortName} from './segments.js';
 import {f0, f2, big, fmt, dateFmt} from './fmt.js';
 import {segsOf} from './compute.js';
-import {esc, num, segBlock, store, table} from './ui.js';
+import {esc, keepOpen, num, segBlock, store, table} from './ui.js';
 import {st} from './state.js';
 
 // ---------- capital allocation: where each year's normalized earnings went ----------
@@ -210,8 +210,11 @@ function segSection(ctx) {
     const sm = segModel(co.stm, b, {all}); if (!sm) continue;
     const v = breakdownView(b, sm.P, {id: ax});
     Object.assign(sm.m.lines, v.lines);
-    const ts = v.tables.map(t => { const h = table(sm.m, t.spec, co.stm.currency || 'USD', {noBp: true}); if (/^<p class="note">No data/.test(h)) return '';
-      return `<h3>${esc(title === 'By region' ? t.label + ' by region' : t.kind === 'revenue' ? title : t.label + ' by product or service')}</h3>${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}${h}`; }).join('');
+    const one = t => { const h = table(sm.m, t.spec, co.stm.currency || 'USD', {noBp: true}); if (/^<p class="note">No data/.test(h)) return '';
+      return `<h3>${esc(title === 'By region' ? t.label + ' by region' : t.kind === 'revenue' ? title : t.label + ' by product or service')}</h3>${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}${h}`; };
+    // revenue stays in view; the same split of other lines (assets, pretax income by region) sits behind a summary
+    const first = v.tables.find(t => t.kind === 'revenue') || v.tables[0], rest = v.tables.filter(t => t !== first).map(t => [t, one(t)]).filter(x => x[1]);
+    const ts = one(first) + (rest.length ? `<details class="more"${keepOpen('seg' + ax)}><summary>${esc(title === 'By region' ? 'Other figures by region' : 'Other figures by product or service')}: ${esc(rest.map(([t]) => t.label.toLowerCase()).join(', '))}</summary>${rest.map(x => x[1]).join('')}</details>` : '');
     if (ts) parts.push(ts);
   }
   return `<section id="seg"><h2>Segments</h2>${viewsBar(m)}${parts.join('')}
