@@ -20,7 +20,7 @@ import {COMMODITY, commodityView} from './commodity.js';
 import {marketHistory, kpiMarket} from './markethist.js';
 import {segmentView, breakdownView, tieGaps, segModel, shortName, isTie, revenueConcept, cleanLabel, flatSegments} from './segments.js';
 import {MINUS, signed, f0, f1, f2, big, short, fmt, setCoUnit, dateFmt} from './fmt.js';
-import {AT_LABELS, OP_KEYS} from './brk.js';
+import {AT_LABELS, OP_KEYS, PRE_LABELS} from './brk.js';
 import {stmPrice, computeCtx, FC_TYPES, latestCet1, latestOutlook, segsOf, pxSameCur} from './compute.js';
 import {forecast, extend, guideTargets, kpiSeries, oneOffSeries, DRIVERS, drvFor, SRC as SRC_NAME} from './forecast.js';
 
@@ -855,6 +855,7 @@ function keyFinancials(co, m, ym, cur) {
 // Every money figure in billions, every per-share figure per Class B share; each table names the letters it follows
 const bB = v => v === 0 ? '–' : num(v) ? (v < 0 ? MINUS : '') + '$' + f1.format(Math.abs(v) / 1e9) + 'B' : '—';
 const bPs = v => num(v) ? (v < 0 ? MINUS : '') + '$' + f0.format(Math.abs(v)) : '—';
+const cPs = v => num(v) ? (v < 0 ? MINUS : '') + '$' + f2.format(Math.abs(v)) : '—';
 const cite = ys => `<span class="cite">letters ${ys}</span>`;
 function brkSection(ctx) {
   const v = ctx.brk, parts = [];
@@ -878,6 +879,32 @@ function brkSection(ctx) {
       <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col"></th>${head}</tr></thead><tbody>${fr}</tbody></table></div>
       <p class="note">Cost of float = − pre-tax underwriting ÷ average float, the measure of the 1990s letters' tables and of the 10-Q today; below zero, policyholders pay Berkshire to hold their money. The test is that cost against what borrowing would cost, which the letters take as the long-term Treasury yield (1993): ${num(F.rf) ? fmt.pct(F.rf) + ' on the 10-year today' : 'not loaded'}. Float has "cost us less than nothing" over 55 years (2021) and is worth more than an equal amount of equity while underwriting is profitable (1997, 1998, 2018), so it is not a liability to subtract in full. ${cite('1990–1998, 2018, 2020, 2021, 2024')}</p>
       <p class="note"><b>Float per B share:</b> ${bPs(F.perShare)} (${bB(F.now.v)} at ${dateFmt(F.now.end)}), on today's fully diluted shares.${F.hist.length > 1 ? ' Float as the filings state it: ' + F.hist.map(x => `${x.end.slice(5) === '12-31' ? x.end.slice(0, 4) : dateFmt(x.end)} ${bB(x.v)}`).join(', ') + '.' : ''} The 2000 and 2001 letters add that retroactive reinsurance means float will rarely be free again; the 2025 letter that the market is softening and Berkshire "will write less".</p>`);
+  }
+  // 3. The two-column yardstick
+  const T = v.two;
+  if (T) {
+    const one = (label, x, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row" class="lft">${label}</th><td${cls ? ' class="calc"' : ''}>${bB(x)}</td></tr>`;
+    const I = T.inv, comp = one('Cash', I.cash) + one('Treasury bills', I.bills) + one('Less payable for Treasury bills bought', -I.payable)
+      + one('Fixed maturities', I.afs) + one('Stocks at market', I.eq) + one('Equity-method investments', I.eqm)
+      + one('Investments', I.total, 'total') + `<tr class="total"><th scope="row" class="lft">Per B share</th><td class="calc">${bPs(T.invPs)}</td></tr>`
+      + T.pre.map(x => one(esc(PRE_LABELS[x.m] || x.m), x.v)).join('') + one('Pre-tax earnings outside insurance', T.preT, 'total')
+      + `<tr class="total"><th scope="row" class="lft">Per B share</th><td class="calc">${cPs(T.prePs)}</td></tr>`;
+    const vr = (label, k, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row" class="lft">${label}</th>${T.mults.map(x => `<td class="calc">${bPs(x[k])}</td>`).join('')}</tr>`;
+    const vs = (k) => `<tr><th scope="row" class="lft">Price ÷ value</th>${T.mults.map(x => `<td class="calc">${num(v.price) && x[k] > 0 ? fmt.x(v.price / x[k]) : '—'}</td>`).join('')}</tr>`;
+    const hy = T.hist.map(h => `<th scope="col">${h.y}</th>`).join('') + `<th scope="col" class="ltm">${dateFmt(T.at)}</th>`;
+    const hr = (label, k, now, f) => `<tr><th scope="row" class="lft">${label}</th>${T.hist.map(h => `<td>${f(h[k])}</td>`).join('')}<td class="calc">${f(num(now) ? now * 1500 : null)}</td></tr>`;
+    parts.push(`<h3>Two-column value</h3>
+      <p class="note">The letters of 1995 to 2015 value Berkshire by two figures per share: its investments, and the pre-tax earnings of the businesses other than insurance and investments. Insurance's own earnings are left out because its float is already in the first column (2008); the second column is capitalized at a multiple the letters leave to the reader. ${cite('1995–2015, 2008')}</p>
+      <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">${dateFmt(T.at)}</th><th scope="col">Investments at the date; earnings LTM</th></tr></thead><tbody>${comp}</tbody></table></div>
+      <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">Per B share</th>${T.mults.map(x => `<th scope="col">${x.k}x</th>`).join('')}</tr></thead><tbody>
+        ${vr('Investments + multiple × pre-tax earnings', 'v', 'total')}${vs('v')}
+        ${T.mults[0].vUw != null ? vr(`Adding average underwriting (${cPs(T.uwAvgPs)} a B share, ${T.uwYears}-year average)`, 'vUw') : ''}
+        ${T.mults[0].vTax != null ? vr(`Net of tax on the stocks' gains (${bPs(T.taxPs)} a B share)`, 'vTax') + vs('vTax') : ''}
+      </tbody></table></div>
+      <p class="note">Until 2015 the letters assumed underwriting would break even and left it out of the second column; the 2015 letter put it in, citing the decade's average of $1,434 an A share, because insurance had become steadier with fewer catastrophe covers. Here it is the average of the fiscal years shown, since a single year swings with catastrophes (2017, 2022). The last row takes ${fmt.pct(0.21)} tax off the stocks' unrealized gains of ${T.eqGains ? bB(T.eqGains.gains) : '—'}, the deferred tax the 2018 letter says Berkshire accrues against them. Price today: ${num(v.price) ? bPs(v.price) : '—'}. ${cite('2015, 2017, 2018, 2022')}</p>
+      <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">Per A share</th>${hy}</tr></thead><tbody>
+        ${hr('Investments', 'inv', T.invPs, bPs)}${hr('Pre-tax earnings outside insurance', 'pre', T.prePs, x => num(x) && Math.abs(x) < 100 ? cPs(x) : bPs(x))}</tbody></table></div>
+      <p class="note">History from the letters (1970 to 2010 from the 2010 letter's table, then each year's letter; 2015 includes underwriting), per A share as the letters print them; today's figures are 1,500 B shares. Investments per share have compounded ${num(T.cagr.inv15) ? fmt.pct(T.cagr.inv15) : '—'} a year since 2015 and ${num(T.cagr.inv70) ? fmt.pct(T.cagr.inv70) : '—'} since 1970; pre-tax earnings per share ${num(T.cagr.pre70) ? fmt.pct(T.cagr.pre70) : '—'} since 1970. The 2015 letter, which put the compounding at 18.9% for investments since 1970, was the last to print the table. ${cite('2010–2015')}</p>`);
   }
   return `<section id="brk"><h2>Value review: Berkshire's own yardsticks</h2>
     <p class="lead">How Berkshire's shareholder letters (1977 to 2025) say to value the company, worked out on the latest 10-K and 10-Q. Per-share figures are per Class B share.</p>${parts.join('')}</section>`;

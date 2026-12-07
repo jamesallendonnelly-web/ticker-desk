@@ -31,6 +31,9 @@ const ROWS = [
 ];
 export const AT_LABELS = {uw: 'Insurance underwriting', inv: 'Insurance investment income', bnsf: 'BNSF', bhe: 'BHE', msr: 'Manufacturing, service and retailing',
   gains: 'Investment gains', impair: 'Impairments of investments', other: 'Other', ni: 'Net earnings'};
+// Names for the segments in the two-column yardstick's second column
+export const PRE_LABELS = {burlingtonnorthernsantafecorporation: 'BNSF', berkshirehathawayenergycompany: 'BHE', manufacturingbusinesses: 'Manufacturing',
+  serviceretailingbusinesses: 'Service and retailing', mclanecompany: 'McLane', pilottravelcentersllc: 'Pilot'};
 export function afterTaxFromText(t) {
   const s0 = String(t || ''), at = s0.search(/disaggregated in the table that follows/i);
   if (at < 0) return null;
