@@ -932,8 +932,47 @@ export function parseCompanyFacts(json) {
   const proForma = proFormaRevenue(facts, currency, data, quarters, annual);
   SPLITS = [];
   const fyEndMonth = +lastFy.end.slice(5, 7);
-  return {ok: true, currency, ifrs, annual, quarters, data, shares, fyEndMonth, splits, restated, held, proForma,
+  const src = cellSources(facts, currency, data, annual, quarters);
+  return {ok: true, currency, ifrs, annual, quarters, data, shares, fyEndMonth, splits, restated, held, proForma, src,
     lastPeriodEnd: (quarters[quarters.length - 1] || annual[annual.length - 1]).end};
+}
+
+// Where each figure came from, so a statement cell can open its filing: the latest filing that reported the period
+// under one of the line's tags, preferring one whose figure matches the cell (a split or currency adjustment can
+// move it). A quarter worked out as a difference points at the filing of its year-to-date or full-year figure.
+// Compact: f lists [accession, form, filed], t the tags, c[line][period] a filing index, or [filing, tag] when the
+// tag isn't the line's first (lt).
+export function cellSources(facts, currency, data, annual, quarters) {
+  const f = [], fi = new Map(), t = [], ti = new Map(), c = {}, lt = {};
+  const idx = (m, arr, k, v) => { if (!m.has(k)) { m.set(k, arr.length); arr.push(v); } return m.get(k); };
+  const per = new Map([...annual.map(a => [a.key, {end: a.end, lo: 350, hi: 380}]), ...quarters.map(q => [q.key, {end: q.end, lo: 75, hi: 105, ytd: q.yStart}])]);
+  for (const [name, row] of Object.entries(data)) {
+    const def = LINES[name]; if (!def) continue;
+    const unit = def.unit === 'USD/shares' ? currency + '/shares' : (def.unit || currency);
+    const lists = [...def.tags.map(g => [(def.dei ? 'dei:' : 'us-gaap:') + g, entries(facts, def.dei ? 'dei' : 'us-gaap', g, unit)]),
+      ...(IFRS[name] || []).map(g => ['ifrs-full:' + g, entries(facts, 'ifrs-full', g, unit)])].filter(([, l]) => l.length);
+    if (!lists.length) continue;
+    const out = {}; let first = null;
+    for (const [k, cell] of Object.entries(row)) {
+      const p = per.get(k); if (!p || !Number.isFinite(cell?.v)) continue;
+      let best = null; const dv = (cell.d && !cell.s) || cell.c;   // worked out here; cell.s: split-adjusted, as filed otherwise
+      for (const [tag, l] of lists) for (const e of l) {
+        if (!e.accn || !near(e.end, p.end, 10)) continue;
+        if (def.flow) { const d = e.start ? dur(e.start, e.end) : 0;
+          // a worked-out quarter: the year-to-date or full-year figure it was taken from
+          if (dv ? !(e.start && p.ytd && near(e.start, p.ytd, 10) && d > p.hi) && !(d >= 350 && d <= 380) : d < p.lo || d > p.hi) continue; }
+        const hit = dv || Math.abs(e.val - cell.v) <= 0.0005 * Math.abs(cell.v) + 1e-9;
+        const rank = (hit ? 2 : 0) + (dv && e.start && p.ytd && near(e.start, p.ytd, 10) ? 1 : 0);
+        if (!best || rank > best.rank || (rank === best.rank && (e.filed || '') > (best.e.filed || ''))) best = {e, tag, rank};
+      }
+      if (!best) continue;
+      const a = idx(fi, f, best.e.accn, [best.e.accn, best.e.form || '', best.e.filed || '']), g = idx(ti, t, best.tag, best.tag);
+      if (first == null) first = g;
+      out[k] = g === first ? a : [a, g];
+    }
+    if (Object.keys(out).length) { c[name] = out; lt[name] = first; }
+  }
+  return {f, t, c, lt};
 }
 
 // Pro forma revenue (ASC 805: as if this year's acquisitions had closed at the start of the prior year), from the

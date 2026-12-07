@@ -136,6 +136,7 @@ th[scope=row],.corner{position:sticky;left:0;background:var(--surf);z-index:1;bo
 .corner{text-align:left!important;z-index:2}
 td{text-align:right;font-family:var(--fm);font-variant-numeric:tabular-nums;min-width:4.4rem}
 td.calc{color:var(--calc);font-style:italic}
+a.fl{color:inherit;text-decoration:none}a.fl:hover,a.fl:focus-visible{text-decoration:underline dotted;text-underline-offset:3px}
 td.vf{text-decoration:underline solid color-mix(in srgb,var(--up) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
 td.ob{text-decoration:underline dotted var(--mut);text-underline-offset:3px}
 td.held sup{color:var(--dn)}

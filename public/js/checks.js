@@ -178,3 +178,19 @@ export function vfOf(V, line, k, v) {
   }
   return null;
 }
+
+// ---------------------------------------------------------------- the filing behind a figure
+// S: the statements' src ({f: [[accession, form, filed]], t: tags, c: {line: {period: filing | [filing, tag]}}, lt})
+// with the company's cik and data. A cell links only when the figure the page shows is the parser's own for that
+// line and period (within 0.05%), so the link never vouches for a figure the model replaced or adjusted.
+export function srcOf(S, line, k, v) {
+  const x = S?.c?.[line]?.[k];
+  if (x == null || !S.cik || typeof v !== 'number' || !isFinite(v)) return null;
+  const c = S.data?.[line]?.[k]; if (!c || Math.abs(c.v - v) > 0.0005 * Math.abs(c.v) + 1e-9) return null;
+  const [fi, ti] = Array.isArray(x) ? x : [x, S.lt[line]], f = S.f[fi]; if (!f) return null;
+  const [accn, form, filed] = f, tag = S.t[ti] || '';
+  const worked = (c.d && !c.s) || c.c;
+  const href = `https://www.sec.gov/Archives/edgar/data/${S.cik}/${accn.replace(/-/g, '')}/${accn}-index.htm`;
+  const title = `${worked ? 'Worked out from the year-to-date figure in the' : 'From the'} ${form || 'filing'}${filed ? ' filed ' + filed : ''}${tag ? ' (' + tag + ')' : ''}. Opens the filing on SEC EDGAR.`;
+  return {href, title};
+}
