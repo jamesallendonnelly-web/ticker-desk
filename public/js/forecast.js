@@ -13,6 +13,8 @@
 //   with, short-term investments are sold first, then a revolver draws; it repays first when cash allows.
 // - Flows scale with the days in each period (a 14-week quarter or a 53-week year gets the extra days).
 
+import {CR_AVG} from './brk.js';
+
 const num = v => typeof v === 'number' && isFinite(v);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const isQ = k => /^Q\d-/.test(k);
@@ -234,7 +236,11 @@ function resolveDrivers(p, m0, cv, opts, {kind, bank, trail, balKey, lastQ, aPer
     const g = opts.grpBase;
     const gn = num(g.npeP) && g.npeP > 0 ? clamp(g.npe / g.npeP - 1, -0.2, 0.4) : 0.05;
     all('gNpe', fade(gn, 0.04), 'C', 'LTM growth fading to 4% by the fifth year');
-    all('lossRatio', () => g.lr, 'C', 'held at LTM');
+    // Underwriting through the cycle: the loss ratio fades so the combined ratio reaches the 20-year average the
+    // 2025 letter gives, since one good year isn't the run rate (letters 2015, 2025); the expense ratio holds
+    const crT = CR_AVG.y20, lrT = crT - g.er;
+    if (num(g.lr) && num(g.er) && lrT > 0) all('lossRatio', fade(g.lr, lrT), 'C', `LTM, fading by the fourth year to a combined ratio of ${(crT * 100).toFixed(1)}%, Berkshire's 20-year average to ${CR_AVG.at} (${CR_AVG.src} letter)`);
+    else all('lossRatio', () => g.lr, 'C', 'held at LTM');
     all('expRatio', () => g.er, 'C', 'held at LTM');
     // growth bought with acquisitions (more than 2% of the businesses' revenue spent on them in the year) isn't
     // repeated: the acquired revenue is already in the run rate, and the businesses grow with the economy
