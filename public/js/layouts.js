@@ -68,7 +68,7 @@ export function applyLayout(type, m, ctx = {}) {
     sum('tce', [['equity', 1], ['preferred', -1], ['goodwill', -1], ['intangibles', -1]], 1);
     ratioAvg('rotce', 'netIncome', 'tce');
     ratio('tceRatio', 'tce', 'assets');
-    ratio('tbvps', 'tce', 'sharesDiluted');
+    ratio('tbvps', 'tce', 'sharesEnd');
     growth('loansYoY', 'loans'); growth('depositsYoY', 'deposits'); growth('niiYoY', 'nii');
     sections.push({id: 'bank', title: 'Bank: spread, credit and returns', rows: [
       ['nii', 'Net interest income', 'm', {flow: 1}], ['niiYoY', '  growth', '%', {hm: 'growth'}], ['nonIntIncome', 'Noninterest income', 'm', {flow: 1}],

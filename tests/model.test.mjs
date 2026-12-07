@@ -167,3 +167,15 @@ test('operating leases: out of invested capital and EV, in the lease-adjusted fi
   assert.equal(v.evLeaseAdj, v.ev + 200);
   assert.ok(Math.abs(v.evEbitdar - v.evLeaseAdj / L('ebitdar', 'LTM')) < 1e-12);
 });
+
+test('book value per share: common equity over the shares at the period\'s end', () => {
+  // a year of large issuance (Capital One's 2025, with Discover's shares): the weighted average lags the year-end count
+  const p = parseCompanyFacts(fixture()), k = p.annual.at(-1).key, d = p.data;
+  d.equity = {...d.equity, [k]: {v: 113.6e9}}; d.preferred = {[k]: {v: 4.9e9}};
+  d.sharesOut = {[k]: {v: 625e6}}; d.sharesDiluted = {...d.sharesDiluted, [k]: {v: 541e6}};
+  const m = buildModel(p);
+  assert.ok(Math.abs(m.lines.bvps[k].v - (113.6e9 - 4.9e9) / 625e6) < 1e-6);
+  // no period-end count: the weighted average, as before
+  delete d.sharesOut; const m2 = buildModel(p);
+  assert.ok(Math.abs(m2.lines.bvps[k].v - (113.6e9 - 4.9e9) / 541e6) < 1e-6);
+});

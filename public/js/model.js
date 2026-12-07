@@ -249,6 +249,10 @@ export function buildModel(p, opts = {}) {
   // Tangible common equity = equity − preferred − goodwill − other intangibles; ROTCE = net income to common ÷ average TCE
   def('tce', per => { const e = L('equity', per.key); return num(e) ? C(e - (L('preferred', per.key) || 0) - (L('goodwill', per.key) || 0) - (L('intangibles', per.key) || 0)) : null; });
   def('avgTce', per => { if (isQ(per.key)) return null; const a = L('tce', per.key), pk = prevBalKey(per.key), b = pk ? L('tce', pk) : null; return num(a) && num(b) && a > 0 && b > 0 ? C((a + b) / 2) : null; });
+  // Book value per share: common equity (preferred out) over the shares outstanding at the period's end, not the
+  // period's weighted average, which lags a year of large issuance (Capital One's 2025, with Discover's shares)
+  def('commonEquity', per => { const e = L('equity', per.key); return num(e) ? C(e - (L('preferred', per.key) || 0)) : null; });
+  def('sharesEnd', per => { const o = L('sharesOut', per.key); return num(o) && o > 0 ? C(o) : (num(L('sharesDiluted', per.key)) ? C(L('sharesDiluted', per.key)) : null); });
   def('rotce', per => { const n = L('netIncome', per.key), c = L('avgTce', per.key); return num(n) && num(c) && c > 0 ? C(n / c) : null; });
 
   // Ratios
@@ -263,7 +267,7 @@ export function buildModel(p, opts = {}) {
   growth('revenueYoY', 'revenue'); growth('epsYoY', 'eps'); growth('fcfYoY', 'fcf');
   ratio('grossMargin', 'grossProfit', 'revenue'); ratio('opMargin', 'opIncome', 'revenue'); ratio('netMargin', 'netIncome', 'revenue');
   ratio('fcfMargin', 'fcf', 'revenue'); ratio('sbcPct', 'sbc', 'revenue'); ratio('taxRate', 'tax', 'pretax'); ratio('ebitdaMargin', 'ebitda', 'revenue');
-  ratio('fcfPerShare', 'fcf', 'sharesDiluted'); ratio('fcfToNI', 'fcf', 'netIncome'); ratio('bvps', 'equity', 'sharesDiluted'); ratio('tbvps', 'tce', 'sharesDiluted');
+  ratio('fcfPerShare', 'fcf', 'sharesDiluted'); ratio('fcfToNI', 'fcf', 'netIncome'); ratio('bvps', 'commonEquity', 'sharesEnd'); ratio('tbvps', 'tce', 'sharesEnd');
   ratio('netDebtToEbitda', 'netDebt', 'ebitda');
   ratio('netDebtLeaseAdjToEbitdar', 'netDebtLeaseAdj', 'ebitdar');
   // Debt and leverage: gross leverage, coverage, the interest rate the income statement implies, and the capital mix

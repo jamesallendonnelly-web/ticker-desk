@@ -191,6 +191,10 @@ note under the tables names any years in another currency.
 - **Cash as the balance sheet shows it** (TPB). The cash tag for a date can be the cash flow statement's, which
   counts cash held for sale ($48.9M at the end of 2024 against $46.2M on the face). The balance sheet's cash row wins;
   the newest filing's row first, so a recast balance sheet's figure replaces the original (2023: $116.7M, not $117.9M).
+- **Book value per share on period-end shares** (COF). Book and tangible book per share are common equity (preferred
+  out) over the shares outstanding at the period's end, falling back to the weighted average only where no count is
+  tagged. On the weighted average, Capital One's 2025 book value per share was $209.89 against $181.76 (Discover's
+  shares were issued in May); the BDCs' figures now match their reported NAV per share (BXSL $26.66, HTGC $11.43, 2023).
 - **A line shown only under one business group** (BRK.B). Where the income statement has no total row and one
   group's row per tag (Berkshire's premiums, losses and benefits under Insurance and Other), that row fills the line,
   rows of different tags added; one of several segments is never taken. Per-share rows shown only by class fill from
