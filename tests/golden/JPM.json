@@ -1,0 +1,253 @@
+{
+  "ticker": "JPM",
+  "type": "bank",
+  "verified": "2026-12-07",
+  "fixture": "tests/fixtures/sec-JPM.json.gz",
+  "units": "USD millions, except per-share (USD) and shares (millions)",
+  "tolerance": {
+    "amount": 0.5,
+    "perShare": 0.005,
+    "shares": 0.05
+  },
+  "notes": [
+    "Net income is net income applicable to common stockholders ($55,681M in 2025), after preferred dividends; the statement's net income is $57,048M. EPS is diluted.",
+    "Preferred stock is JPMorgan's balance sheet row ($20,045M in 2025). JPMorgan tags it with preferred stock including paid-in capital, which the site hadn't read, so tangible common equity and price to tangible book had kept the preferred in.",
+    "Loans are retained loans at amortized cost before the allowance, from the credit note ($1,408,905M in 2025), not the balance sheet's loans, which add loans at fair value and held for sale ($1,493,429M).",
+    "Cash is cash and due from banks plus deposits with banks. Debt is long-term debt only; short-term borrowings ($64,776M) and repos are funding, not in it."
+  ],
+  "sources": {
+    "K25": "10-K FY2025 (0001628280-26-008131)"
+  },
+  "figures": {
+    "revenue": {
+      "FY2025": [
+        182447,
+        "K25"
+      ],
+      "FY2024": [
+        177556,
+        "K25"
+      ],
+      "FY2023": [
+        158104,
+        "K25"
+      ]
+    },
+    "interestIncome": {
+      "FY2025": [
+        193341,
+        "K25"
+      ],
+      "FY2024": [
+        193933,
+        "K25"
+      ],
+      "FY2023": [
+        170588,
+        "K25"
+      ]
+    },
+    "nii": {
+      "FY2025": [
+        95443,
+        "K25"
+      ],
+      "FY2024": [
+        92583,
+        "K25"
+      ],
+      "FY2023": [
+        89267,
+        "K25"
+      ]
+    },
+    "nonIntIncome": {
+      "FY2025": [
+        87004,
+        "K25"
+      ],
+      "FY2024": [
+        84973,
+        "K25"
+      ],
+      "FY2023": [
+        68837,
+        "K25"
+      ]
+    },
+    "provision": {
+      "FY2025": [
+        14212,
+        "K25"
+      ],
+      "FY2024": [
+        10678,
+        "K25"
+      ],
+      "FY2023": [
+        9320,
+        "K25"
+      ]
+    },
+    "nonIntExpense": {
+      "FY2025": [
+        95640,
+        "K25"
+      ],
+      "FY2024": [
+        91797,
+        "K25"
+      ],
+      "FY2023": [
+        87172,
+        "K25"
+      ]
+    },
+    "pretax": {
+      "FY2025": [
+        72595,
+        "K25"
+      ],
+      "FY2024": [
+        75081,
+        "K25"
+      ],
+      "FY2023": [
+        61612,
+        "K25"
+      ]
+    },
+    "netIncome": {
+      "FY2025": [
+        55681,
+        "K25"
+      ],
+      "FY2024": [
+        56868,
+        "K25"
+      ],
+      "FY2023": [
+        47760,
+        "K25"
+      ]
+    },
+    "epsDiluted": {
+      "FY2025": [
+        20.02,
+        "K25"
+      ],
+      "FY2024": [
+        19.75,
+        "K25"
+      ],
+      "FY2023": [
+        16.23,
+        "K25"
+      ]
+    },
+    "sharesDiluted": {
+      "FY2025": [
+        2781.5,
+        "K25"
+      ],
+      "FY2024": [
+        2879.0,
+        "K25"
+      ],
+      "FY2023": [
+        2943.1,
+        "K25"
+      ]
+    },
+    "deposits": {
+      "FY2025": [
+        2559320,
+        "K25"
+      ],
+      "FY2024": [
+        2406032,
+        "K25"
+      ]
+    },
+    "allowance": {
+      "FY2025": [
+        25765,
+        "K25"
+      ],
+      "FY2024": [
+        24345,
+        "K25"
+      ]
+    },
+    "securitiesAfs": {
+      "FY2025": [
+        507198,
+        "K25"
+      ],
+      "FY2024": [
+        406852,
+        "K25"
+      ]
+    },
+    "securitiesHtm": {
+      "FY2025": [
+        270134,
+        "K25"
+      ],
+      "FY2024": [
+        274468,
+        "K25"
+      ]
+    },
+    "assets": {
+      "FY2025": [
+        4424900,
+        "K25"
+      ],
+      "FY2024": [
+        4002814,
+        "K25"
+      ]
+    },
+    "equity": {
+      "FY2025": [
+        362438,
+        "K25"
+      ],
+      "FY2024": [
+        344758,
+        "K25"
+      ]
+    },
+    "preferred": {
+      "FY2025": [
+        20045,
+        "K25"
+      ],
+      "FY2024": [
+        20050,
+        "K25"
+      ]
+    },
+    "debtTotal": {
+      "FY2025": [
+        435206,
+        "K25"
+      ],
+      "FY2024": [
+        401418,
+        "K25"
+      ]
+    },
+    "cash": {
+      "FY2025": [
+        343338,
+        "K25"
+      ],
+      "FY2024": [
+        469317,
+        "K25"
+      ]
+    }
+  }
+}

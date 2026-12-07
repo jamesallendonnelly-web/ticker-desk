@@ -56,6 +56,9 @@ merger) not checked yet.
 **GFL** (Dec 7 2026; 30 figures, FY2023-FY2025, against its FY2025 and FY2024 40-Fs; IFRS, Canadian dollars,
 no quarterly filings). Every figure matched; nothing to fix. Open: D&A is the whole company's (the cash flow
 statement doesn't split it), and there is no operating income line to read.
+**JPM** (Dec 7 2026; 49 figures, FY2023-FY2025, against the FY2025 10-K). Fixed on the way: preferred stock, which
+JPMorgan tags with its paid-in capital (it had been missing, so tangible common equity kept $20B of preferred).
+Loans are the credit note's retained loans, not the balance sheet's total with loans at fair value.
 How to verify the next company: `node scripts/golden-fixture.mjs TICKER`, read the statements of each 10-K and
 10-Q, write tests/golden/TICKER.json (MLM and CVNA show the format; per-share and share figures on today's split
 basis), fix what fails with a test, then `node scripts/verified.mjs` so the page shows the date.

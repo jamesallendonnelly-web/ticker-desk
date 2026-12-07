@@ -162,7 +162,7 @@ export const LINES = {
   allowance: {tags: ['FinancingReceivableAllowanceForCreditLossExcludingAccruedInterest', 'FinancingReceivableAllowanceForCreditLosses', 'LoansAndLeasesReceivableAllowance']},
   securitiesAfs: {tags: ['AvailableForSaleSecuritiesDebtSecurities', 'DebtSecuritiesAvailableForSaleExcludingAccruedInterest']},
   securitiesHtm: {tags: ['HeldToMaturitySecurities', 'DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLoss', 'HeldToMaturitySecuritiesAmortizedCostAfterAllowanceForCreditLoss']},
-  preferred: {tags: ['PreferredStockValue', 'PreferredStockValueOutstanding']},
+  preferred: {tags: ['PreferredStockValue', 'PreferredStockValueOutstanding', 'PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount', 'PreferredStockIncludingAdditionalPaidInCapital']},
   // Insurers
   premiumsEarned: {flow: true, tags: ['PremiumsEarnedNet', 'PremiumsEarnedNetPropertyAndCasualty', 'PremiumsEarnedNetLife']},
   premiumsWritten: {flow: true, tags: ['PremiumsWrittenNet', 'SupplementaryInsuranceInformationPremiumsWritten']},

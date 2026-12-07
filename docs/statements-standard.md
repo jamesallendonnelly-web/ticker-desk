@@ -172,6 +172,9 @@ note under the tables names any years in another currency.
   discontinued operations (Entravision's) still stays out.
 - **Debt at carrying value.** A long-term debt row with a note reference in its label ("Long-term debt, net (Note 8)")
   is still the balance sheet's row (Rayonier's: $1,044.4M for 2024, where the site had shown the $1,050M principal).
+- **Preferred stock with its paid-in capital.** PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount (and
+  without the discount) fill preferred stock after PreferredStockValue: JPMorgan has tagged it that way since 2009,
+  so the site had shown no preferred and left $20B in tangible common equity.
 - **Splits reach the statements as filed.** Share counts and per-share figures read from a statement filed before
   a split go on the post-split basis, as the standardized lines do (Carvana's 5-for-1 of May 2026).
 - **Pretax by its label.** A "net income before income taxes" row tagged with an unusual concept (Carvana's
