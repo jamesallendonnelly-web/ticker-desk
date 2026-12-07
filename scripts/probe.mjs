@@ -28,27 +28,15 @@ for (const [sym, date, url] of RELEASES) {
   } catch (e) { console.log('ERR', sym, e.message); }
 }
 
-// Ownership filings about a company (Schedule 13D and 13G, filed by holders): whether the company's own filing list
-// (data.sec.gov submissions) carries them, under which form names, and what one looks like. "O" lines.
-for (const [sym, cik] of [['AMZN', 1018724], ['KSS', 885639], ['CVNA', 1690820], ['PLBY', 1803914], ['JBI', 1839839]]) {
+// Ownership filings about a company: the raw XML of a structured Schedule 13G and 13D (primary_doc.xml), every
+// element with text, so the parser can be written against it. "X" lines.
+for (const [sym, cik, acc] of [['KSS', 885639, '0000354204-26-001082'], ['PLBY', 1803914, '0002044274-26-000006'], ['CVNA', 1690820, '0001193125-26-445725'], ['AMZN', 1018724, '0001104659-26-126255']]) {
   try {
     await sleep(300);
-    const r = await fetch(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, {headers: H}); if (!r.ok) throw new Error('http ' + r.status);
-    const j = await r.json(), rc = j.filings.recent, hits = [];
-    rc.form.forEach((f, i) => { if (/13D|13G/i.test(f)) hits.push({f, d: rc.filingDate[i], acc: rc.accessionNumber[i], doc: rc.primaryDocument[i], desc: rc.primaryDocDescription[i]}); });
-    const kinds = {}; for (const h of hits) kinds[h.f] = (kinds[h.f] || 0) + 1;
-    console.log('O', sym, 'recent', rc.form.length, 'ownership', hits.length, JSON.stringify(kinds), 'from', hits.at(-1)?.d, 'files', (j.filings.files || []).length);
-    for (const h of hits.slice(0, 3)) console.log('O', sym, h.f, h.d, h.acc, h.doc, h.desc);
-    const h = hits[0];
-    if (h) {
-      await sleep(300);
-      const x = await fetch(`https://www.sec.gov/Archives/edgar/data/${cik}/${h.acc.replace(/-/g, '')}/${h.doc}`, {headers: H});
-      const t = (await x.text()).replace(/\s+/g, ' ');
-      console.log('O', sym, 'doc', x.status, t.length, t.slice(0, 1800));
-      await sleep(300);
-      const ix = await fetch(`https://www.sec.gov/Archives/edgar/data/${cik}/${h.acc.replace(/-/g, '')}/${h.acc}-index.htm`, {headers: H});
-      const it = (await ix.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-      console.log('O', sym, 'index', ix.status, it.slice(it.indexOf('Filed by') - 10, it.indexOf('Filed by') + 500));
-    }
-  } catch (e) { console.log('O', sym, 'ERR', e.message); }
+    const r = await fetch(`https://www.sec.gov/Archives/edgar/data/${cik}/${acc.replace(/-/g, '')}/primary_doc.xml`, {headers: H});
+    const t = await r.text();
+    console.log('X', sym, acc, r.status, t.length);
+    const re = /<([A-Za-z0-9:]+)[^>]*>([^<]{1,300})<\/\1>/g; let m, n = 0;
+    while ((m = re.exec(t)) && n++ < 120) if (m[2].trim()) console.log('X', sym, m[1], '=', m[2].trim().slice(0, 200));
+  } catch (e) { console.log('X', sym, 'ERR', e.message); }
 }
