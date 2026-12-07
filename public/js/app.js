@@ -868,6 +868,17 @@ function brkSection(ctx) {
     <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">After tax</th>${head}</tr></thead><tbody>${opRows}</tbody></table></div>
     <p class="note">Operating earnings leave out investment gains and losses, realized or not: "focus on operating earnings, paying little attention to gains or losses of any variety" (2018); GAAP earnings are "100% misleading when viewed quarterly or even annually" (2022) and "worse-than-useless" (2023), and the 2025 letter calls operating earnings "the best measure". The 10-K and 10-Q table, after tax and minority interests; LTM is the 10-K year plus this year to date less last year's. ${cite('2017, 2018, 2022, 2023, 2024, 2025')}</p>
     <p class="note"><b>P / operating earnings:</b> ${num(v.pOp) ? fmt.x(v.pOp) : '—'} on LTM (an operating earnings yield of ${num(v.opYield) ? fmt.pct(v.opYield) : '—'} on today's market cap), against ${num(v.at.ni.at(-1)) && num(v.price) && v.shares > 0 ? fmt.x(v.price * v.shares / v.at.ni.at(-1)) : '—'} on GAAP net income.</p>`);
+  // 2. Float and what it costs
+  const F = v.float, pc = x => num(x) ? fmt.pct(x) : '—';
+  if (F.now) {
+    const fr = row('Float at the year\'s end', F.end) + row('Average float', F.avg)
+      + (F.byGroup ? row('Pre-tax underwriting: GEICO', F.byGroup.geico) + row('BH Primary', F.byGroup.primary) + row('Reinsurance (BHRG)', F.byGroup.bhrg) : '')
+      + row('Pre-tax underwriting', F.uwPre, bB, 'total') + row('Cost of float', F.cost, pc, 'total');
+    parts.push(`<h3>Float and its cost</h3>
+      <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col"></th>${head}</tr></thead><tbody>${fr}</tbody></table></div>
+      <p class="note">Cost of float = − pre-tax underwriting ÷ average float, the measure of the 1990s letters' tables and of the 10-Q today; below zero, policyholders pay Berkshire to hold their money. The test is that cost against what borrowing would cost, which the letters take as the long-term Treasury yield (1993): ${num(F.rf) ? fmt.pct(F.rf) + ' on the 10-year today' : 'not loaded'}. Float has "cost us less than nothing" over 55 years (2021) and is worth more than an equal amount of equity while underwriting is profitable (1997, 1998, 2018), so it is not a liability to subtract in full. ${cite('1990–1998, 2018, 2020, 2021, 2024')}</p>
+      <p class="note"><b>Float per B share:</b> ${bPs(F.perShare)} (${bB(F.now.v)} at ${dateFmt(F.now.end)}), on today's fully diluted shares.${F.hist.length > 1 ? ' Float as the filings state it: ' + F.hist.map(x => `${x.end.slice(5) === '12-31' ? x.end.slice(0, 4) : dateFmt(x.end)} ${bB(x.v)}`).join(', ') + '.' : ''} The 2000 and 2001 letters add that retroactive reinsurance means float will rarely be free again; the 2025 letter that the market is softening and Berkshire "will write less".</p>`);
+  }
   return `<section id="brk"><h2>Value review: Berkshire's own yardsticks</h2>
     <p class="lead">How Berkshire's shareholder letters (1977 to 2025) say to value the company, worked out on the latest 10-K and 10-Q. Per-share figures are per Class B share.</p>${parts.join('')}</section>`;
 }

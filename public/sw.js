@@ -1,6 +1,6 @@
 // Ticker Desk service worker: the app shell works offline, and the last data loaded for each
 // company stays readable without a connection. Bump VERSION when shell files change.
-const VERSION = 'td-v138';
+const VERSION = 'td-v139';
 const SHELL = ['/', '/index.html', '/style.css', '/js/app.js', '/js/data.js', '/js/sec.js', '/js/prospectus.js', '/js/brk.js', '/js/asreported.js', '/js/yahoo.js', '/js/movechart.js', '/js/model.js', '/js/dcf.js', '/js/sources.js', '/js/saved.js',
   '/js/checks.js', '/js/known.js', '/js/fmt.js', '/js/compute.js', '/js/hmult.js', '/js/worker.js', '/js/fdso.js', '/js/layouts.js', '/js/naic.js', '/js/ops.js', '/js/text.js', '/js/guidance.js', '/js/retail.js', '/js/capalloc.js', '/js/ptable.js', '/js/quality.js', '/js/periods.js', '/js/forecast.js', '/js/commodity.js', '/js/markethist.js', '/js/segments.js', '/js/debt.js', '/js/betas.js', '/js/bridge.js', '/ir.json', '/market.json',
   '/manifest.webmanifest', '/models.json', '/verified.json', '/icons/icon-192.png', '/icons/icon-512.png'];
