@@ -87,3 +87,33 @@ test('float as the filing states it', () => {
     [{end: '2025-12-31', v: 176e9}, {end: '2020-12-31', v: 138e9}]);
   assert.equal(afterTaxFromText('no table here'), null);
 });
+
+test('pre-tax underwriting by group, 10-K years and 10-Q quarter and year to date', async () => {
+  const {uwPretaxFromText} = await import('../public/js/brk.js');
+  const K2 = `Underwriting results of our insurance businesses are summarized below (dollars in millions).|2025|
+2024|
+2023|
+Pre-tax underwriting earnings:|
+GEICO|$|6,824|
+$|7,813|
+$|3,635|
+BH Primary|785|855|1,374|
+BHRG|1,851|2,737|1,904|
+Pre-tax underwriting earnings|9,460|11,405|6,913|
+Income taxes|2,202|2,385|1,485|
+Net underwriting earnings|$|7,258|$|9,020|$|5,428|`;
+  const k = uwPretaxFromText(K2);
+  assert.deepEqual(k.cols.map(c => c.year), [2025, 2024, 2023]);
+  assert.deepEqual(k.rows.total, [9460e6, 11405e6, 6913e6]);
+  assert.equal(k.rows.geico[0] + k.rows.primary[0] + k.rows.bhrg[0], k.rows.total[0]);
+  const Q2 = `summarized below (dollars in millions).|Third Quarter|First Nine Months|2026|2025|2026|2025|
+Pre-tax underwriting earnings:|GEICO|$|982|$|1,773|$|3,392|$|5,767|
+BH Primary|119|506|868|425|
+BHRG|582|884|1,868|1,227|
+Pre-tax underwriting earnings|1,683|3,163|6,128|7,419|
+Income taxes|331|794|1,328|1,722|`;
+  const q = uwPretaxFromText(Q2);
+  assert.deepEqual(q.cols.map(c => c.kind), ['Q', 'Q', 'YTD', 'YTD']);
+  assert.deepEqual(q.rows.total, [1683e6, 3163e6, 6128e6, 7419e6]);
+  assert.equal(uwPretaxFromText('no table here'), null);
+});
