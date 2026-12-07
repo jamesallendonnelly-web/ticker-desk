@@ -138,6 +138,7 @@ td{text-align:right;font-family:var(--fm);font-variant-numeric:tabular-nums;min-
 td.calc{color:var(--calc);font-style:italic}
 table.wl td,table.wl th{white-space:nowrap}.vbadge{font-size:.72em;border:1px solid var(--rule);border-radius:3px;padding:0 .3em;color:var(--mut);margin-left:.3em}
 td.fr{background:var(--guide);font-style:italic}
+table.tagmap td{white-space:normal;font-size:.85em}table.tagmap code{word-break:break-all}table.tagmap tr.sw td,table.tagmap tr.sw th{background:var(--guide)}
 a.fl{color:inherit;text-decoration:none}a.fl:hover,a.fl:focus-visible{text-decoration:underline dotted;text-underline-offset:3px}
 td.vf{text-decoration:underline solid color-mix(in srgb,var(--up) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
 td.ob{text-decoration:underline dotted var(--mut);text-underline-offset:3px}

@@ -108,7 +108,9 @@ Also from the $0 plan:
 - **Keep every filed version** of a figure; the page shows the latest, and a "as first reported" view is possible.
   Done Dec 7 2026: the statements' "As first reported" button shows each restated amount as first filed (ui.js
   firstReported, from stm.restated); margins and growth stay on today's basis.
-- **Tag map**: a hand-kept table of which XBRL tags fill each line, with per-company overrides.
+- **Tag map**: a hand-kept table of which XBRL tags fill each line, with per-company overrides. Done Dec 7 2026
+  (docs/tagmap.md): the Sources tab shows which tag filled each line year by year and shades lines that changed
+  tags; tagmap.js TAG_OVERRIDES puts a company's own tags first, by CIK, with the reason shown on the page.
 - **Usage budget**: count calls per source per day; stop a job before a free cap is hit.
 - **Staleness alert**: the health check opens an issue if pages haven't rebuilt in 36 hours. Done Dec 7 2026
   (scripts/staleness.mjs; also flags pages still on an older parser 12 hours after a bump; closes itself when fresh).

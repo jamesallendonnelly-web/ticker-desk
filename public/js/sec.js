@@ -9,6 +9,8 @@
 // - Restatements: when two filings report the same period, the later filing wins.
 // - Balance sheet: point-in-time values at each fiscal year end and quarter end.
 
+import {tagsFor} from './tagmap.js';
+
 const DAY = 86400000;
 const dur = (s, e) => (Date.parse(e) - Date.parse(s)) / DAY + 1;
 const near = (a, b, tol = 10) => Math.abs(Date.parse(a) - Date.parse(b)) <= tol * DAY;
@@ -248,6 +250,7 @@ const IFRS_DA_PARTS = ['DepreciationPropertyPlantAndEquipment', 'AmortisationInt
 // (shares × factor, per-share ÷ factor) and marked adjusted. Filings after the split restate the
 // recent comparatives themselves; older periods only exist on the old basis.
 let SPLITS = [];
+let CIK = 0;   // the company being parsed, for its hand-kept tag choices (tagmap.js)
 function adjustForSplits(e, unit) {
   if (!SPLITS.length || !(unit === 'shares' || /\/shares$/.test(unit))) return e;
   let f = 1;
@@ -396,7 +399,7 @@ function currencyOf(facts) {
 function sources(facts, name, currency) {
   const def = LINES[name];
   const unit = def.unit === 'USD/shares' ? currency + '/shares' : (def.unit || currency);
-  const out = def.tags.map(t => entries(facts, def.dei ? 'dei' : 'us-gaap', t, unit));
+  const out = tagsFor(name, def.tags, CIK).map(t => entries(facts, def.dei ? 'dei' : 'us-gaap', t, unit));
   for (const t of IFRS[name] || []) out.push(entries(facts, 'ifrs-full', t, unit));
   return out.filter(l => l.length);
 }
@@ -659,6 +662,7 @@ function repairStale(data, basis, since, annual, quarters) {
 export function parseCompanyFacts(json) {
   const facts = json && json.facts ? json.facts : json;   // accepts the whole companyfacts file
   const currency = currencyOf(facts);
+  CIK = +(json?.cik || 0);
   SPLITS = []; const splits = detectSplits(facts); SPLITS = splits;
   const fys = fiscalYears(facts, currency);
   if (!fys.length) return {ok: false, error: 'No annual financial statements in the SEC data', currency};
@@ -949,7 +953,7 @@ export function cellSources(facts, currency, data, annual, quarters) {
   for (const [name, row] of Object.entries(data)) {
     const def = LINES[name]; if (!def) continue;
     const unit = def.unit === 'USD/shares' ? currency + '/shares' : (def.unit || currency);
-    const lists = [...def.tags.map(g => [(def.dei ? 'dei:' : 'us-gaap:') + g, entries(facts, def.dei ? 'dei' : 'us-gaap', g, unit)]),
+    const lists = [...tagsFor(name, def.tags, CIK).map(g => [(def.dei ? 'dei:' : 'us-gaap:') + g, entries(facts, def.dei ? 'dei' : 'us-gaap', g, unit)]),
       ...(IFRS[name] || []).map(g => ['ifrs-full:' + g, entries(facts, 'ifrs-full', g, unit)])].filter(([, l]) => l.length);
     if (!lists.length) continue;
     const out = {}; let first = null;

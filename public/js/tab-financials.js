@@ -141,6 +141,8 @@ const BS = [
   ['Operating lease liabilities', 'lease', 'm'], ['Rent (operating lease cost)', 'leaseRent', 'm'], ['EBITDAR', 'ebitdar', 'm'], ['Lease-adjusted net debt', 'netDebtLeaseAdj', 'm'],
   ['Lease-adjusted net debt ÷ EBITDAR', 'netDebtLeaseAdjToEbitdar', 'x', 'ratio', 'lowGood'], ['Lease-adjusted invested capital', 'investedCapLeaseAdj', 'm'], ['Book value per share', 'bvps', 'ps'],
 ];
+// The statements' rows, for the Sources tab's tag map
+export const STATEMENT_ROWS = [['Income statement', PL], ['Cash flow', CF], ['Balance sheet', BS]];
 const LNAME = {revenue: 'revenue', cogs: 'cost of revenue', grossProfit: 'gross profit', opIncome: 'operating income', pretax: 'pretax income', sga: 'SG&A', otherOpIncome: 'other operating income'};
 // Years the company filed in another currency only (CRON's IFRS 40-Fs in CAD before it moved to US GAAP in USD):
 // shown as filed, not converted

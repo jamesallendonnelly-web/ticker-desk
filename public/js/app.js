@@ -10,7 +10,7 @@ import {asRepSection, capSection, roeSection, roicSection, statements, typeSecti
 import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection} from './tab-industry.js';
 import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, wireHead} from './tab-overview.js';
 import {eventsSection, paySection, researchSection} from './tab-research.js';
-import {checksSection, filingsSection, materialsSection, notesSection} from './tab-sources.js';
+import {checksSection, filingsSection, materialsSection, notesSection, tagMapSection} from './tab-sources.js';
 import {bridgeOf, bridgeSection, brkSection, ctxB, dcfUI, modelSection, valueSection, wireModel} from './tab-valuation.js';
 import {$, ago, esc, etTime, num, salesOnly, showKpis, store, tipify} from './ui.js';
 import {st} from './state.js';
@@ -293,6 +293,7 @@ function sectionsOf(ctx) {
     S('research', [['ev', 'Events']], () => eventsSection(ctx)),
     S('research', [['pay', 'Pay']], () => paySection(ctx)),
     S('sources', [ctx.checks.length && ['chk', 'Checks']], () => checksSection(ctx)),
+    S('sources', [co.stm?.src && ['tags', 'Tag map']], () => tagMapSection(co)),
     S('sources', [['ir', 'Materials']], () => materialsSection(co)),
     S('sources', [['fil', 'Filings']], () => filingsSection(co)),
     S('sources', [['notes', 'Notes']], () => notesSection(co, ctx)),
