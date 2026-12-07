@@ -1,4 +1,4 @@
-// Prints what live sources look like (also the Max-range and short interest sources, "P" lines), so parsers can be checked against them. Read-only.
+// Prints what live sources look like (also ownership filings about a company, "O" lines), so parsers can be checked against them. Read-only.
 // Now: the outlook section of a few recent earnings releases (public SEC filings) beside what the site reads from
 // it, for the hand spot-check of guidance (docs/spotcheck.md). Prints "L <ticker> <line>" for the release's outlook
 // lines, "K <ticker> <line>" for its KPI lines and "R <ticker> <metric> <low> <high> <period>" for each figure read.
@@ -28,21 +28,27 @@ for (const [sym, date, url] of RELEASES) {
   } catch (e) { console.log('ERR', sym, e.message); }
 }
 
-// Max range and short interest sources: what Stooq's whole history and FINRA's short interest data look like
-const UAB = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'};
-for (const [name, url, opt] of [
-  ['nasdaq-max', 'https://api.nasdaq.com/api/quote/AMZN/historical?assetclass=stocks&fromdate=1990-01-01&todate=2026-12-07&limit=9999', {headers: {...UAB, Accept: 'application/json', Origin: 'https://www.nasdaq.com', Referer: 'https://www.nasdaq.com/'}}],
-  ['finra-si', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'application/json'},
-    body: JSON.stringify({limit: 60, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'AMZN'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2025-11-01', endDate: '2026-12-31'}]})}],
-  ['finra-si-brk-space', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'application/json'},
-    body: JSON.stringify({limit: 60, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'BRK B'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2025-11-01', endDate: '2026-12-31'}]})}],
-  ['finra-si-brk-name', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'application/json'},
-    body: JSON.stringify({limit: 5, compareFilters: [{compareType: 'equal', fieldName: 'issueName', fieldValue: 'Berkshire Hathaway Inc. Class B'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2026-10-01', endDate: '2026-12-31'}]})}],
-  ['finra-si-brkb', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'application/json'},
-    body: JSON.stringify({limit: 5, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'BRKB'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2026-10-01', endDate: '2026-12-31'}]})}],
-  ['finra-si-csv', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest?limit=2', {headers: {...UAB, Accept: 'text/plain'}}],
-]) {
-  try { const r = await fetch(url, opt); const t = await r.text(); const ls = t.split('\n');
-    console.log('P', name, r.status, r.headers.get('content-type'), ls.length, 'lines |', ls.slice(0, 3).join(' / ').slice(0, 500), '| …', ls.slice(-3).join(' / ').slice(-300)); }
-  catch (e) { console.log('P', name, 'ERR', e.message); }
+// Ownership filings about a company (Schedule 13D and 13G, filed by holders): whether the company's own filing list
+// (data.sec.gov submissions) carries them, under which form names, and what one looks like. "O" lines.
+for (const [sym, cik] of [['AMZN', 1018724], ['KSS', 885639], ['CVNA', 1690820], ['PLBY', 1803914], ['JBI', 1839839]]) {
+  try {
+    await sleep(300);
+    const r = await fetch(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, {headers: H}); if (!r.ok) throw new Error('http ' + r.status);
+    const j = await r.json(), rc = j.filings.recent, hits = [];
+    rc.form.forEach((f, i) => { if (/13D|13G/i.test(f)) hits.push({f, d: rc.filingDate[i], acc: rc.accessionNumber[i], doc: rc.primaryDocument[i], desc: rc.primaryDocDescription[i]}); });
+    const kinds = {}; for (const h of hits) kinds[h.f] = (kinds[h.f] || 0) + 1;
+    console.log('O', sym, 'recent', rc.form.length, 'ownership', hits.length, JSON.stringify(kinds), 'from', hits.at(-1)?.d, 'files', (j.filings.files || []).length);
+    for (const h of hits.slice(0, 3)) console.log('O', sym, h.f, h.d, h.acc, h.doc, h.desc);
+    const h = hits[0];
+    if (h) {
+      await sleep(300);
+      const x = await fetch(`https://www.sec.gov/Archives/edgar/data/${cik}/${h.acc.replace(/-/g, '')}/${h.doc}`, {headers: H});
+      const t = (await x.text()).replace(/\s+/g, ' ');
+      console.log('O', sym, 'doc', x.status, t.length, t.slice(0, 1800));
+      await sleep(300);
+      const ix = await fetch(`https://www.sec.gov/Archives/edgar/data/${cik}/${h.acc.replace(/-/g, '')}/${h.acc}-index.htm`, {headers: H});
+      const it = (await ix.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      console.log('O', sym, 'index', ix.status, it.slice(it.indexOf('Filed by') - 10, it.indexOf('Filed by') + 500));
+    }
+  } catch (e) { console.log('O', sym, 'ERR', e.message); }
 }
