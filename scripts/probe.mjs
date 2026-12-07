@@ -1,7 +1,7 @@
 // Prints what live sources look like, so parsers can be checked against them. Read-only.
 // Now: the outlook section of a few recent earnings releases (public SEC filings) beside what the site reads from
 // it, for the hand spot-check of guidance (docs/spotcheck.md). Prints "L <ticker> <line>" for the release's outlook
-// lines and "R <ticker> <metric> <low> <high> <period>" for each figure read.
+// lines, "K <ticker> <line>" for its KPI lines and "R <ticker> <metric> <low> <high> <period>" for each figure read.
 import {htmlToText, extractOutlook} from '../public/js/text.js';
 const UA = process.env.SEC_UA || 'TickerDesk personal research';
 const H = {'User-Agent': UA, 'Accept-Encoding': 'gzip, deflate'};
@@ -21,6 +21,8 @@ for (const [sym, date, url] of RELEASES) {
     const keep = new Set();
     lines.forEach((l, i) => { if (/\b(outlook|guidance)\b/i.test(l) && !/forward-looking|safe harbor/i.test(l)) for (let k = i; k < Math.min(lines.length, i + 14); k++) keep.add(k); });
     for (const i of [...keep].sort((a, b) => a - b).slice(0, 60)) console.log('L', sym, lines[i].slice(0, 400));
+    // retail KPI lines (comparable sales, store counts), for the KPI spot-check
+    for (const l of lines.filter(l => /comparable sales|ending Q\d with|stores? (?:as of|at (?:the )?(?:end|quarter))|operat\w+ [\d,]+ (?:stores|restaurants)/i.test(l)).slice(0, 8)) console.log('K', sym, l.slice(0, 300));
     for (const it of extractOutlook(text, date).items) console.log('R', sym, it.metric, it.low, it.high, it.unit, it.period.label);
     console.log('END', sym);
   } catch (e) { console.log('ERR', sym, e.message); }
