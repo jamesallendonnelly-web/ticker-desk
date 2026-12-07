@@ -1,0 +1,176 @@
+{
+  "ticker": "GFL",
+  "verified": "2026-12-07",
+  "fixture": "tests/fixtures/sec-GFL.json.gz",
+  "units": "CAD millions, except per-share (CAD)",
+  "tolerance": {
+    "amount": 0.5,
+    "perShare": 0.005,
+    "shares": 0.05
+  },
+  "notes": [
+    "GFL files a 40-F each year under IFRS, in Canadian dollars, with no quarterly reports to the SEC, so only years are checked.",
+    "Basis: the FY2025 40-F re-presents 2024 without Environmental Services (sold in 2025, discontinued operations). Revenue and pretax are continuing operations; FY2023 and earlier are as first reported and marked as another basis on the site. Net income and EPS are totals attributable to GFL (diluted continuing EPS: 0.56 in 2025, -2.53 in 2024).",
+    "D&A is the cash flow statement's depreciation of property and equipment plus amortization of intangible assets, for the whole company including Environmental Services until its sale; the income statement shows neither.",
+    "The income statement has no operating income line (interest, foreign exchange and divestiture gains sit among expenses), so the site shows none.",
+    "Debt is the balance sheet's long-term debt rows, current and non-current. Lease obligations ($510.5M in 2025) are not in it."
+  ],
+  "sources": {
+    "F25": "40-F FY2025 (0001104659-26-016748)",
+    "F24": "40-F FY2024 (0001104659-25-017743)"
+  },
+  "figures": {
+    "revenue": {
+      "FY2025": [
+        6615.9,
+        "F25"
+      ],
+      "FY2024": [
+        6138.8,
+        "F25"
+      ],
+      "FY2023": [
+        7515.5,
+        "F24"
+      ]
+    },
+    "pretax": {
+      "FY2025": [
+        226.9,
+        "F25"
+      ],
+      "FY2024": [
+        -1123.9,
+        "F25"
+      ],
+      "FY2023": [
+        192.1,
+        "F24"
+      ]
+    },
+    "netIncome": {
+      "FY2025": [
+        3834.1,
+        "F25"
+      ],
+      "FY2024": [
+        -722.7,
+        "F25"
+      ],
+      "FY2023": [
+        45.4,
+        "F24"
+      ]
+    },
+    "epsDiluted": {
+      "FY2025": [
+        9.99,
+        "F25"
+      ],
+      "FY2024": [
+        -2.11,
+        "F25"
+      ],
+      "FY2023": [
+        -0.13,
+        "F24"
+      ]
+    },
+    "cfo": {
+      "FY2025": [
+        1316.0,
+        "F25"
+      ],
+      "FY2024": [
+        1540.2,
+        "F25"
+      ]
+    },
+    "capexPPE": {
+      "FY2025": [
+        1141.4,
+        "F25"
+      ],
+      "FY2024": [
+        1193.0,
+        "F25"
+      ]
+    },
+    "da": {
+      "FY2025": [
+        1316.1,
+        "F25"
+      ],
+      "FY2024": [
+        1567.8,
+        "F25"
+      ]
+    },
+    "cash": {
+      "FY2025": [
+        85.6,
+        "F25"
+      ],
+      "FY2024": [
+        133.8,
+        "F25"
+      ]
+    },
+    "assets": {
+      "FY2025": [
+        19295.2,
+        "F25"
+      ],
+      "FY2024": [
+        21207.4,
+        "F25"
+      ]
+    },
+    "equity": {
+      "FY2025": [
+        7302.8,
+        "F25"
+      ],
+      "FY2024": [
+        6978.4,
+        "F25"
+      ]
+    },
+    "equityTotal": {
+      "FY2025": [
+        7485.4,
+        "F25"
+      ],
+      "FY2024": [
+        7221.7,
+        "F25"
+      ]
+    },
+    "debtCurrent": {
+      "FY2024": [
+        1146.5,
+        "F25"
+      ]
+    },
+    "debtNoncurrent": {
+      "FY2025": [
+        7422.6,
+        "F25"
+      ],
+      "FY2024": [
+        8853.0,
+        "F25"
+      ]
+    },
+    "debtTotal": {
+      "FY2025": [
+        7422.6,
+        "F25"
+      ],
+      "FY2024": [
+        9999.5,
+        "F25"
+      ]
+    }
+  }
+}

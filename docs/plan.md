@@ -53,6 +53,9 @@ without New Zealand, as the FY2025 10-K recast). Fixed on the way: capex without
 continuing operations without depletion from large timberland sales, and debt at carrying value. Open: Q4-2024
 revenue ($650.5M) may mix the recast year with first-reported quarters; quarters and Q1-2026 (PotlatchDeltic
 merger) not checked yet.
+**GFL** (Dec 7 2026; 30 figures, FY2023-FY2025, against its FY2025 and FY2024 40-Fs; IFRS, Canadian dollars,
+no quarterly filings). Every figure matched; nothing to fix. Open: D&A is the whole company's (the cash flow
+statement doesn't split it), and there is no operating income line to read.
 How to verify the next company: `node scripts/golden-fixture.mjs TICKER`, read the statements of each 10-K and
 10-Q, write tests/golden/TICKER.json (MLM and CVNA show the format; per-share and share figures on today's split
 basis), fix what fails with a test, then `node scripts/verified.mjs` so the page shows the date.
