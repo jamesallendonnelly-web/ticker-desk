@@ -38,6 +38,13 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     const hit = await page.$('#trend .hit:last-of-type');
     if (hit) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
       await page.screenshot({path: `shots/${s}-${name}-trend.png`}); } catch (e) { errs.push('trend hover ' + e.message.split('\n')[0]); }
+    // the header multiples on each basis (desktop only): fiscal, then calendar where the switch shows
+    if (!mobile) try {
+      for (const b of ['fy', 'cy']) {
+        const btn = await page.$(`#hm button[data-hb="${b}"]`); if (btn) { await btn.click(); await page.waitForTimeout(400); } else if (b === 'cy') break;
+        const hm = await page.$('#hm'); if (hm) { await hm.scrollIntoViewIfNeeded().catch(() => {}); console.log(`IMG ${s}-${name}-hm-${b} ${(await hm.screenshot({type: 'jpeg', quality: 60, scale: 'css'})).toString('base64')}`); }
+      }
+    } catch (e) { errs.push('hm ' + e.message.split('\n')[0]); }
     // the Financials tab's P&L table (desktop only), for checking the statements' cell marks
     if (!mobile) try {
       await page.goto(`${site}/#/t/${encodeURIComponent(s)}/financials`, {waitUntil: 'domcontentloaded', timeout: 90000});
