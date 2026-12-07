@@ -52,6 +52,13 @@ for (const [name, viewport, dpr, mobile] of sizes) {
       const pl = await page.$('#pl');
       if (pl) console.log(`IMG ${s}-${name}-pl ${(await pl.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
     } catch (e) { errs.push('pl ' + e.message.split('\n')[0]); }
+    // Berkshire's Value review on the Valuation tab
+    if (/^BRK/.test(s)) try {
+      await page.goto(`${site}/#/t/${encodeURIComponent(s)}/valuation`, {waitUntil: 'domcontentloaded', timeout: 90000});
+      await page.waitForSelector('#brk', {timeout: 60000}); await page.waitForTimeout(1500);
+      const b = await page.$('#brk');
+      if (b) console.log(`IMG ${s}-${name}-brk ${(await b.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
+    } catch (e) { errs.push('brk ' + e.message.split('\n')[0]); }
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     console.log(`${s} ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;
   }
