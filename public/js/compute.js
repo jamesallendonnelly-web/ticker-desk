@@ -15,7 +15,7 @@ import {tieGaps, segModel, isTie, revenueConcept, flatSegments} from './segments
 import {forecast, extend, guideTargets, kpiSeries, oneOffSeries, groupInputs} from './forecast.js';
 import {big, dateFmt} from './fmt.js';
 import {headMultiples} from './hmult.js';
-import {brkValue} from './brk.js';
+import {brkValue, opEarningsLines} from './brk.js';
 
 const num = v => typeof v === 'number' && isFinite(v);
 export const latestOutlook = deep => Object.values(deep?.outlooks || {}).filter(o => o.items?.length && o.kind !== 'IM').sort((a, b) => b.date.localeCompare(a.date))[0] || null;
@@ -74,6 +74,8 @@ export function computeCtx(co0, o = {}) {
   // Multiples by year for the header, on fiscal and calendar years (the page switches between them without a recount)
   const hk = type === 'bank' ? 'bank' : type === 'insurer' ? 'ins' : co.bdc ? 'bdc' : co.financial ? 'cap' : 'std';
   const ho = {price: pxSameCur(co, p) ? px?.last : null, ev: val.ev, mcap: val.mcap, kind: hk, terms: co.terms, listedOn, cet1Now: hk === 'bank' ? latestCet1(co, o.adj) : null, cet1Fy: hk === 'bank' ? co.bankCapital?.fy || null : null, cet1Min: co.bankCapital?.head?.cet1Min?.v};
+  // Berkshire's header P/E on operating earnings, the letters' measure (2018, 2025), not GAAP net income with its gains
+  if (brk) opEarningsLines(mv, brk);
   const hm = mv && num(val.mcap) ? {fy: headMultiples(mv, ho, 'fy'), cy: headMultiples(mv, ho, 'cy')} : null;
   return {co: co0, px: co.price, fx: fxr, p, m, mv, val, cur, fd, shares, type, deep, typeSecs, empRows, tv, ntm, dc, dcfRes, checks, kpis, fc, cv, fcWhy, tr, hm, brk};
 }

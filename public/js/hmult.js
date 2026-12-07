@@ -117,7 +117,10 @@ export function headMultiples(m, {price, ev, mcap = null, kind = 'std', terms, c
   const tbv = c => { const e = c.bal('equity'); if (!num(e)) return null; return e - (c.bal('preferred') || 0) - (c.bal('goodwill') || 0) - (c.bal('intangibles') || 0); };
   if (kind === 'std') rows.push({id: 'ev', label: 'EV / EBITDA', unit: 'x', vals: per(c => ratio(ev, c.flow('ebitda'))), tip: 'Today\'s enterprise value (capital structure) ÷ the year\'s EBITDA'});
   else rows.push({id: 'tbv', label: kind === 'bdc' ? 'P / NAV' : 'P / TBV', unit: 'x', vals: per(c => ratio(price, c.bal('tbvps')) ?? ratio(mcap, kind === 'bdc' ? c.bal('equity') : tbv(c))), tip: `Today's price ÷ ${kind === 'bdc' ? 'net asset value' : 'tangible book value'} per share at the year's end (market cap ÷ the total where per-share figures aren't reported)`});
-  rows.push({id: 'pe', label: 'P / E', unit: 'x', vals: per(c => ratio(price, c.flow('eps')) ?? ratio(mcap, c.flow('netIncome'))), tip: 'Today\'s price ÷ the year\'s diluted EPS (market cap ÷ net income where EPS isn\'t reported per traded share)'});
+  // Berkshire: operating earnings, which leave out investment gains and losses (its letters, 2018 and 2025)
+  if (m.lines.opEarnings && cols.some(c => num(c.flow('opEarnings', false)))) rows.push({id: 'pe', label: 'P / operating earnings', unit: 'x', vals: per(c => ratio(mcap, c.flow('opEarnings'))),
+    tip: 'Today\'s market cap ÷ the year\'s operating earnings: net earnings without investment gains, losses and impairments, the measure Berkshire\'s letters use (2018, 2025). Reported years from the 10-K; the year in progress is the model\'s net income less this year\'s gains to date; later years the model\'s net income, which forecasts no gains'});
+  else rows.push({id: 'pe', label: 'P / E', unit: 'x', vals: per(c => ratio(price, c.flow('eps')) ?? ratio(mcap, c.flow('netIncome'))), tip: 'Today\'s price ÷ the year\'s diluted EPS (market cap ÷ net income where EPS isn\'t reported per traded share)'});
   // years that ended before the listing paid their dividends to private owners: no yield on today's price
   const pre = c => num(listedOn) && num(c.end) && c.end < listedOn;
   const dv = per(c => { if (pre(c)) return null; const d = dps(c); return num(d) ? d / price : null; });
