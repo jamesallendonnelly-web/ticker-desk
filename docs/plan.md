@@ -126,7 +126,7 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
 - Targets on a mid-range phone: saved company opens under 1 s, no freeze over 0.1 s, each tab 5–10 screens.
   (Measured Dec 5: about 4 s to open, freezes up to 1.9 s, 1.2–1.5 s on every redraw, page about 65 screens long.)
 - Overview first screen: name, price, the benchmark chart with callouts, insider bars, then key tiles.
-- Self-host fonts; split public/js/app.js (225 KB) into one module per section.
+- Self-host fonts: done Dec 7 2026 (public/fonts, latin and latin-ext only, OFL). Split public/js/app.js into one module per section: still to do.
 
 ## Phase 3: daily use and change alerts
 - Home = watchlist: price, day move, P/E, next earnings date, verified badge, new filings since last look.
