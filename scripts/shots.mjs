@@ -38,6 +38,13 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     const hit = await page.$('#trend .hit:last-of-type');
     if (hit) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
       await page.screenshot({path: `shots/${s}-${name}-trend.png`}); } catch (e) { errs.push('trend hover ' + e.message.split('\n')[0]); }
+    // the Financials tab's P&L table (desktop only), for checking the statements' cell marks
+    if (!mobile) try {
+      await page.goto(`${site}/#/t/${encodeURIComponent(s)}/financials`, {waitUntil: 'domcontentloaded', timeout: 90000});
+      await page.waitForSelector('#pl table', {timeout: 60000}); await page.waitForTimeout(1500);
+      const pl = await page.$('#pl');
+      if (pl) console.log(`IMG ${s}-${name}-pl ${(await pl.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
+    } catch (e) { errs.push('pl ' + e.message.split('\n')[0]); }
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     console.log(`${s} ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;
   }
