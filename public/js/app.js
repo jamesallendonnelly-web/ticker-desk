@@ -906,6 +906,25 @@ function brkSection(ctx) {
         ${hr('Investments', 'inv', T.invPs, bPs)}${hr('Pre-tax earnings outside insurance', 'pre', T.prePs, x => num(x) && Math.abs(x) < 100 ? cPs(x) : bPs(x))}</tbody></table></div>
       <p class="note">History from the letters (1970 to 2010 from the 2010 letter's table, then each year's letter; 2015 includes underwriting), per A share as the letters print them; today's figures are 1,500 B shares. Investments per share have compounded ${num(T.cagr.inv15) ? fmt.pct(T.cagr.inv15) : '—'} a year since 2015 and ${num(T.cagr.inv70) ? fmt.pct(T.cagr.inv70) : '—'} since 1970; pre-tax earnings per share ${num(T.cagr.pre70) ? fmt.pct(T.cagr.pre70) : '—'} since 1970. The 2015 letter, which put the compounding at 18.9% for investments since 1970, was the last to print the table. ${cite('2010–2015')}</p>`);
   }
+  // 4. Price against value, and the buyback test
+  const Bu = v.buy, C = v.cash, rv = ctx.co.research?.value;
+  if (Bu) {
+    const lo = T?.mults?.[0]?.vTax ?? T?.mults?.[0]?.v, hi = T?.mults?.[2]?.vUw ?? T?.mults?.[2]?.v;
+    const fr = (label, val, note = '') => `<tr><th scope="row" class="lft">${label}</th><td class="calc">${val}</td><td class="lft note">${note}</td></tr>`;
+    const rows = fr('Book value per B share', bPs(Bu.bookPs), `${bB(Bu.book)} of shareholders' equity`)
+      + fr('Price ÷ book', num(Bu.pb) ? fmt.x(Bu.pb) : '—', 'The letters dropped book value as the yardstick in 2018: it misses what the businesses are worth')
+      + fr('120% of book', bPs(Bu.x120), 'The 2012–2018 buyback limit (110% from 2011); retired in 2018')
+      + fr('Value, conservatively', bPs(Bu.ivLow), 'The low end of the two-column range above: 8x, net of tax on the stocks\' gains')
+      + fr('Price ÷ that value', num(Bu.pIv) ? fmt.x(Bu.pIv) : '—', Bu.pIv > 1 ? 'Above it: on this yardstick buybacks would not add value per share' : 'Below it: buybacks add value per share')
+      + fr('Buybacks, LTM', bB(Bu.bb), 'Cash paid for its own shares')
+      + (C ? fr('Cash and T-bills above the $30B floor', bB(C.above), `${bB(C.liquid)} held, net of bills bought and not yet paid`) : '');
+    const mine = rv && [rv.bear, rv.base, rv.bull].some(num) && num(lo) && num(hi)
+      ? `<p class="note"><b>Against your values:</b> bear ${bPs(rv.bear)}, base ${bPs(rv.base)}, bull ${bPs(rv.bull)}; the letters' yardsticks give ${bPs(lo)} to ${bPs(hi)} (8x net of tax to 12x with average underwriting). ${num(rv.base) ? (rv.base > hi ? 'Your base is above the whole range.' : rv.base < lo ? 'Your base is below the whole range.' : `Your base sits ${fmt.pct((rv.base - lo) / (hi - lo))} of the way up it.`) : ''}</p>` : '';
+    parts.push(`<h3>Price against value, and buybacks</h3>
+      <div class="tw"><table class="gtab"><tbody>${rows}</tbody></table></div>
+      <p class="note">Berkshire buys back stock only below "intrinsic value, conservatively determined" and never if cash, equivalents and Treasury bills would fall under $30 billion (10-Q; the floor is the 2021 letter's). Buying above value destroys it for the holders who stay (2011, 2012, 2016). ${cite('2011, 2012, 2016, 2018, 2021')}</p>${mine}
+      <p class="note"><b>The five groves (2018):</b> the operating businesses, the stocks, the equity-method stakes, cash and bonds, and insurance, each to be valued on its own; the first four are the two columns above, and insurance comes in through its float and underwriting. <b>Look-through earnings</b> (1990 to 2000, and since): Berkshire's share of its investees' retained earnings counts as much as the dividends it receives, but the filings do not report it. The letters' own figures: Berkshire's share of the Big Four's 2014 earnings was $4.7B, of which $1.6B came as dividends; the top five retained $6.8B against $3.0B paid out in 2018, the top ten $8.3B against $3.8B in 2019; and its share of Apple's 2021 earnings was $5.6B, against $0.8B of dividends. ${cite('1990–2000, 2014, 2018, 2019, 2021')}</p>`);
+  }
   return `<section id="brk"><h2>Value review: Berkshire's own yardsticks</h2>
     <p class="lead">How Berkshire's shareholder letters (1977 to 2025) say to value the company, worked out on the latest 10-K and 10-Q. Per-share figures are per Class B share.</p>${parts.join('')}</section>`;
 }
