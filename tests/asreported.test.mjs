@@ -126,6 +126,16 @@ test('reconcile: the statement table corrects a mis-dated tagged total and says 
   assert.equal(s2.data.assets['Q1-2025'].v, 772e6); assert.equal(fixes.length, 1); assert.equal(stm.data.assets['Q1-2025'].v, 748e6);
 });
 
+test('reconcile: held-to-maturity securities the data feed gives only as one total fill the investment lines (uniQure)', async () => {
+  const {reconcile} = await import('../public/js/asreported.js');
+  const stm = {annual: [], quarters: [{key: 'Q3-2026', label: '3Q26'}], data: {cash: {'Q3-2026': {v: 98.4e6}}}};
+  const C = 'us-gaap:DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLoss';
+  const asRep = {bs: {rows: [{key: C + 'Current', concept: C + 'Current', label: 'Current investment securities'}, {key: C + 'Noncurrent', concept: C + 'Noncurrent', label: 'Non-current investment securities'}],
+    vals: {[C + 'Current']: {'Q3-2026': 570.0e6}, [C + 'Noncurrent']: {'Q3-2026': 100.0e6}}, derived: {}}};
+  const {stm: s2} = reconcile(stm, asRep);
+  assert.equal(s2.data.stInvest['Q3-2026'].v, 570e6); assert.equal(s2.data.ltInvest['Q3-2026'].v, 100e6);
+});
+
 test('reconcile: D&A under the company\'s own tag, and capex split by continuing and discontinued operations', async () => {
   const {reconcile} = await import('../public/js/asreported.js');
   const stm = {annual: [{key: 'FY2024', label: 'FY24'}, {key: 'FY2025', label: 'FY25'}], quarters: [],

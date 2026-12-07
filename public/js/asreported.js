@@ -380,6 +380,10 @@ const FIX = [
   // for sale (TPB 2024: $48.9M against $46.2M on the face); the newest filing's row first (a recast balance sheet), and
   // a nil filled in where a filing has no such row is no figure
   ['bs', /:(Cash|CashAndCashEquivalentsAtCarryingValue)$/, 'cash', {unless: /:CashEquivalentsAtCarryingValue$/, nz: true, newest: true}],
+  // held-to-maturity securities, which the data feed gives only as one total (uniQure holds its cash in them: $570M
+  // current, $100M noncurrent at 3Q26); these only fill gaps
+  ['bs', /:(DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLossCurrent|HeldToMaturitySecuritiesCurrent)$/, 'stInvest', {fill: true}],
+  ['bs', /:(DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLossNoncurrent|HeldToMaturitySecuritiesNoncurrent)$/, 'ltInvest', {fill: true}],
   ['bs', /:(AccountsReceivableNetCurrent|ReceivablesNetCurrent)$/, 'receivables', {fill: true, zero: true}],
   ['bs', /:(InventoryNet)$/, 'inventory', {fill: true, zero: true}],
   // per-share figures and share counts don't add up over quarters, so only periods the statement shows itself fill

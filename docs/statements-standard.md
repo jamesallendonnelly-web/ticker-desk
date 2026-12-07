@@ -231,3 +231,6 @@ note under the tables names any years in another currency.
   second quarter: $0.9M) and the cash flow statement's whole D&A year to date ($4.2M); its 2026 D&A estimate had
   fallen to half of 2025's. The same rule moves quarters of stock pay at EVC, CVNA, HTGC, CLPT, NRP and Clear (YOU.L),
   QURE's D&A, and RYN's third-quarter 2024 capex onto its capital expenditures line ($16.2M, not $24.0M).
+- **Held-to-maturity securities as investments** (QURE). The data feed gives uniQure's held-to-maturity securities
+  only as one total; the balance sheet's current and noncurrent rows now fill short- and long-term investments
+  ($570M and $100M at 3Q26), so enterprise value is $916M, not $1,586M.
