@@ -2,7 +2,7 @@
  "_meta": {
   "syncedAt": "2026-12-06T23:24:52.102Z",
   "tickers": 32,
-  "driveCheckedAt": "2026-12-04T19:41:22.829Z"
+  "driveCheckedAt": "2026-12-07T03:40:22.120Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -7016,6 +7016,16 @@
   },
   "newDocs": [
    {
+    "title": "NTDOY - Financial Model Summary - 2026-12-05.md",
+    "url": "https://docs.google.com/document/d/1xAvjaOJXZ8penLAyUbBCx2EYp6Zn7SsX/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-06"
+   },
+   {
+    "title": "NTDOY - Company Research Document - 2026-12-02.md",
+    "url": "https://docs.google.com/document/d/1Kp7JUStBIStJX4uN73jGLXdhrSt8_HqL/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-06"
+   },
+   {
     "title": "NTDOY - Earnings and Financial Data Refresh - 2026-11-19.md",
     "url": "https://docs.google.com/document/d/1DTmHBLnbV4U-LGKX3aZ_MvsZoKNSWvzF/edit?usp=drivesdk&rtpof=true&sd=true",
     "date": "2026-11-20"
@@ -7033,16 +7043,6 @@
    {
     "title": "NTDOY - H1 FY2027 dividend notice.pdf",
     "url": "https://drive.google.com/file/d/1xkrvl2_hAfTxeJP2pbMlVp20CW5HKESU/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "NTDOY - H1 FY2027 financial results explanatory material.pdf",
-    "url": "https://drive.google.com/file/d/1fTUq2dL4qMVhsSbn1UoU4PfN3hlu9dOW/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "NTDOY - H1 FY2027 consolidated financial results.pdf",
-    "url": "https://drive.google.com/file/d/1-zAPuF1b49fXlaZBpd_zsEaUqVgOMVDx/view?usp=drivesdk",
     "date": "2026-11-20"
    }
   ]
@@ -8650,6 +8650,23 @@
     "Adjusted EBITDA also adds back transaction, transition and severance costs and impairments, so the model calibrates to Playboy's reported figure.",
     "The $144.9M of term loans at 10.42% mature in May 2028; UTG closing proceeds go to prepay them."
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "PLBY - Financial Model Summary - 2026-12-05.md",
+    "url": "https://docs.google.com/document/d/1n1ZolN8Rd0vDXuPXCfDIy_22wesZnV8w/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-06"
+   },
+   {
+    "title": "PLBY - Deep Dive - 2026-12-02.md",
+    "url": "https://docs.google.com/document/d/1KymkvDA8COBdz7TtSrfOcx-y1qDpNimc/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-06"
+   },
+   {
+    "title": "PLBY - Company Research Document - 2026-12-03.md",
+    "url": "https://docs.google.com/document/d/1CwY9tDxL1fz28sqwPiZcvbQg8zRZEcbg/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-06"
+   }
+  ]
  }
 }
