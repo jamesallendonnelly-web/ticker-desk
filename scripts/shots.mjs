@@ -74,8 +74,9 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     if (!mobile) for (const t of ['overview', 'financials', 'valuation', 'industry', 'research', 'sources']) try {
       await page.goto(`${site}/#/t/${encodeURIComponent(s)}${t === 'overview' ? '' : '/' + t}`, {waitUntil: 'domcontentloaded', timeout: 90000});
       await page.waitForSelector(`main[data-tab="${t}"] section`, {timeout: 60000}); await page.waitForTimeout(1000);
-      const n = await page.evaluate(() => ({secs: document.querySelectorAll('main section').length, links: document.querySelectorAll('main a.fl').length}));
-      console.log(`TAB ${s} ${t}: ${n.secs} sections${n.links ? `, ${n.links} figures link to their filing` : ''}`);
+      const n = await page.evaluate(() => ({secs: document.querySelectorAll('main section').length, links: document.querySelectorAll('main a.fl').length,
+        screens: document.documentElement.scrollHeight / innerHeight, per: [...document.querySelectorAll('main section[id]')].map(x => `${x.id} ${(x.getBoundingClientRect().height / innerHeight).toFixed(1)}`).join(', ')}));
+      console.log(`TAB ${s} ${t}: ${n.secs} sections, ${n.screens.toFixed(1)} screens (${n.per})${n.links ? `, ${n.links} figures link to their filing` : ''}`);
       // the peer table once today's quotes are in
       if (t === 'industry' && await page.locator('#peers').count()) {
         await page.waitForFunction(() => !document.querySelector('#peers .note')?.textContent.includes('quotes are loading'), null, {timeout: 20000}).catch(() => {});
