@@ -220,7 +220,8 @@ function viewsBar(m) {
   const first = m.allAnnual[0]?.label, n = m.quarters.length;
   return `<div class="views" role="group" aria-label="Columns"><span class="cl">Show</span>
     <button type="button" data-view="5y" aria-pressed="${v === '5y'}">5 years</button><button type="button" data-view="all" aria-pressed="${v === 'all'}">Every year${v === 'all' && first ? ' (from ' + esc(first) + ')' : ''}</button>
-    <button type="button" data-qs="1" aria-pressed="${q}">Every quarter${n ? ' (' + n + ')' : ''}</button></div>`;
+    <button type="button" data-qs="1" aria-pressed="${q}">Every quarter${n ? ' (' + n + ')' : ''}</button>${m.restated?.length ? `
+    <button type="button" data-fr="1" aria-pressed="${!!store.get('asfr', false)}" title="Each restated figure as the company first filed it; margins and growth stay on today's basis">As first reported</button>` : ''}</div>`;
 }
 
 export function statements(ctx) {

@@ -106,6 +106,8 @@ Also from the $0 plan:
 - **Click-through to source**: every cell records the tag and filing (accession) that filled it; tap a number to
   open the filing. Done Dec 7 2026 (sec.js cellSources, checks.js srcOf; PARSER 72).
 - **Keep every filed version** of a figure; the page shows the latest, and a "as first reported" view is possible.
+  Done Dec 7 2026: the statements' "As first reported" button shows each restated amount as first filed (ui.js
+  firstReported, from stm.restated); margins and growth stay on today's basis.
 - **Tag map**: a hand-kept table of which XBRL tags fill each line, with per-company overrides.
 - **Usage budget**: count calls per source per day; stop a job before a free cap is hit.
 - **Staleness alert**: the health check opens an issue if pages haven't rebuilt in 36 hours. Done Dec 7 2026

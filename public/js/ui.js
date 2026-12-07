@@ -80,8 +80,26 @@ function bpTr(m, r, line, hm, cols, qs, qOf) {
 
 // Figures held back by the parser (sec.js repairStale): blank cells that say why
 const heldOf = (m, line, k) => (m.held || []).find(h => h.line === line && h.key === k && !h.fixed);
+// Every filed version (docs/plan.md): sec.js keeps each restatement of a line (stm.restated: from, to, the
+// restating filing). As first reported = the value before the earliest restatement of that period. Amount lines
+// only; margins and growth stay on today's basis.
+export function firstReported(m, line, k) {
+  const map = m._fr ||= (() => {
+    const o = {}, per = [...(m.allAnnual || m.annual || []), ...(m.quarters || [])];
+    const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+    for (const r of m.restated || []) for (const c of r.changes) {
+      const d = days(c.start, c.end), p = per.find(x => Math.abs(days(x.end, c.end)) <= 10 && (d > 350 ? !x.q : d > 75 && d < 105 && x.q));
+      if (!p || typeof c.from !== 'number') continue;
+      const e = (o[r.line] ||= {})[p.key];
+      if (!e) o[r.line][p.key] = {v: c.from, to: c.to, filed: c.filed, n: 1};
+      else { e.n++; if ((c.filed || '') < (e.filed || '')) Object.assign(e, {v: c.from, to: c.to, filed: c.filed}); }
+    }
+    return o;
+  })();
+  return map[line]?.[k] || null;
+}
 export function table(m, spec, caption, opts = {}) {
-  const cols = m.cols, qs = opts.noQ ? [] : m.quarters;
+  const cols = m.cols, qs = opts.noQ ? [] : m.quarters, asFiled = !!store.get('asfr', false);
   const lastFy = m.annual[m.annual.length - 1].fy;
   // With estimates, the year in progress shows its reported and estimate quarters under its E column, so LTM gets none
   const qOf = c => c.isLTM ? (m.estAnnual?.length ? [] : qs.filter(q => q.fy > lastFy)) : qs.filter(q => q.fy === c.fy);
@@ -109,7 +127,10 @@ export function table(m, spec, caption, opts = {}) {
     const hm = hmIn === undefined ? hmFor(line, f) : hmIn;
     const stA = hm ? statsOf(cols.filter(c => !c.isLTM && !c.est).map(c => r[c.key]?.v)) : null, stQ = hm ? statsOf(qs.filter(q => !q.est).map(q => r[q.key]?.v)) : null;
     const cell = (k, extra, st) => {
-      const c = r[k];
+      const c0 = r[k], fr = asFiled && c0 && !c0.e && num(c0.v) ? firstReported(m, line, k) : null;
+      const c = fr ? {...c0, v: fr.v} : c0;
+      if (fr) { const s = (FMT[f] || FMT.m)(fr.v);
+        return `<td class="fr${fr.v < 0 && f !== 'neg' ? ' neg' : ''}${extra}" title="${esc(`As first reported. The filing of ${fr.filed} restated it to ${(FMT[f] || FMT.m)(fr.to)}${fr.n > 1 ? `, and ${fr.n - 1} later filing${fr.n > 2 ? 's' : ''} again` : ''}; today's figure is ${(FMT[f] || FMT.m)(c0.v)}.`)}">${s}</td>`; }
       if (!c || !num(c.v)) {
         const h = heldOf(m, line, k);
         if (h) return `<td class="gap held${extra}" title="${esc('Held back: ' + h.why)}">—<sup class="src">!</sup></td>`;

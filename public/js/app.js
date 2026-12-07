@@ -326,7 +326,7 @@ function render(co) {
   const full = tab === 'overview';
   const secs = sectionsOf(ctx).filter(s => s.tab === tab);
   // a tab's markup is kept with the figures it was drawn from, so going back to a tab doesn't rebuild its tables
-  const body = (ctx.html ||= {})[tab + '|' + store.get('qs', false)] ||= secs.map(s => s.html()).join('');
+  const body = (ctx.html ||= {})[tab + '|' + store.get('qs', false) + '|' + store.get('asfr', false)] ||= secs.map(s => s.html()).join('');
   // the jump bar lists the sections this company has (a section that doesn't apply draws nothing)
   const nav = secs.flatMap(s => s.nav).filter(([id]) => body.includes(`id="${id}"`)).map(([id, t]) => id === 'chk' && flags ? [id, `Checks (${flags})`] : [id, t]);
   const tabLabel = (id, long, sh) => id === 'sources' && flags ? `${sh} <i class="tbn">${flags}</i>` : `<span class="tl">${esc(long)}</span><span class="ts">${esc(sh)}</span>`;
@@ -362,6 +362,7 @@ function render(co) {
   });
   $('#refresh')?.addEventListener('click', () => refresh(co.sym, true));
   document.querySelectorAll('.views button[data-view]').forEach(b => b.addEventListener('click', () => { store.set('view', b.dataset.view); redraw(); }));
+  document.querySelectorAll('.views button[data-fr]').forEach(b => b.addEventListener('click', () => { store.set('asfr', !store.get('asfr', false)); redraw(); }));
   document.querySelectorAll('.views button[data-qs]').forEach(b => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-pressed') !== 'true'; store.set('qs', open);
     document.querySelectorAll('table.st').forEach(t => t.classList.toggle('qopen', open));
