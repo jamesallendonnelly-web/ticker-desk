@@ -159,3 +159,22 @@ export function runChecks(m, ctx = {}) {
 }
 const fm = v => { const a = Math.abs(v), [d, u] = a >= 1e9 ? [1e9, 'B'] : a >= 1e6 ? [1e6, 'M'] : [1e3, 'K']; return (v < 0 ? '−' : '') + (a / d).toLocaleString('en-US', {maximumFractionDigits: a / d < 100 ? 1 : 0}) + u; };
 const fx = f => f >= 1 ? String(f) : '1/' + Math.round(1 / f);
+
+// ---------------------------------------------------------------- figures checked by hand
+// V: one company's entry in verified.json ({tol, src, marks: {line: {key: [value, source]}}}), from the golden
+// files of the verification pass. A cell is marked only when the figure the page shows matches the one read from
+// the filing, so a mark never vouches for a figure that has since changed. The page's diluted EPS is continuing
+// operations where a business was sold; capex is PP&E (plus capitalized software, which then won't match).
+const VF_ALIAS = {eps: ['epsDiluted', 'epsContDiluted'], capex: ['capexPPE'], debt: ['debtTotal']};
+export function vfOf(V, line, k, v) {
+  if (!V?.marks || typeof v !== 'number' || !isFinite(v)) return null;
+  const tol = V.tol || {amount: 0.5, perShare: 0.005, shares: 0.05};
+  for (const g of [line, ...(VF_ALIAS[line] || [])]) {
+    const x = V.marks[g]?.[k]; if (!x) continue;
+    const ps = /eps|bvps/i.test(g), sh = /^shares/.test(g);
+    const got = ps ? v : v / 1e6, t = ps ? tol.perShare : sh ? tol.shares : tol.amount;
+    const ok = Math.abs(got - x[0]) <= t + 1e-9 || (line === 'capex' && Math.abs(Math.abs(got) - Math.abs(x[0])) <= t + 1e-9);
+    if (ok) return V.src?.[x[1]] || x[1];
+  }
+  return null;
+}

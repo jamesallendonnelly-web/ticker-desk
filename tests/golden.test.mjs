@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import {parseCompanyFacts} from '../public/js/sec.js';
 import {buildModel} from '../public/js/model.js';
 import {defaultCases} from '../public/js/dcf.js';
-import {runChecks} from '../public/js/checks.js';
+import {runChecks, vfOf} from '../public/js/checks.js';
 import {buildAsReported, laterQuarters, reconcile, withDerived} from '../public/js/asreported.js';
 
 const dir = new URL('./golden/', import.meta.url);
@@ -139,4 +139,25 @@ test('recast D&A only from a cash flow statement that shows continuing operation
   const asRep = buildAsReported(filings, {annual: p.annual, quarters: [...p.quarters, ...laterQuarters(p, filings)], splits: p.splits || []});
   const s = reconcile(withDerived(p, 'standard'), asRep).stm;
   assert.equal(s.data.da.FY2022.v, 5299000);   // as first reported: no sign the statement's rows leave the business sold out
+});
+
+test('the statements mark each golden figure the page shows, and only when the figure matches', async () => {
+  const {verifiedIndex} = await import('../scripts/verified.mjs');
+  const V = verifiedIndex();
+  for (const g of goldens) {
+    const m = buildModel(parse(g), {years: 6}), missing = [];
+    for (const [line, ks] of Object.entries(g.figures)) for (const k of Object.keys(ks)) {
+      const c = m.lines[line]?.[k];
+      if (c && typeof c.v === 'number' && !vfOf(V[g.ticker], line, k, c.v)) missing.push(line + ' ' + k);
+    }
+    assert.deepEqual(missing, [], g.ticker);
+  }
+  const R = V.RYN, [want, src] = R.marks.revenue.FY2025;
+  assert.match(vfOf(R, 'revenue', 'FY2025', want * 1e6), /^10-K FY2025/);
+  assert.equal(vfOf(R, 'revenue', 'FY2025', (want + 1) * 1e6), null);     // a figure that has since changed isn't vouched for
+  assert.equal(vfOf(R, 'revenue', 'FY2019', want * 1e6), null);
+  assert.ok(src);
+  // the page's diluted EPS and capex lines take the golden diluted EPS and PP&E capex
+  assert.ok(vfOf(R, 'eps', 'FY2025', R.marks.epsDiluted.FY2025[0]));
+  assert.ok(vfOf(R, 'capex', 'FY2025', -R.marks.capexPPE.FY2025[0] * 1e6));
 });

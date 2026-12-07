@@ -33,6 +33,8 @@ A repeatable **company verification pass**, run by Claude for each name:
    page it came from. Tests fail if the site's figure differs.
 3. Every check that fails for the company is traced to its cause and fixed in the parser, with a test.
 4. The company gets a "verified" date shown on its page; figures not yet verified are shown as such.
+   Each figure checked by hand is underlined in green in the statements, naming its filing on hover; a cell is
+   marked only while the figure shown still matches the golden file (checks.js vfOf, from public/verified.json).
 
 Verified so far: **MLM** (Dec 5 2026; tests/golden/MLM.json against the FY2025 10-K and Q3 2026 10-Q, with a
 trimmed companyfacts fixture in tests/fixtures/sec-MLM.json.gz). Fixed on the way: restatement basis and held

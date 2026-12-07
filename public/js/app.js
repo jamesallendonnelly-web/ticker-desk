@@ -6,7 +6,7 @@ import {dcf, defaultCases, impliedGrowth, impliedRate} from './dcf.js';
 import {buildFdso} from './fdso.js';
 import {insiderBuckets} from './text.js';
 import {RANGES, rangeStart, rebase, bigMoves, filingEvents, reasonFor, quarterFor, sectorEtf} from './movechart.js';
-import {runChecks} from './checks.js';
+import {runChecks, vfOf} from './checks.js';
 import {reconcile, withDerived} from './asreported.js';
 import {applyLayout, typeValuation, employeeLines, TYPE_NAME, isCommodity} from './layouts.js';
 import {guidanceHistory, guideMatrix, withTranscripts} from './guidance.js';
@@ -32,8 +32,8 @@ const store = {
 };
 let MODELS = {};          // ticker -> link to a hand-built model page (models.json)
 fetch('/models.json').then(r => r.ok ? r.json() : {}).then(j => { MODELS = j || {}; if (!/^#\/[tc]\//.test(location.hash)) showHome(); }).catch(() => {});
-let VERIFIED = {};        // ticker -> {date, figures}: figures checked by hand against the filings (verified.json, docs/plan.md)
-fetch('/verified.json').then(r => r.ok ? r.json() : {}).then(j => { VERIFIED = j || {}; }).catch(() => {});
+let VERIFIED = {};        // ticker -> {date, figures, marks}: figures checked by hand against the filings (verified.json, docs/plan.md)
+fetch('/verified.json').then(r => r.ok ? r.json() : {}).then(j => { VERIFIED = j || {}; if (current && VERIFIED[current.sym]) { bumpExt(); redraw(); } }).catch(() => {});
 // Market size, growth and share per company (public sources, with Claude estimates labelled): market.json
 let MARKET = {}, lastCtx = null;
 fetch('/market.json').then(r => r.ok ? r.json() : {}).then(j => { MARKET = j || {}; bumpExt(); redraw(); }).catch(() => {});
@@ -351,6 +351,7 @@ function render(co) {
   if (!ctx) return renderWaiting(co, tab);
   const {m, val, cur, p, deep, checks, type} = ctx, px = co.price;
   setCoUnit(m); lastCtx = ctx;
+  if (m) m.vf = VERIFIED[co.sym] || null;   // the statements mark the figures checked by hand (table, vfOf)
   const recent = store.get('recent', []); if (recent[0] !== co.sym) store.set('recent', [co.sym, ...recent.filter(t => t !== co.sym)].slice(0, 8));
   const watch = store.get('watch', []), starred = watch.includes(co.sym);
   const chg = px && num(px.chgPct) ? `<span class="chg ${px.chg >= 0 ? 'up' : 'dn'}">${px.chg >= 0 ? '+' : MINUS}${f2.format(Math.abs(px.chg))} (${fmt.pct(px.chgPct).replace(MINUS, '')})</span>` : '';
@@ -1292,7 +1293,9 @@ function table(m, spec, caption, opts = {}) {
       const sign = !h && v < 0 && f !== 'neg' ? ' neg' : '';
       if (c.e) return `<td class="est${sign}${extra}" title="Estimate: ${esc(SRC_NAME[c.s] || SRC_NAME.C)}">${s}<sup class="src">${esc(c.s || 'C')}</sup></td>`;
       const ob = typeof c.b === 'number' && c.b > 0 ? ' ob' : '';
-      return `<td class="${c.c ? 'calc' : c.s ? 'calc' : ''}${h}${sign}${ob}${extra}"${ob ? ' title="As first reported: a later filing restated this line for other periods (see the note under the table)"' : ''}>${s}</td>`;
+      const vf = vfOf(m.vf, line, k, c.v);
+      const tip = [ob ? 'As first reported: a later filing restated this line for other periods (see the note under the table)' : '', vf ? 'Checked by hand against the ' + vf : ''].filter(Boolean).join('. ');
+      return `<td class="${c.c ? 'calc' : c.s ? 'calc' : ''}${h}${sign}${ob}${vf ? ' vf' : ''}${extra}"${tip ? ` title="${esc(tip)}"` : ''}>${s}</td>`;
     };
     let tds = '';
     for (const c of cols) {
@@ -1385,7 +1388,7 @@ function statements(ctx) {
   const {co, m} = ctx;
   const cur = co.stm.currency; const unit = cur || 'USD';
   return `<section id="pl"><h2>P&amp;L to EPS</h2>${viewsBar(m)}${table(m, PL, unit)}${restatedNote(m)}${curNote(m, ['revenue', 'opIncome', 'netIncome'])}
-    <p class="note">Tap a year to open its quarters, or show every year and every quarter the SEC data has (XBRL starts around 2009). Grey italic cells are computed here: ratios, LTM sums, and quarters worked out as year-to-date differences (for example Q4 = full year − 9 months). Shaded cells are a heatmap within each row: green better, red worse; growth rows by sign. Reported as filed: one-offs stay in.</p></section>
+    <p class="note">Tap a year to open its quarters, or show every year and every quarter the SEC data has (XBRL starts around 2009). Grey italic cells are computed here: ratios, LTM sums, and quarters worked out as year-to-date differences (for example Q4 = full year − 9 months). Shaded cells are a heatmap within each row: green better, red worse; growth rows by sign. Reported as filed: one-offs stay in.${m.vf ? ' Figures underlined in green were checked by hand against the filing named when you hover over them; the rest are read from the filings and pass the automatic checks.' : ''}</p></section>
   ${segSection(ctx)}
   <section id="cf"><h2>Cash flow to FCF per share</h2>${viewsBar(m)}${table(m, CF, unit)}
     <p class="formula">FCF = cash from operations − capex (PP&amp;E + capitalized software). FCF per share uses diluted weighted-average shares.</p></section>
