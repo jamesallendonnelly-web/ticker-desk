@@ -12,7 +12,7 @@ import {withTranscripts} from './guidance.js';
 import {retailSeries, kpiSources} from './retail.js';
 import {conventions, periodLines} from './periods.js';
 import {tieGaps, segModel, isTie, revenueConcept, flatSegments} from './segments.js';
-import {forecast, extend, guideTargets, kpiSeries, oneOffSeries} from './forecast.js';
+import {forecast, extend, guideTargets, kpiSeries, oneOffSeries, groupInputs} from './forecast.js';
 import {big, dateFmt} from './fmt.js';
 import {headMultiples} from './hmult.js';
 
@@ -138,11 +138,15 @@ function runForecast(co, p, cv, type, deep, o = {}) {
     const m0 = buildModel(p, {years: 60, financial: co.financial});
     periodLines(m0, cv);
     const spec = co.research?.model || null, kind0 = fcKind(co, type);
-    // An insurer whose filings don't tag premiums (Berkshire, a conglomerate) runs the standard engine on its totals
     const run = kind => forecast(p, m0, cv, {kind, price: pxSameCur(co, p) ? co.price?.last : null, spec, overrides: o.fcEdits || {},
       guide: kind === 'std' || kind === 'bank' ? guideTargets(latestOutlook(deep)) : [], kpis: spec?.build ? kpiSeries(co.research?.kpis, spec.build.kpi) : null, adjActual: spec?.adjKpi ? kpiSeries(co.research?.kpis, spec.adjKpi)?.volume : null, cet1: latestCet1(co, o.adj)?.v, intangAmortQ: (a => num(a) ? a * 1e6 : null)(o.adj?.quarters?.at(-1)?.amort), oneOffs: oneOffSeries(deep?.asRep || co.deep?.asRep, spec), oneOffLabel: spec?.oneOffLabel});
     const r = run(kind0);
-    if (kind0 === 'ins' && r?.why && /premium/i.test(r.why)) { const s = run('std'); if (s && !s.why) return {...s, insFallback: r.why}; }
+    // A group that is mostly not insurance (Berkshire) runs the group engine: underwriting, investment income and the
+    // operating businesses each on their own driver, the balance sheet from the segment note's groups
+    if (kind0 === 'ins' && r?.why && /premium/i.test(r.why)) {
+      const g = forecast(p, m0, cv, {kind: 'grp', price: pxSameCur(co, p) ? co.price?.last : null, spec, overrides: o.fcEdits || {}, grp: groupInputs(segsOf(deep))});
+      if (g && !g.why) return {...g, insFallback: r.why};
+      const s = run('std'); if (s && !s.why) return {...s, insFallback: r.why}; }
     return r;
   } catch (e) { console.warn('forecast', e); return null; }
 }

@@ -24,12 +24,14 @@ export const DRIVERS = [
   ['gVol', 'Volume growth', '%', 'build'], ['gPrice', 'Revenue per unit growth', '%', 'build'],
   ['gm', 'Gross margin', '%', 'std'], ['em', 'Operating (EBIT) margin', '%', 'std'],
   ['capexPct', 'Capex % revenue', '%', 'std'], ['sbcPct', 'Stock comp % revenue', '%', 'std'],
-  ['gNpe', 'Premiums earned growth', '%', 'ins'], ['lossRatio', 'Loss ratio (losses and loss expenses ÷ premiums earned)', '%', 'ins'],
-  ['expRatio', 'Expense ratio (acquisition and other underwriting costs ÷ premiums earned)', '%', 'ins'], ['invYield', 'Investment yield', '%', 'ins'],
+  ['gNpe', 'Premiums earned growth', '%', 'ins grp'], ['lossRatio', 'Loss ratio (losses and loss expenses ÷ premiums earned)', '%', 'ins grp'],
+  ['expRatio', 'Expense ratio (acquisition and other underwriting costs ÷ premiums earned)', '%', 'ins grp'], ['invYield', 'Investment yield', '%', 'ins grp'],
+  ['gOps', 'Operating businesses\' revenue growth (all but insurance)', '%', 'grp'], ['opsMargin', 'Operating businesses\' pretax margin (after their interest and corporate costs)', '%', 'grp'],
+  ['capexOps', 'Capex % operating businesses\' revenue', '%', 'grp'],
   ['pts', 'Premiums earned ÷ equity target', 'x', 'ins'],
   ['yld', 'Portfolio yield (investment income ÷ average portfolio)', '%', 'bdc'], ['opexRate', 'Fees and operating costs ÷ average portfolio', '%', 'bdc'],
   ['gainRate', 'Net gains or losses ÷ average portfolio', '%', 'bdc'], ['lev', 'Debt ÷ equity target', 'x', 'bdc'],
-  ['taxRate', 'Tax rate', '%', 'std bank ins'], ['intRate', 'Interest rate on debt', '%', 'std bdc ins'],
+  ['taxRate', 'Tax rate', '%', 'std bank ins grp'], ['intRate', 'Interest rate on debt', '%', 'std bdc ins'],
   ['bbPct', 'Buybacks % free cash flow', '%', 'std'], ['dps', 'Dividend per share', 'ps', 'all'],
   ['gLoans', 'Loan growth', '%', 'bank'], ['gDep', 'Deposit growth', '%', 'bank'], ['nim', 'NII ÷ average earning assets', '%', 'bank'],
   ['gFee', 'Noninterest income growth', '%', 'bank'], ['eff', 'Efficiency ratio', '%', 'bank'], ['ncoRate', 'Net charge-offs ÷ loans', '%', 'bank'],
@@ -59,7 +61,7 @@ export function forecast(p, m0, cv, opts = {}) {
   const trail = m0.latestKey;                               // LTM (or latest year) for ratios
   if (!num(H('assets', balKey))) return null;
   // What each engine needs from the filings; without it the page says why instead of guessing
-  const need = {bank: ['nii', 'net interest income'], std: ['opIncome', 'operating income'], ins: ['premiumsEarned', 'premiums earned'], bdc: ['netInvIncome', 'net investment income']}[kind];
+  const need = {bank: ['nii', 'net interest income'], std: ['opIncome', 'operating income'], ins: ['premiumsEarned', 'premiums earned'], bdc: ['netInvIncome', 'net investment income'], grp: ['revenue', 'revenue']}[kind];
   if (!num(H(kind === 'bank' ? 'nii' : 'revenue', trail))) return {why: `The filings don't give ${kind === 'bank' ? 'net interest income' : 'revenue'} for the latest period, so estimates aren't built.`};
   if (!num(H(need[0], trail))) return {why: `The filings don't tag ${need[1]} for the latest period${p.ifrs ? ' (an IFRS filer)' : ''}, so estimates aren't built rather than guessed.`};
   // a group that is mostly not insurance (Berkshire: premiums are about a quarter of revenue) isn't run off premiums,
@@ -83,8 +85,12 @@ export function forecast(p, m0, cv, opts = {}) {
   const one = opts.oneOffs || {};
   const oneAt = k => num(one[k]) ? one[k] : k === 'LTM' ? actQ.slice(-4).reduce((s, q) => s + (num(one[q.key]) ? one[q.key] : 0), 0) : 0;
   const HX = Object.keys(one).length ? (n, k) => { const v = H(n, k); return n === 'opIncome' && num(v) ? v + oneAt(k) : v; } : H;
+  // A group (Berkshire): its trailing run rates and opening balance sheet, read once
+  if (kind === 'grp') { const g = grpBaseOf(p, m0, H, trail, balKey, opts.grp || null);
+    if (!g) return {why: 'The filings don\'t give the group\'s revenue, costs and balance sheet for the latest period, so estimates aren\'t built.'};
+    opts = {...opts, grpBase: g}; }
   const D = resolveDrivers(p, m0, cv, opts, {kind, bank, trail, balKey, lastQ, aPer, fys, H: HX});
-  const eng = {std: runStd, bank: runBank, bdc: runBdc, ins: runIns}[kind];
+  const eng = {std: runStd, bank: runBank, bdc: runBdc, ins: runIns, grp: runGrp}[kind];
   const run = drv => eng(p, m0, cv, opts, {drv, src: D.src, trail, balKey, lastQ, qPer, aPer, H: HX, quarterly});
   // Targets (your numbers, then guidance) set the driver they pin down, year by year
   let res = run(D.val);
@@ -224,6 +230,20 @@ function resolveDrivers(p, m0, cv, opts, {kind, bank, trail, balKey, lastQ, aPer
     const eq = H('equity', balKey);
     all('pts', () => eq > 0 ? npe / eq : 2, 'C', 'held at LTM premiums earned ÷ latest equity; buybacks return capital above it');
     all('intRate', () => ir0, 'C', 'LTM interest ÷ average debt');
+  } else if (kind === 'grp') {
+    const g = opts.grpBase;
+    const gn = num(g.npeP) && g.npeP > 0 ? clamp(g.npe / g.npeP - 1, -0.2, 0.4) : 0.05;
+    all('gNpe', fade(gn, 0.04), 'C', 'LTM growth fading to 4% by the fifth year');
+    all('lossRatio', () => g.lr, 'C', 'held at LTM');
+    all('expRatio', () => g.er, 'C', 'held at LTM');
+    // growth bought with acquisitions (more than 2% of the businesses' revenue spent on them in the year) isn't
+    // repeated: the acquired revenue is already in the run rate, and the businesses grow with the economy
+    const go = num(g.opsP) && g.opsP > 0 ? clamp(g.ops / g.opsP - 1, -0.15, 0.15) : null, bought = g.acq > 0.02 * g.ops;
+    if (num(go) && !bought) all('gOps', fade(go, 0.04), 'C', 'LTM growth of revenue other than premiums and investment income, fading to 4% by the fifth year');
+    else all('gOps', () => 0.04, 'C', num(go) ? `4%, roughly nominal GDP: LTM growth of ${(go * 100).toFixed(1)}% includes businesses bought for ${(g.acq / 1e9).toFixed(1)}B in the year, whose revenue is already in the run rate` : '4%, roughly nominal GDP');
+    all('opsMargin', () => g.opsPt / g.ops, 'C', 'held at LTM: revenue less costs, less underwriting income and investment income, ÷ that revenue');
+    all('invYield', () => (g.pile + g.pileP) / 2 > 0 ? g.inv / ((g.pile + g.pileP) / 2) : 0.03, 'C', 'LTM interest, dividend and other investment income ÷ average cash, Treasury bills, fixed maturities and stocks');
+    all('capexOps', () => g.ops > 0 ? g.capex / g.ops : 0, 'C', 'held at LTM');
   }
 
   // Revenue build from a KPI (units × revenue per unit) when the spec names one
@@ -241,6 +261,7 @@ function resolveDrivers(p, m0, cv, opts, {kind, bank, trail, balKey, lastQ, aPer
     std: {revenue: [build ? 'gVol' : 'g', -0.6, 3], opIncome: ['em', -1, 1], ebitda: ['em', -1, 1], adjEbitda: ['em', -1, 1], eps: ['em', -1, 1, 'epsDiluted']},
     bdc: {nii: ['yld', 0, 0.4, 'netInvIncome'], netInvIncome: ['yld', 0, 0.4], revenue: ['yld', 0, 0.4], netIncome: ['gainRate', -0.3, 0.2], eps: ['gainRate', -0.3, 0.2, 'epsDiluted']},
     ins: {premiumsEarned: ['gNpe', -0.6, 2], revenue: ['gNpe', -0.6, 2], netIncome: ['lossRatio', 0, 2], eps: ['lossRatio', 0, 2, 'epsDiluted'], netInvIncome: ['invYield', 0, 0.2]},
+    grp: {premiumsEarned: ['gNpe', -0.6, 2], netIncome: ['opsMargin', -0.5, 0.5], eps: ['opsMargin', -0.5, 0.5, 'epsDiluted']},
   }[kind];
   const addT = (metric, fy, v, s, n) => { const d = TGT[metric]; if (!d || !fys.includes(fy) || !num(v)) return; if (targets.some(t => t.driver === d[0] && t.fy === fy)) return;
     targets.push({metric, flow: d[3], fy, v, s, note: n, driver: d[0], lo: d[1], hi: d[2]}); };
@@ -251,7 +272,7 @@ function resolveDrivers(p, m0, cv, opts, {kind, bank, trail, balKey, lastQ, aPer
   for (const [k, byFy] of Object.entries(ov)) for (const [fy, v] of Object.entries(byFy || {})) if (fys.includes(+fy) && num(v)) put(k, +fy, v, 'U', 'edited on the page');
   // A level you, the company or a page edit set (a dividend, leverage, a ratio) holds in the later years Claude would
   // otherwise fill; growth rates are left to fade
-  const HOLD = ['dps', 'lev', 'nim', 'ncoRate', 'aclRatio', 'cet1', 'pts', 'lossRatio', 'expRatio', 'invYield', 'yld', 'opexRate', 'gainRate', 'taxRate', 'intRate', 'capexPct', 'sbcPct', 'bbPct'];
+  const HOLD = ['dps', 'lev', 'nim', 'ncoRate', 'aclRatio', 'cet1', 'pts', 'lossRatio', 'expRatio', 'invYield', 'yld', 'opexRate', 'gainRate', 'taxRate', 'intRate', 'capexPct', 'sbcPct', 'bbPct', 'opsMargin', 'capexOps'];
   for (const k of HOLD) { if (!src[k]) continue; let from = null;
     for (const fy of fys) { const s = src[k][fy];
       if (s && s !== 'C') from = fy; else if (from != null && num(val[k][from])) { val[k][fy] = val[k][from]; note[k][fy] = `held at the ${from} level`; } } }
@@ -784,16 +805,175 @@ function runIns(p, m0, cv, opts, ctx) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// A group that is mostly not insurance (Berkshire): three blocks, each on its own driver.
+// - Insurance underwriting: premiums earned grow, losses and underwriting expenses run at their ratios.
+// - Investment income: a yield on the average pile of cash, Treasury bills, fixed maturities and stocks.
+// - The operating businesses (railroad, utilities, manufacturing, retail, distribution): their revenue grows, and
+//   their pretax margin (after their own interest and the group's corporate costs) holds.
+// Investment gains and losses aren't forecast (estimates are operating earnings), and stocks are held at their
+// latest fair value, so they move only with equity-method earnings. What's left after capex, buybacks and dividends
+// goes into Treasury bills (investing cash flow), as the group reports its own purchases.
+// The pieces of the balance sheet come from the segment note's balance sheet by group, where the filer tags one.
+const GRP_SEG = {
+  liquid: ['CashAndCashEquivalentsAtCarryingValue', 'USTreasuryBills', 'AvailableForSaleSecuritiesDebtSecurities', 'ShortTermInvestments'],
+  equities: ['EquitySecuritiesFvNi', 'EquityMethodInvestments', 'MarketableSecuritiesEquitySecurities'],
+  fixed: ['PropertyPlantAndEquipmentNet', 'PropertySubjectToOrAvailableForOperatingLeaseNet', 'Goodwill', 'IntangibleAssetsNetExcludingGoodwill'],
+  reserves: ['LiabilityForClaimsAndClaimsAdjustmentExpense', 'LiabilityForUnpaidClaimsAndClaimAdjustmentExpenseRetroactiveReinsurance', 'UnearnedPremiums',
+    'LiabilityForFuturePolicyBenefits', 'PolicyholderFunds'],
+  debt: ['DebtAndCapitalLeaseObligations'],
+  liabExTax: ['LiabilitiesExcludingIncomeTaxesPrincipallyDeferred'],
+};
+// From the flattened segment blocks: the group balance sheet at a date (each piece summed over the groups), and
+// interest, dividend and other investment income over the four quarters to a date. Null where nothing is tagged.
+export function groupInputs(seg) {
+  if (!seg) return null;
+  const rows = [], seen = new Set();
+  for (const b of Object.values(seg)) for (const r of (b?.rows || [])) {
+    if (r?.role !== 'seg') continue; const id = `${r.c}|${r.m || r.name || ''}`; if (seen.has(id)) continue; seen.add(id); rows.push(r); }
+  const at = (cs, date) => { let s = 0, any = false; for (const r of rows) if (cs.includes(r.c)) { const v = r.I?.[date] ?? r.Q?.[date] ?? r.A?.[date]; if (num(v)) { s += v; any = true; } } return any ? s : null; };
+  if (!rows.some(r => GRP_SEG.liquid.includes(r.c) && r.c !== 'CashAndCashEquivalentsAtCarryingValue')) return null;
+  const inv = rows.filter(r => r.c === 'InvestmentIncomeInterestDividendAndOther');
+  return {
+    bal: date => { const o = {}; for (const [k, cs] of Object.entries(GRP_SEG)) o[k] = at(cs, date); return o.liquid == null ? null : o; },
+    invLTM: end => { if (!inv.length) return null; const e = Date.parse(end); let s = 0, n = 0;
+      const qs = new Set();
+      for (const r of inv) for (const [d, v] of Object.entries(r.Q || {})) { const t = Date.parse(d); if (num(v) && t <= e && t > e - 360 * 864e5) { s += v; qs.add(d); } }
+      return qs.size >= 4 ? s : null; },
+  };
+}
+const GRP_FLOWS = ['revenue', 'premiumsEarned', 'lossesIncurred', 'otherUwExp', 'invIncome', 'opsRevenue', 'opsCost', 'opsPretax', 'opex', 'totalCosts', 'equityIncome', 'gains',
+  'interestExp', 'pretax', 'tax', 'netIncomeTotal', 'nciPref', 'netIncome', 'netIncomeParent', 'da', 'wcChange', 'cfo', 'capex', 'billsBought', 'cfi', 'buybacks', 'dividends', 'cff', 'fx', 'cashChange'];
+const GRP_BAL = ['cash', 'grpBills', 'grpEquities', 'grpFixed', 'grpOtherA', 'assets', 'grpReserves', 'grpDebt', 'grpTaxL', 'grpOtherL', 'liabilities', 'equity', 'nci', 'equityTotal', 'sharesOut', 'balanceCheck'];
+function grpOpen(m0, H, balKey, trail, G, endOf) {
+  const z = v => num(v) ? v : 0;
+  const assets = H('assets', balKey), liab = H('liabilities', balKey) ?? (num(assets) && num(H('equityTotal', balKey)) ? assets - H('equityTotal', balKey) : null);
+  if (!num(assets) || !num(liab)) return null;
+  const b = G?.bal(endOf(balKey)) || null;
+  const cash = z(H('cash', balKey));
+  const liquid = num(b?.liquid) ? Math.max(b.liquid, cash) : cash + z(H('stInvest', balKey));
+  const equities = num(b?.equities) ? b.equities : 0, fixed = num(b?.fixed) ? b.fixed : 0;
+  const reserves = num(b?.reserves) ? b.reserves : z(H('claimReserves', balKey)) + z(H('unearnedPrem', balKey));
+  const debt = num(b?.debt) ? b.debt : z(H('debt', balKey) ?? H('debtTotal', balKey));
+  const taxL = num(b?.liabExTax) && b.liabExTax < liab ? liab - b.liabExTax : 0;
+  const nci = z(H('nci', balKey));
+  return {cash, bills: liquid - cash, equities, fixed, otherA: assets - liquid - equities - fixed, reserves, debt, taxL, otherL: liab - reserves - debt - taxL,
+    equityTotal: assets - liab, nci, fromSeg: !!b};
+}
+function runGrp(p, m0, cv, opts, ctx) {
+  const {drv, trail, balKey, qPer, aPer, H, quarterly} = ctx;
+  const S = scaffold(p, m0, {...ctx, cv});
+  const d = (k, fy) => drv[k]?.[fy];
+  const z = v => num(v) ? v : 0;
+  const DAYMS = 864e5, T = s => Date.parse(String(s).slice(0, 10));
+  const g = opts.grpBase;
+  const o0 = g.open;
+  const price = num(opts.price) && opts.price > 0 ? opts.price : null;
+  // annual run rates at the trailing period, per day from its middle
+  const c0 = T(g.end) - 182.5 * DAYMS;
+  let lv = {npe: g.npe / 365, ops: g.ops / 365, at: c0};
+  const cashShare = o0.cash + o0.bills > 0 ? o0.cash / (o0.cash + o0.bills) : 1;
+  const rRes = g.npe > 0 ? o0.reserves / g.npe : 0, rOA = g.ops > 0 ? o0.otherA / g.ops : 0, rOL = g.ops > 0 ? o0.otherL / g.ops : 0, rDA = g.ops > 0 ? g.da / g.ops : 0;
+  const nciShare = g.nciShare, bbYear = g.bb;
+  let st = {...o0, shares: g.shares};
+  const step = (per, annual) => {
+    const fy = per.fy, k = per.key, dd = S.days[k], yf = dd / 365;
+    const c = T(per.end) - dd / 2 * DAYMS;
+    const adv = (x, gr) => x * Math.pow(1 + gr, (c - lv.at) / (365 * DAYMS));
+    lv = {npe: adv(lv.npe, d('gNpe', fy)), ops: adv(lv.ops, d('gOps', fy)), at: c};
+    const npe = lv.npe * dd, ops = lv.ops * dd;
+    const loss = npe * d('lossRatio', fy), uwExp = npe * d('expRatio', fy);
+    const opsPt = ops * d('opsMargin', fy), opsCost = ops - opsPt;
+    const eqInc = g.eqInc * yf, intE = g.intE * yf;
+    const da = ops * rDA, capex = ops * d('capexOps', fy);
+    const res = rRes * npe / yf, otherA = rOA * ops / yf, otherL = rOL * ops / yf;
+    const divs = z(d('dps', fy)) * st.shares * yf, bb = bbYear * yf;
+    // investment income on the average pile: solved with the period's ending cash and bills (a few passes)
+    let liq = st.cash + st.bills, out;
+    for (let it = 0; it < 12; it++) {
+      const pile0 = st.cash + st.bills + st.equities, pile1 = liq + st.equities + eqInc;
+      const inv = d('invYield', fy) * (pile0 + pile1) / 2 * yf;
+      const revenue = npe + inv + ops, costs = loss + uwExp + opsCost;
+      const pretax = revenue - costs + eqInc, tax = pretax * d('taxRate', fy), niT = pretax - tax, nciP = niT * nciShare, ni = niT - nciP;
+      const wc = (res - st.reserves) + (otherL - st.otherL) - (otherA - st.otherA);
+      const cfo = niT + da - eqInc + wc;
+      const liquidE = st.cash + st.bills + cfo - capex - bb - divs;
+      const cashE = liquidE * cashShare, billsE = liquidE - cashE;
+      out = {inv, revenue, costs, pretax, tax, niT, nciP, ni, wc, cfo, cashE, billsE};
+      if (Math.abs(liquidE - liq) < 1) break;
+      liq = liquidE;
+    }
+    const o = out;
+    const billsBought = o.billsE - st.bills, cfi = -capex - billsBought, cff = -bb - divs;
+    const equities = st.equities + eqInc, fixed = st.fixed + capex - da;
+    const assets = o.cashE + o.billsE + equities + fixed + otherA;
+    const liab = res + st.debt + st.taxL + otherL;
+    const nci = st.nci + o.nciP, eqT = st.equityTotal + o.niT - bb - divs;
+    const sh = price ? Math.max(st.shares * 0.5, st.shares - bb / price) : st.shares, shAvg = (st.shares + sh) / 2;
+    const F = (n, v) => S.setF(n, k, v), B = (n, v) => S.setB(n, k, v);
+    F('premiumsEarned', npe); F('lossesIncurred', loss); F('otherUwExp', uwExp); F('invIncome', o.inv); F('opsRevenue', ops); F('opsCost', opsCost); F('opsPretax', opsPt);
+    F('revenue', o.revenue); F('opex', o.costs); F('totalCosts', o.costs); F('equityIncome', eqInc); F('gains', 0); F('interestExp', intE);
+    F('pretax', o.pretax); F('tax', o.tax); F('netIncomeTotal', o.niT); F('nciPref', o.nciP); F('netIncome', o.ni); F('netIncomeParent', o.ni);
+    F('sharesDiluted', shAvg); F('epsDiluted', o.ni / shAvg); F('epsBasic', o.ni / shAvg);
+    F('da', da); F('wcChange', o.wc); F('cfo', o.cfo); F('capex', capex); F('billsBought', billsBought); F('cfi', cfi); F('acquisitions', 0);
+    F('buybacks', bb); F('dividends', divs); F('cff', cff); F('fx', 0); F('cashChange', o.cashE - st.cash);
+    B('cash', o.cashE); B('grpBills', o.billsE); B('grpEquities', equities); B('grpFixed', fixed); B('grpOtherA', otherA); B('assets', assets);
+    B('grpReserves', res); B('grpDebt', st.debt); B('grpTaxL', st.taxL); B('grpOtherL', otherL); B('liabilities', liab);
+    B('equity', eqT - nci); B('nci', nci); B('equityTotal', eqT); B('sharesOut', sh); B('balanceCheck', assets - liab - eqT);
+    st = {...st, cash: o.cashE, bills: o.billsE, equities, fixed, otherA, reserves: res, otherL, nci, equityTotal: eqT, shares: sh};
+  };
+  for (const q of qPer) step(q, false);
+  for (const a of aPer) { if (quarterly && a.j < 3) rollUpYear(S, a, GRP_FLOWS, GRP_BAL); else step(a, true); }
+  // epsBasic on the year's average shares
+  for (const a of aPer) { const ni = S.F('netIncome', a.key), sh = S.F('sharesDiluted', a.key); if (num(ni) && sh > 0) S.setF('epsBasic', a.key, ni / sh); }
+  return {flows: S.flows, bal: S.bal, grp: {fromSeg: o0.fromSeg, cashShare, eqInc: g.eqInc, eqIncNote: g.eqIncNote}};
+}
+
+// The group's trailing run rates and opening balance sheet, which both the drivers and the engine read
+function grpBaseOf(p, m0, H, trail, balKey, G) {
+  const z = v => num(v) ? v : 0;
+  const endOf = k => (p.quarters || []).find(q => q.key === k)?.end ?? (p.annual || []).find(a => a.key === k)?.end ?? (k === 'LTM' ? m0.ltm?.end : null);
+  const end = endOf(trail) ?? endOf(balKey); if (!end) return null;
+  const open = grpOpen(m0, H, balKey, trail, G, endOf); if (!open) return null;
+  const R = H('revenue', trail), costs = H('opex', trail) ?? H('totalCosts', trail); if (!num(R) || !num(costs)) return null;
+  const npe = z(H('premiumsEarned', trail)), L = z(H('lossesIncurred', trail)), E = z(H('acqCost', trail)) + z(H('otherUwExp', trail));
+  const inv = G?.invLTM(end) ?? z(H('netInvIncome', trail));
+  const ops = R - npe - inv; if (!(ops > 0)) return null;
+  const opsPt = (R - costs) - (npe - L - E) - inv;
+  // a year earlier, for growth
+  const pk = m0.prevOf?.[trail] || (trail === 'LTM' ? 'LTMp' : m0.allAnnual.at(-2)?.key);
+  const pEnd = new Date(Date.parse(end) - 364 * 864e5).toISOString().slice(0, 10);
+  const Rp = H('revenue', pk), npeP = H('premiumsEarned', pk), invP = G?.invLTM(pEnd) ?? H('netInvIncome', pk);
+  const opsP = num(Rp) && num(npeP) && num(invP) ? Rp - npeP - invP : null;
+  // equity-method earnings: the median of the last three years, so one year's impairment doesn't set it
+  const eqs = m0.allAnnual.slice(-3).map(a => H('equityIncome', a.key)).filter(num).sort((a, b) => a - b);
+  const eqInc = eqs.length ? eqs[Math.floor((eqs.length - 1) / 2)] + (eqs.length % 2 ? 0 : (eqs[eqs.length / 2] - eqs[eqs.length / 2 - 1]) / 2) : 0;
+  const niT = H('netIncomeTotal', trail), nciP = H('nciPref', trail);
+  const ni = H('netIncome', trail), eb = H('epsBasic', trail) ?? H('epsDiluted', trail);
+  // shares on the traded class's EPS basis (Berkshire reports EPS per Class B equivalent), else the reported count
+  const shares = num(ni) && eb > 0 && ni > 0 ? ni / eb : H('sharesDiluted', trail) ?? shares0(m0, H, balKey, trail);
+  const capex = H('capexPPE', trail) ?? H('capex', trail) ?? H('capexPPE', m0.allAnnual.at(-1)?.key);
+  const da = H('da', trail) ?? H('da', m0.allAnnual.at(-1)?.key);
+  // the pile investment income is earned on, now and a year earlier
+  const pb = G?.bal(pEnd);
+  const pile = open.cash + open.bills + open.equities, pileP = pb && num(pb.liquid) ? pb.liquid + z(pb.equities) : pile;
+  return {end, open, npe, npeP, ops, opsP, opsPt, inv, pile, pileP, eqInc, eqIncN: eqs.length,
+    nciShare: num(nciP) && niT > 0 ? clamp(nciP / niT, 0, 0.3) : 0, bb: z(H('buybacks', trail)), intE: z(H('interestExp', trail)),
+    shares, capex: z(capex), da: z(da), acq: z(H('acquisitions', trail)), lr: npe > 0 ? L / npe : 0, er: npe > 0 ? E / npe : 0};
+}
+
+// ---------------------------------------------------------------------------------------------
 // Put the estimates into a copy of the parsed statements, as base lines the model and layouts read.
 // Every cell carries e: true and the source of the driver that set it for that fiscal year.
 const TO_BASE = {capex: 'capexPPE', debt: 'debtTotal', leaseNC: null, revolver: null, balanceCheck: null, otherCA: null, otherNCA: null, otherCL: null, otherNCL: null,
   otherOpex: null, otherNonop: null, nciPref: null, wcChange: null, fcf: null, ebitda: null, nci: null, bankRev: null, otherAssetsBank: null, otherLiabBank: null, tce: null, rwa: null, cet1Ratio: null, volume: null,
   bdcOpex: null, gains: null, netPurchases: null, portfolio: null, otherLiabBdc: null, navPs: null, niiPs: null, divCover: null, debtToEquity: null,
-  insOtherRev: null, insOtherExp: null, otherAssetsIns: null, otherLiabIns: null, ptsRatio: null, combined: null};
+  insOtherRev: null, insOtherExp: null, otherAssetsIns: null, otherLiabIns: null, ptsRatio: null, combined: null,
+  invIncome: null, opsRevenue: null, opsCost: null, opsPretax: null, billsBought: null, grpBills: null, grpEquities: null, grpFixed: null, grpOtherA: null,
+  grpReserves: null, grpDebt: null, grpTaxL: null, grpOtherL: null};
 export function extend(p, fc) {
   const data = {};
   for (const [n, r] of Object.entries(p.data)) data[n] = {...r};
-  const srcOf = fy => { const s = fc.drivers.src; const g = s.g?.[fy] || s.gVol?.[fy] || s.gLoans?.[fy] || s.gNpe?.[fy] || s.yld?.[fy] || 'C'; return g; };
+  const srcOf = fy => { const s = fc.drivers.src; const g = s.g?.[fy] || s.gVol?.[fy] || s.gLoans?.[fy] || s.gOps?.[fy] || s.gNpe?.[fy] || s.yld?.[fy] || 'C'; return g; };
   const fyOf = k => +(k.match(/(\d{4})$/) || [])[1];
   const put = (n, k, v) => { if (!num(v)) return; (data[n] = data[n] || {})[k] = {v, e: true, s: srcOf(fyOf(k))}; };
   for (const [n, byK] of Object.entries(fc.flows)) for (const [k, v] of Object.entries(byK)) { if (!isEst(fc, k)) continue; const b = n === 'adjEbitda' && !fc.adjShown ? null : n in TO_BASE ? TO_BASE[n] : n; if (b) put(b, k, v); put('fc_' + n, k, v); }

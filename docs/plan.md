@@ -64,7 +64,13 @@ Loans are the credit note's retained loans, not the balance sheet's total with l
 **BRK.B** (Dec 7 2026; 33 figures, FY2023-FY2025, against the FY2025 10-K). Fixed on the way: premiums, losses
 (with life, annuity and health benefits) and underwriting expenses, which Berkshire tags only under Insurance and Other,
 and EPS per Class B share in every year (the site had taken the Class A row where the 10-Q's figures didn't reach).
-Premiums are a quarter of revenue, so the insurer estimate model isn't used; estimates need a model of the groups.
+Premiums are a quarter of revenue, so the insurer estimate model isn't used. Estimates run on the group model
+(Dec 7 2026, runGrp in forecast.js): underwriting on premiums and the loss and expense ratios; investment income at
+a yield on cash, Treasury bills, fixed maturities and stocks; the operating businesses on their revenue growth and
+pretax margin (after their interest and corporate costs); equity-method earnings at the 3-year median. No investment
+gains are forecast, so estimates are operating earnings. The opening balance sheet comes from the segment note's
+balance sheet by group; what operations leave goes into Treasury bills. LTM growth that came with acquisitions
+(16.4B spent in the year to Q3 2026) isn't repeated: the businesses grow at 4%. Ties in every estimate period.
 How to verify the next company: `node scripts/golden-fixture.mjs TICKER`, read the statements of each 10-K and
 10-Q, write tests/golden/TICKER.json (MLM and CVNA show the format; per-share and share figures on today's split
 basis), fix what fails with a test, then `node scripts/verified.mjs` so the page shows the date.
