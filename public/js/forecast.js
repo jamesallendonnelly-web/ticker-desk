@@ -10,7 +10,7 @@
 // - Interest uses average debt and cash for the period; the quarter is re-run until interest and ending cash
 //   agree (a few passes), so there is no circular reference to manage.
 // - Debt repays on the maturities in the latest 10-K. If cash would fall below the minimum the company runs
-//   with, a revolver draws, and it repays first when cash allows.
+//   with, short-term investments are sold first, then a revolver draws; it repays first when cash allows.
 // - Flows scale with the days in each period (a 14-week quarter or a 53-week year gets the extra days).
 
 const num = v => typeof v === 'number' && isFinite(v);
@@ -483,20 +483,22 @@ function runStd(p, m0, cv, opts, ctx) {
       let pre = st.cash + cfo - capex - acq + issue - repay - divs;
       let bb = Math.max(0, Math.min(d('bbPct', fy) * Math.max(fcf, 0), pre - minCash));
       pre -= bb;
+      // short of cash: sell short-term investments before drawing a revolver (uniQure holds most of its cash in them)
+      const sell = pre < minCash ? Math.min(Math.max(st.stInvest, 0), minCash - pre) : 0; pre += sell;
       let rv = st.revolver, draw = 0, rvPay = 0;
       if (pre < minCash) { draw = minCash - pre; rv += draw; pre = minCash; }
       else if (rv > 0) { rvPay = Math.min(rv, pre - minCash); rv -= rvPay; pre -= rvPay; }
       const cash = pre, debtEnd = debtAfter;      // term debt; the revolver is rv
       const intNew = d('intRate', fy) * ((st.debt + st.revolver) + (debtEnd + rv)) / 2 * dd / 365;
-      const onopNew = yld * ((st.cash + st.stInvest) + (cash + st.stInvest)) / 2 * dd / 365;
+      const onopNew = yld * ((st.cash + st.stInvest) + (cash + st.stInvest - sell)) / 2 * dd / 365;
       const sh = price ? Math.max(shBeg * 0.5, shBeg + (sbc - bb) / price) : shBeg;
-      out = {rev, cogs, gp, ebit, opx, intExp, onop, pretax, tax, nit, nciInc, ni, da, sbc, capex, acq, dWC, cfo, fcf, divs, bb, issue: issue + draw, repay: repay + rvPay, cash, rv, debtEnd, ar, inv, oca, ap, ocl, shBeg, sh, vol};
+      out = {rev, cogs, gp, ebit, opx, intExp, onop, pretax, tax, nit, nciInc, ni, da, sbc, capex, acq, sell, dWC, cfo, fcf, divs, bb, issue: issue + draw, repay: repay + rvPay, cash, rv, debtEnd, ar, inv, oca, ap, ocl, shBeg, sh, vol};
       if (Math.abs(intNew - intExp) < 0.5 && Math.abs(onopNew - onop) < 0.5) break;
       intExp = intNew; onop = onopNew;
     }
     const o = out;
     const daPPE = (st.ppe + st.intangibles) > 0 ? o.da * st.ppe / (st.ppe + st.intangibles) : o.da;
-    const ns = {...st, cash: o.cash, receivables: o.ar, inventory: o.inv, otherCA: o.oca, payables: o.ap, otherCL: o.ocl,
+    const ns = {...st, cash: o.cash, stInvest: st.stInvest - o.sell, receivables: o.ar, inventory: o.inv, otherCA: o.oca, payables: o.ap, otherCL: o.ocl,
       ppe: st.ppe + o.capex - daPPE, intangibles: st.intangibles - (o.da - daPPE), goodwill: st.goodwill + o.acq,
       debt: o.debtEnd, revolver: o.rv, equity: st.equity + o.ni + o.sbc - o.bb - o.divs, nci: st.nci + o.nciInc, shares: o.sh, sharesOut: o.sh};
     const debtAll = ns.debt + ns.revolver;
@@ -512,7 +514,7 @@ function runStd(p, m0, cv, opts, ctx) {
     F('interestExp', o.intExp); F('otherNonop', o.onop); F('pretax', o.pretax); F('tax', o.tax); F('netIncomeTotal', o.nit); F('nciPref', o.nciInc); F('netIncome', o.ni);
     F('sharesDiluted', (o.shBeg + o.sh) / 2); F('epsDiluted', o.ni / ((o.shBeg + o.sh) / 2));
     F('da', o.da); F('sbc', o.sbc); F('ebitda', o.ebit + o.da); F('fx', 0); F('adjEbitda', o.ebit + adjAdd.reduce((s, n) => s + z({da: o.da, sbc: o.sbc}[n]), 0) + adjGap * o.rev);
-    F('wcChange', -o.dWC); F('cfo', o.cfo); F('capex', o.capex); F('acquisitions', o.acq); F('cfi', -o.capex - o.acq); F('fcf', o.fcf);
+    F('wcChange', -o.dWC); F('cfo', o.cfo); F('capex', o.capex); F('acquisitions', o.acq); F('cfi', -o.capex - o.acq + o.sell); F('fcf', o.fcf);
     F('buybacks', o.bb); F('dividends', o.divs); F('debtIssued', o.issue); F('debtRepaid', o.repay); F('cff', o.issue - o.repay - o.bb - o.divs);
     F('cashChange', o.cash - st.cash); if (num(o.vol)) F('volume', o.vol);
     for (const n of ['cash', 'stInvest', 'receivables', 'inventory', 'otherCA', 'ppe', 'rou', 'goodwill', 'intangibles', 'otherNCA', 'payables', 'otherCL', 'leaseLiabCur', 'leaseNC', 'otherNCL', 'tempEquity', 'equity', 'nci', 'sharesOut', 'revolver']) B(n, ns[n]);

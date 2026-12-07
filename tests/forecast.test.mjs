@@ -132,3 +132,21 @@ test('a level you set holds in the later years; growth is left to fade', () => {
   const {fc} = run('ARCC', {spec: {drivers: {lev: {[fy]: {v: 1.05, s: 'G'}}, dps: {[fy]: {v: 1.5, s: 'G'}}}}});
   for (const a of fc.aPer.filter(a => a.fy > fy)) { assert.equal(fc.drivers.val.lev[a.fy], 1.05); assert.equal(fc.drivers.val.dps[a.fy], 1.5); }
 });
+
+test('short of cash, the model sells short-term investments before it draws a revolver, and still ties', () => {
+  const co = load('WRBY'), p = co.stm, cv = conventions(p);
+  const bk = Object.keys(p.data.cash).filter(k => /^(Q|FY)/.test(k)).sort((a, b) => (p.quarters.find(q => q.key === a)?.end || p.annual.find(x => x.key === a)?.end || '').localeCompare(p.quarters.find(q => q.key === b)?.end || p.annual.find(x => x.key === b)?.end || '')).at(-1);
+  const cash = p.data.cash[bk].v; p.data.stInvest = {...(p.data.stInvest || {}), [bk]: {v: 400e6}};
+  for (const l of ['assets', 'currentAssets']) if (p.data[l]?.[bk]) p.data[l][bk] = {v: p.data[l][bk].v + 400e6};
+  for (const l of ['equity', 'equityTotal']) if (p.data[l]?.[bk]) p.data[l][bk] = {v: p.data[l][bk].v + 400e6};
+  const m0 = buildModel(p, {years: 60}); periodLines(m0, cv);
+  const fys = cv.future.map(f => f.fy);
+  const fc = forecast(p, m0, cv, {kind: 'std', price: co.price.last, spec: {drivers: {capexPct: Object.fromEntries(fys.map(fy => [fy, {v: 0.5, s: 'C'}]))}}});
+  const m = buildModel(extend(p, fc), {years: 5});
+  const keys = fc.aPer.map(a => a.key), si = keys.map(k => fc.bal.stInvest[k]), rv = keys.map(k => fc.bal.revolver[k] || 0);
+  assert.ok(si.at(-1) < 1 && rv.at(-1) > 0, 'investments are sold down, then the revolver draws');
+  const firstDraw = rv.findIndex(x => x > 0), firstGone = si.findIndex(x => x < 1);
+  assert.ok(firstDraw === -1 || firstDraw >= firstGone, 'no revolver while investments are left');
+  assert.ok(worst(m, 'balanceCheck') < 1);
+  assert.ok(cash > 0);
+});
