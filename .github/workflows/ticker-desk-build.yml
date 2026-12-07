@@ -16,7 +16,7 @@ on:
   push:   # a change to the build itself rebuilds the two pilot companies (and lets GitHub find this workflow);
           # a parser bump (PARSER in data.js) rebuilds every page built by an older parser, so none goes stale
     branches: [main]
-    paths: [.github/workflows/ticker-desk-build.yml, scripts/build-co.mjs, public/js/data.js]
+    paths: [.github/workflows/ticker-desk-build.yml, scripts/build-co.mjs, scripts/usage.mjs, public/js/data.js]
 concurrency: { group: ticker-desk-build, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
 env:
@@ -57,7 +57,15 @@ jobs:
           git fetch -q --depth=1 origin calls:refs/remotes/origin/calls
           git show origin/calls:calls.json > "$RUNNER_TEMP/calls.json" && mv "$RUNNER_TEMP/calls.json" public/data/calls.json
           if ! node scripts/public-guard.mjs public/data; then rm -f public/data/calls.json; exit 1; fi
+      - name: Free allowance left today (stop before Cloudflare's free daily cap)
+        id: gate
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/usage.mjs 1 --gate 80
       - name: Build the pages that changed
+        if: steps.gate.outputs.over != 'true'
         env:
           TD_BUILD_REQ: ${{ steps.req.outputs.list }}
           TICKERS: ${{ inputs.tickers || (github.event_name == 'push' && 'CVNA,WRBY') || '' }}
@@ -71,6 +79,7 @@ jobs:
           if [ -n "$TICKERS" ]; then node scripts/build-co.mjs "$RUNNER_TEMP/co" "$TICKERS"
           else node scripts/build-co.mjs "$RUNNER_TEMP/co" --changed; fi
       - name: Save the pages and redeploy if any changed
+        if: steps.gate.outputs.over != 'true'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           built=$(cat "$RUNNER_TEMP/co/built.txt"); rm -f "$RUNNER_TEMP/co/built.txt"

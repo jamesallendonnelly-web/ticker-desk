@@ -6,7 +6,7 @@ on:
       tickers: { description: "Tickers, comma separated", default: "AMZN,COF" }
   push:
     branches: [main]
-    paths: ['scripts/shots.mjs', '.github/workflows/ticker-desk-shots.yml']
+    paths: ['scripts/shots.mjs', 'scripts/usage.mjs', '.github/workflows/ticker-desk-shots.yml']
 permissions: { contents: read }
 jobs:
   shots:
@@ -17,11 +17,21 @@ jobs:
         run: node scripts/public-guard.mjs
       - uses: actions/setup-node@v5
         with: { node-version: "22" }
+      - name: Free allowance left today (stop before Cloudflare's free daily cap)
+        id: gate
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/usage.mjs 1 --gate 80
       - run: npm install --no-save playwright@1.55.1 && npx playwright install --with-deps chromium
+        if: steps.gate.outputs.over != 'true'
       - run: node scripts/shots.mjs "$TICKERS"
+        if: steps.gate.outputs.over != 'true'
         env:
           TICKERS: ${{ inputs.tickers || 'AMZN,COF,V' }}
           TD_ACCESS_ID: ${{ secrets.TD_ACCESS_ID }}
           TD_ACCESS_SECRET: ${{ secrets.TD_ACCESS_SECRET }}
       - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.over != 'true'
         with: { name: shots, path: shots, retention-days: 3 }
