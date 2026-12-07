@@ -360,7 +360,7 @@ function render(co) {
     lastFiling ? `latest ${lastFiling.form} filed ${dateFmt(lastFiling.date)}` : null,
     px?.ts ? `price as of ${etTime(px.ts)} (${px.source || 'Yahoo'})` : null,
     cur !== 'USD' ? `figures in ${cur}` : null,
-    p ? (VERIFIED[co.sym] ? `${VERIFIED[co.sym].figures} figures checked by hand against the 10-Ks and 10-Qs ${dateFmt(VERIFIED[co.sym].date)}` : 'not yet checked by hand against the filings') : null,
+    p ? (VERIFIED[co.sym] ? `${VERIFIED[co.sym].figures} figures checked by hand against the company's filings ${dateFmt(VERIFIED[co.sym].date)}` : 'not yet checked by hand against the filings') : null,
   ].filter(Boolean).join(' · ');
   const model = MODELS[co.sym];
   const flags = checks.filter(c => c.status === 'flag').length;
