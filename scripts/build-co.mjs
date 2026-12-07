@@ -13,6 +13,7 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 await import('./secshim.mjs');
 const {loadCompany, loadDeep, PARSER} = await import('../public/js/data.js');
+const {watchSummary} = await import('../public/js/watch.js');
 
 const args = process.argv.slice(2), out = args[0], changedOnly = args.includes('--changed');
 if (!out) { console.error('usage: build-co.mjs OUT [TICKERS] [--changed]'); process.exit(2); }
@@ -56,7 +57,7 @@ for (const sym of syms) {
     const body = JSON.stringify(co);
     if (body.length > MAX_BYTES) throw new Error('too large: ' + Math.round(body.length / 1e6) + 'MB');
     writeFileSync(join(out, sym + '.json'), body);
-    index[sym] = {at: co.built.at, acc: co.built.acc, cik: co.entry?.cik || null, parser: PARSER, name: co.name, kb: Math.round(body.length / 1024)};
+    index[sym] = {at: co.built.at, acc: co.built.acc, cik: co.entry?.cik || null, parser: PARSER, name: co.name, kb: Math.round(body.length / 1024), sum: watchSummary(co)};
     built.push(sym);
     console.log(`${sym}: built in ${co.built.secs}s, ${index[sym].kb} KB`);
   } catch (e) {
@@ -64,6 +65,9 @@ for (const sym of syms) {
     console.log(`${sym}: failed (${String(e && e.message || e).slice(0, 120)})`);
   }
 }
+// the watchlist's figures for pages built before the index carried them (read from the saved page, no SEC call)
+for (const [sym, v] of Object.entries(index)) if (v && !v.sum && existsSync(join(out, sym + '.json')))
+  try { v.sum = watchSummary(JSON.parse(readFileSync(join(out, sym + '.json'), 'utf8'))); } catch { /* left without */ }
 writeFileSync(idxPath, JSON.stringify(index));
 writeFileSync(join(out, 'built.txt'), built.join(','));
 console.log(`Built ${built.length}, current ${skipped.length}, failed ${failed.length}${failed.length ? ': ' + failed.join(',') : ''}`);

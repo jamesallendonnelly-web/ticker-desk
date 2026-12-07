@@ -133,6 +133,8 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
 
 ## Phase 3: daily use and change alerts
 - Home = watchlist: price, day move, P/E, next earnings date, verified badge, new filings since last look.
+  Done Dec 7 2026 (watch.js; figures from the built pages' index, prices live; next results estimated from last
+  year's release dates until consensus dates exist).
 - **Consensus**: a weekly Claude scheduled task reads IBKR earnings previews and recaps (next quarter EPS and
   revenue, price-target range, actual vs estimate) for watchlist names and archives them. Served behind Access
   only (licensed for personal use; never in public/).

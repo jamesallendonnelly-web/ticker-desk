@@ -482,6 +482,8 @@ async function loadFdic(co, fresh) {
 // answered). The latest quote comes separately when Stooq or Nasdaq has one.
 // A benchmark's daily closes (SPY, a sector ETF) for the relative chart; saved like any other price.
 export async function loadBench(sym, fresh = false) { return (await loadPrice(sym, fresh)).px; }
+// The price alone (the home page's watchlist)
+export const quote = sym => loadPrice(sym, false).then(r => r.px).catch(() => null);
 async function loadPrice(sym, fresh) {
   const s = encodeURIComponent(sym);
   const [c, q] = await Promise.all([getSaved(`/api/px?f=chart&s=${s}`, {fresh, text: true}),

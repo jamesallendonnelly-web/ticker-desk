@@ -1,4 +1,4 @@
-import {getTickers, searchLocal, loadCompany, loadDeep, PARSER, researchLock, getCalls, callsFor, getRates, getAdjusted, adjustedNow, builtIndex, loadBuilt, livePrice, requestBuild, canonSym, resolveSym} from './data.js';
+import {quote, getTickers, searchLocal, loadCompany, loadDeep, PARSER, researchLock, getCalls, callsFor, getRates, getAdjusted, adjustedNow, builtIndex, loadBuilt, livePrice, requestBuild, canonSym, resolveSym} from './data.js';
 import {getCompany, saveCompany, listCompanies} from './saved.js';
 import {buildModel, valuation, yearMultiples} from './model.js';
 import {buildFdso} from './fdso.js';
@@ -14,6 +14,7 @@ import {checksSection, filingsSection, materialsSection, notesSection} from './t
 import {bridgeOf, bridgeSection, brkSection, ctxB, dcfUI, modelSection, valueSection, wireModel} from './tab-valuation.js';
 import {$, ago, esc, etTime, num, salesOnly, showKpis, store, tipify} from './ui.js';
 import {st} from './state.js';
+import {watchSummary, nextResults, newSince} from './watch.js';
 // what the tabs reach back for through state.js (function declarations are hoisted)
 Object.assign(st, {redraw});
 
@@ -94,12 +95,34 @@ async function showHome() {
     <h1>Look up a company</h1>
     <p>Type a ticker or a company name above. Each company gets the same page, laid out for its industry: price with insider buying and selling, a fully diluted share count, P&amp;L to EPS, cash flow to FCF per share, balance sheet, ROIC broken into its parts, guidance against a base case, market size and share, operations and employees, management pay, regulator data for banks and insurers, and a Base / Bull / Bear DCF.</p>
     ${recent.length ? `<p class="lbl">Recent</p><div class="chips">${recent.map(chip).join('')}</div>` : ''}
-    <p class="lbl">Watchlist</p>${watch.length ? `<div class="chips">${watch.map(chip).join('')}</div>` : '<p>Tap the star on a company page to add it here.</p>'}
+    <p class="lbl">Watchlist</p>${watch.length ? `<div class="tw"><table class="gtab wl" id="wl"><thead><tr><th scope="col" class="corner lft">Company</th><th scope="col">Price</th><th scope="col">Day</th><th scope="col"><span class="tipd" tabindex="0" data-tip="Price ÷ diluted EPS of the last four reported quarters (or the latest year)">P/E</span></th><th scope="col"><span class="tipd" tabindex="0" data-tip="Estimated: a year after the same release last year, or a quarter after the last one">Next results</span></th><th scope="col"><span class="tipd" tabindex="0" data-tip="SEC filings since you last opened the company here">New filings</span></th></tr></thead>
+      <tbody>${watch.map(t => `<tr data-s="${esc(t)}"><th scope="row" class="lft"><a href="#/t/${encodeURIComponent(t)}">${esc(t)}</a>${VERIFIED[t] ? ' <span class="vbadge" title="Figures checked by hand against the filings">checked</span>' : ''}</th><td class="px">…</td><td class="chg"></td><td class="pe"></td><td class="nr"></td><td class="nf"></td></tr>`).join('')}</tbody></table></div>` : '<p>Tap the star on a company page to add it here.</p>'}
     ${saved.length ? `<p class="lbl">Saved companies</p><p class="sub">Everything you've opened is kept, so it opens instantly. Each page shows when it was last refreshed.</p>
       <ul class="saved">${saved.map(c => `<li><a href="#/t/${encodeURIComponent(c.sym)}"><span class="st">${esc(c.sym)}</span><span class="sn">${esc(c.name || '')}</span><span class="sx">${esc(ago(c.refreshedAt))}</span></a></li>`).join('')}</ul>` : ''}
     <p class="lbl">Compare</p><p><a href="#/c/${recent[0] ? encodeURIComponent(recent[0]) + '/' + (recent[1] ? encodeURIComponent(recent[1]) : '') : ''}">Put two companies side by side</a>: valuation, growth, margins and returns in one table.</p>
     ${Object.keys(MODELS).length ? `<p class="lbl">Your hand-built model pages</p><div class="chips">${Object.entries(MODELS).map(([t, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} <small>model</small></a>`).join('')}</div>` : ''}
     <p class="foot">Data: SEC EDGAR filings, FDIC call reports, the Fed's H.8, NAIC market share reports, Stooq or Nasdaq prices and the Treasury's 10-year yield, with Yahoo Finance only as a last resort for prices. Analysis, not investment advice.</p></div>`;
+  if (watch.length) fillWatch(watch);
+}
+
+// The watchlist's figures: from the built pages' index (or a newer saved copy), then each price live
+async function fillWatch(watch) {
+  const idx = await builtIndex().catch(() => ({})), seen = store.get('seen', {});
+  const row = t => document.querySelector(`#wl tr[data-s="${CSS.escape(t)}"]`);
+  await Promise.all(watch.map(async t => {
+    const saved = await getCompany(t).catch(() => null);
+    const sum = saved?.stm && (!idx[t]?.at || (saved.refreshedAt || 0) > idx[t].at) ? watchSummary(saved) : idx[t]?.sum || null;
+    const r = row(t); if (!r) return;
+    if (sum) { const n = nextResults(sum.res), k = newSince(sum.fil, seen[t]);
+      r.querySelector('.nr').textContent = n ? dateFmt(n.date) : '—'; if (n) r.querySelector('.nr').title = 'Estimated from last year\'s release dates';
+      r.querySelector('.nf').innerHTML = seen[t] ? (k ? `<b>${k}</b>` : '0') : '<span class="calc" title="Not opened here yet">—</span>'; }
+    const px = await quote(t), rr = row(t); if (!rr) return;
+    if (!px) { rr.querySelector('.px').textContent = '—'; return; }
+    rr.querySelector('.px').textContent = fmt.price(px.last, px.currency);
+    if (num(px.chgPct)) { const c = rr.querySelector('.chg'); c.textContent = (px.chgPct >= 0 ? '+' : MINUS) + fmt.pct1(Math.abs(px.chgPct)).replace(MINUS, ''); c.className = 'chg ' + (px.chgPct >= 0 ? 'up' : 'dn'); }
+    const pe = sum && num(sum.eps) && (sum.cur || 'USD') === (px.currency || 'USD') ? px.last / sum.eps : null;
+    rr.querySelector('.pe').textContent = pe == null ? '—' : pe > 0 && pe < 1000 ? fmt.x(pe) : 'n/m';
+  }));
 }
 
 // ---------- company page ----------
@@ -311,6 +334,7 @@ function render(co) {
   if (m) m.vf = VERIFIED[co.sym] || null;   // the statements mark the figures checked by hand (table, vfOf)
   if (m) m.src = co.stm?.src && co.entry?.cik ? {...co.stm.src, cik: co.entry.cik, data: co.stm.data} : null;   // tap a figure to open its filing (srcOf)
   const recent = store.get('recent', []); if (recent[0] !== co.sym) store.set('recent', [co.sym, ...recent.filter(t => t !== co.sym)].slice(0, 8));
+  { const seen = store.get('seen', {}), today = new Date().toISOString().slice(0, 10); if (seen[co.sym] !== today) store.set('seen', {...seen, [co.sym]: today}); }   // the watchlist's new filings count from here
   const watch = store.get('watch', []), starred = watch.includes(co.sym);
   const chg = px && num(px.chgPct) ? `<span class="chg ${px.chg >= 0 ? 'up' : 'dn'}">${px.chg >= 0 ? '+' : MINUS}${f2.format(Math.abs(px.chg))} (${fmt.pct(px.chgPct).replace(MINUS, '')})</span>` : '';
   const lastFiling = co.filings.find(f => /^(10-K|10-Q|20-F|40-F)/.test(f.form));
