@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/health.mjs, scripts/kvusage.mjs, scripts/datacheck.mjs, scripts/calls.mjs, public/js/quality.js, .github/workflows/ticker-desk-health.yml]
+    paths: [scripts/health.mjs, scripts/staleness.mjs, scripts/kvusage.mjs, scripts/datacheck.mjs, scripts/calls.mjs, public/js/quality.js, .github/workflows/ticker-desk-health.yml]
   schedule:
     - cron: "37 11 * * *"
 concurrency: { group: ticker-desk-health, cancel-in-progress: false }
@@ -45,6 +45,15 @@ jobs:
           git fetch -q --depth=1 origin calls:refs/remotes/origin/calls
           git show origin/calls:calls.json > "$RUNNER_TEMP/calls.json" && mv "$RUNNER_TEMP/calls.json" public/data/calls.json
           if ! node scripts/public-guard.mjs public/data; then rm -f public/data/calls.json; exit 1; fi
+      - name: Staleness alert (the "Ticker Desk pages are stale" issue, open while the newest page is over 36 hours old)
+        if: always()
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages
+          git show origin/co-pages:index.json > "$RUNNER_TEMP/index.json"
+          node scripts/staleness.mjs "$RUNNER_TEMP/index.json" --issue
       - name: Data checks (held-back figures and failed tie-outs, filed to the "Ticker Desk data checks" issue)
         if: always()
         timeout-minutes: 30

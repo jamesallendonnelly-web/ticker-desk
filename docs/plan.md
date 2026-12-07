@@ -108,7 +108,8 @@ Also from the $0 plan:
 - **Keep every filed version** of a figure; the page shows the latest, and a "as first reported" view is possible.
 - **Tag map**: a hand-kept table of which XBRL tags fill each line, with per-company overrides.
 - **Usage budget**: count calls per source per day; stop a job before a free cap is hit.
-- **Staleness alert**: the health check opens an issue if pages haven't rebuilt in 36 hours.
+- **Staleness alert**: the health check opens an issue if pages haven't rebuilt in 36 hours. Done Dec 7 2026
+  (scripts/staleness.mjs; also flags pages still on an older parser 12 hours after a bump; closes itself when fresh).
 - **Spot-check flag** on anything Claude extracts (guidance, KPIs, move reasons): "verified" only after a check.
 
 First screen built (Dec 5 2026, docs/first-screen.md): relative chart vs SPY and the sector ETF, callouts with the
