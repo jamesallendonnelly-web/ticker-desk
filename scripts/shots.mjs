@@ -59,6 +59,13 @@ for (const [name, viewport, dpr, mobile] of sizes) {
       const b = await page.$('#brk');
       if (b) console.log(`IMG ${s}-${name}-brk ${(await b.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
     } catch (e) { errs.push('brk ' + e.message.split('\n')[0]); }
+    // every tab draws (desktop only): its sections, the statement figures that open their filing, any page errors
+    if (!mobile) for (const t of ['overview', 'financials', 'valuation', 'industry', 'research', 'sources']) try {
+      await page.goto(`${site}/#/t/${encodeURIComponent(s)}${t === 'overview' ? '' : '/' + t}`, {waitUntil: 'domcontentloaded', timeout: 90000});
+      await page.waitForSelector(`main[data-tab="${t}"] section`, {timeout: 60000}); await page.waitForTimeout(1000);
+      const n = await page.evaluate(() => ({secs: document.querySelectorAll('main section').length, links: document.querySelectorAll('main a.fl').length}));
+      console.log(`TAB ${s} ${t}: ${n.secs} sections${n.links ? `, ${n.links} figures link to their filing` : ''}`);
+    } catch (e) { errs.push(`tab ${t} ` + e.message.split('\n')[0]); }
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     console.log(`${s} ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;
   }
