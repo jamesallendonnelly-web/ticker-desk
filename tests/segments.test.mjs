@@ -201,3 +201,20 @@ test('a member outside the block\'s segments is not added into the tie (Berkshir
   assert.deepEqual([...tieGaps(block)], []);
   assert.equal(tieGaps({...block, keys: undefined}).length, 1);
 });
+
+test('eliminations tagged both as intersegment and as consolidation eliminations are one line (Janus)', () => {
+  const INTER = {[CIA]: 'srt:IntersegmentEliminationMember'}, ELIM = {[CIA]: 'srt:ConsolidationEliminationsMember'};
+  const k = inst([
+    {n: 'Revenues', v: 100, ctx: seg(FY(2025), 'NorthAmericaMember')}, {n: 'Revenues', v: 20, ctx: seg(FY(2025), 'InternationalMember')},
+    {n: 'Revenues', v: 90, ctx: seg(FY(2024), 'NorthAmericaMember')}, {n: 'Revenues', v: 18, ctx: seg(FY(2024), 'InternationalMember')},
+    {n: 'Revenues', v: 80, ctx: seg(FY(2023), 'NorthAmericaMember')}, {n: 'Revenues', v: 15, ctx: seg(FY(2023), 'InternationalMember')},
+    {n: 'Revenues', v: -3, ctx: {...FY(2025), dims: INTER}}, {n: 'Revenues', v: -2, ctx: {...FY(2024), dims: INTER}}, {n: 'Revenues', v: -1, ctx: {...FY(2023), dims: INTER}},
+    // the same eliminations again, but a different (stray) figure for the latest year
+    {n: 'Revenues', v: -6, ctx: {...FY(2025), dims: ELIM}}, {n: 'Revenues', v: -2, ctx: {...FY(2024), dims: ELIM}}, {n: 'Revenues', v: -1, ctx: {...FY(2023), dims: ELIM}},
+    {n: 'Revenues', v: 117, ctx: FY(2025)}, {n: 'Revenues', v: 106, ctx: FY(2024)}, {n: 'Revenues', v: 94, ctx: FY(2023)},
+  ]);
+  const main = buildSegments([{form: '10-K', date: '2026-02-20', acc: 'k', facts: parseInstance(k)}]).seg.main;
+  assert.equal(main.rows.filter(r => r.c === 'Revenues' && /^(recon|interTotal)$/.test(r.role)).length, 1);
+  assert.equal(main.rows.find(r => r.role === 'interTotal').A['2025-12-31'], -3);
+  assert.deepEqual([...tieGaps(main)], []);
+});

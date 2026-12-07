@@ -360,7 +360,23 @@ function blockOf(files, ax, lab, skip = null, b = null, single = false) {
       row.role = 'gross'; row.name = row.name + ', including intersegment';
     }
   }
-  const list = [...rows.values()].map(r => { delete r.start; return r; }).filter(r => Object.keys(r.A).length + Object.keys(r.Q).length + Object.keys(r.I).length);
+  // The same eliminations tagged twice, as intersegment and as consolidation eliminations (Janus): when the two
+  // agree in most periods they share, they are one line; the intersegment figure wins where they differ
+  const same = (a, b) => Math.abs(a - b) <= Math.abs(a) * 1e-6;
+  for (const it of [...rows.values()].filter(r => r.role === 'interTotal')) {
+    for (const [k, r] of rows) {
+      if (r.role !== 'recon' || r.c !== it.c || r.u !== it.u || !/elimination/.test(r.m || '')) continue;
+      let both = 0, eq = 0;
+      for (const p of ['A', 'Q', 'I']) for (const e of Object.keys(r[p])) if (num(it[p][e]) && num(r[p][e])) { both++; if (same(it[p][e], r[p][e])) eq++; }
+      if (both < 2 || eq * 2 <= both) continue;
+      for (const p of ['A', 'Q', 'I']) for (const e of Object.keys(r[p])) if (it[p][e] === undefined) {
+        it[p][e] = r[p][e];
+        if (r.q4?.includes(e)) it.q4 = [...new Set([...(it.q4 || []), e])];
+      }
+      rows.delete(k);
+    }
+  }
+  const list =[...rows.values()].map(r => { delete r.start; return r; }).filter(r => Object.keys(r.A).length + Object.keys(r.Q).length + Object.keys(r.I).length);
   // Drop concepts that are only a consolidated total (no breakdown in this block)
   const broken = new Set(list.filter(r => r.role !== 'total').map(r => r.c + '|' + r.u));
   const kept = single ? list : list.filter(r => broken.has(r.c + '|' + r.u));
