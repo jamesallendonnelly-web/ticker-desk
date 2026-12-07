@@ -123,8 +123,8 @@ export function ownersSection({co, deep}) {
   if (!rows.length && !lastOut.length) return o.all ? `<section id="own"><h2>Holders of 5% or more</h2><p class="note">${o.all} Schedule 13D and 13G filings name ${esc(co.sym)}, all in the text format used before December 2024, which isn't read here; they're on EDGAR.</p></section>` : '';
   const pct = v => num(v) ? f2.format(v).replace(/\.?0+$/, '') + '%' : '—';
   const chg = r => num(r.chg) && Math.abs(r.chg) >= 0.05 ? ` <span class="s${r.chg < 0 ? ' neg' : ''}">${r.chg > 0 ? '+' : '−'}${f2.format(Math.abs(r.chg)).replace(/\.?0+$/, '')} pts</span>` : '';
-  const tr = r => { const [f, k] = KIND[r.kind]; return `<tr${r.exit ? ' class="ind"' : ''}><th scope="row" class="lft">${esc(r.name)}${r.others ? ` <span class="s">and ${r.others} related filer${r.others > 1 ? 's' : ''}, one group</span>` : ''}</th>
-    <td>${pct(r.pct)}${chg(r)}</td><td>${num(r.shares) ? fmt.shm(r.shares) : '—'}</td><td>${f} <span class="s">${esc(k)}</span></td><td>${dateFmt(r.event)}</td><td><a href="${esc(secUrl(cik, r))}" target="_blank" rel="noopener">${esc(r.form.replace('SCHEDULE ', ''))}</a> <span class="s">${dateFmt(r.date)}</span></td></tr>`; };
+  const tr = r => { const [f, k] = KIND[r.kind]; return `<tr${r.exit ? ' class="ind"' : ''}><th scope="row" class="lft">${esc(caseName(r.name))}${r.others ? ` <span class="s">and ${r.others} related filer${r.others > 1 ? 's' : ''}, one group</span>` : ''}</th>
+    <td>${pct(r.pct)}${chg(r)}</td><td>${num(r.shares) ? (r.shares ? fmt.shm(r.shares) : '0') : '—'}</td><td>${f} <span class="s">${esc(k)}</span></td><td>${dateFmt(r.event)}</td><td><a href="${esc(secUrl(cik, r))}" target="_blank" rel="noopener">${esc(r.form.replace('SCHEDULE ', ''))}</a> <span class="s">${dateFmt(r.date)}</span></td></tr>`; };
   const live = rows.filter(r => !r.exit), gone = rows.filter(r => r.exit);
   const head = '<thead><tr><th scope="col" class="corner lft">Holder</th><th scope="col">Stake</th><th scope="col">Shares</th><th scope="col">Form</th><th scope="col">As of</th><th scope="col">Latest filing</th></tr></thead>';
   const nOld = Math.max(0, (o.all || 0) - (o.filings || []).length);
@@ -155,4 +155,6 @@ export function insidersSection({co, deep}) {
     <tbody>${top.map(tr).join('')}</tbody></table></div>
     <p class="note">Open-market purchases and sales of common stock only (Form 4 codes P and S), in dollars, from ${ins.read || 0} of ${ins.filings || 0} Form 4s filed since ${esc(from)}${ins.all > (ins.filings || 0) ? ` (${ins.all} in all; the older ones aren't read)` : ''}. Grants, option exercises, shares withheld for tax, gifts and transfers are left out, and so are sales of shares from a same-day option exercise. "Plan" is the share of a person's sales made under a 10b5-1 trading plan set up in advance. Cluster buying is three or more different insiders buying within 90 days.${more > 0 ? ` ${more} more insider${more > 1 ? 's' : ''} with smaller trades aren't shown.` : ''}</p></section>`;
 }
+// SEC filer names often come in capitals (THE GOLDMAN SACHS GROUP, INC.): title case, keeping short all-caps words
+const caseName = n => /[a-z]/.test(n || '') ? n : String(n || '').toLowerCase().replace(/\b[a-z][a-z.&']*/g, w => w.length <= 3 && /^(llc|lp|llp|plc|inc|co|ltd|sa|ag|nv|fmr|ubs)\.?$/.test(w) ? w.toUpperCase().replace('INC', 'Inc').replace('LTD', 'Ltd').replace('CO', 'Co') : w[0].toUpperCase() + w.slice(1));
 const issuerName = f => f.p.issuer || 'another company';
