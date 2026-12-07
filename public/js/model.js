@@ -358,7 +358,7 @@ export function yearMultiples(m, v, price, n = 3) {
   const pers = [last, ...est.slice(0, n)];
   const mon = new Date(last.end + 'T00:00:00Z').getUTCMonth();
   const cal = mon === 11 || (mon === 0 && new Date(last.end + 'T00:00:00Z').getUTCDate() <= 7);
-  const pre = cal ? 'CY' : 'FY';
+  const pre = 'FY';   // the header says FY = CY for December year ends, so both tables read the same
   const fyOf = a => a.fy || +String(a.label).replace(/\D/g, '').slice(-4) || null;
   const cols = pers.map(a => ({key: a.key, est: !!a.est, fy: fyOf(a), label: pre + String(fyOf(a)).slice(-2) + (a.est ? 'E' : 'A')}));
   const G = (l, k) => { const x = m.lines[l]?.[k]?.v; return num(x) ? x : null; };

@@ -24,9 +24,9 @@ test('EV adds debt, preferred and minority holders, less cash and non-core inves
   assert.equal(valuation(m, 10, {value: 100}, true).ev, null);
 });
 
-test('multiples by year: latest reported year and three estimate years, CY labels for December years', () => {
+test('multiples by year: latest reported year and three estimate years, FY labels as the header (FY = CY for December years)', () => {
   const m = model(), v = valuation(m, 10, {value: 100}, false), y = yearMultiples(m, v, 10);
-  assert.deepEqual(y.cols.map(c => c.label), ['CY25A', 'CY26E', 'CY27E', 'CY28E']);
+  assert.deepEqual(y.cols.map(c => c.label), ['FY25A', 'FY26E', 'FY27E', 'FY28E']);
   assert.deepEqual(y.pe, [5, 4, false, 2.5]);            // false = negative earnings (n/m)
   assert.equal(y.evEbitda[0], 1400 / 300);
   assert.equal(y.evEbitda[3], null);                      // no EBITDA estimate
