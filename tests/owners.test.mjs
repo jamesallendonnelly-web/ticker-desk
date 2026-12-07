@@ -41,3 +41,19 @@ test("holders: latest per filer, change on the previous, exits last, the company
   const g = holders([{acc: '0002044274-26-000006', date: '2026-12-04', doc: 'x', p: parse13(d13)}], 1803914);
   assert.deepEqual([g[0].name, g[0].pct, g[0].others, g[0].kind], ['Gyorgy Gattyan', 20.5, 1, 'active']);
 });
+
+test('insiders by person and cluster buying', async () => {
+  const {insidersByPerson, buyClusters} = await import('../public/js/owners.js');
+  const now = Date.parse('2026-12-07T12:00:00Z');
+  const tx = (own, d, c, sh, px, extra = {}) => ({own, role: 'Director', d, c, sh, px, plan: false, ...extra});
+  const txs = [tx('A', '2026-03-01', 'P', 100, 10), tx('B', '2026-03-20', 'P', 50, 10), tx('C', '2026-05-15', 'P', 10, 10),
+    tx('A', '2024-01-01', 'S', 100, 20, {plan: true}), tx('A', '2026-06-01', 'S', 10, 30, {ex: true}), tx('D', '2026-02-01', 'S', 5, null)];
+  const rows = insidersByPerson(txs, now), a = rows.find(r => r.own === 'A');
+  assert.equal(a.b1, 1000); assert.equal(a.s1, 0); assert.equal(a.s, 2000); assert.equal(a.planShare, 1);
+  assert.deepEqual(a.last, {d: '2026-03-01', c: 'P'});   // the exercise-day sale is left out
+  assert.equal(rows.find(r => r.own === 'D').ns, 1);
+  const cl = buyClusters(txs);
+  assert.equal(cl.length, 1); assert.equal(cl[0].people, 3); assert.equal(cl[0].v, 1600);
+  assert.equal(cl[0].from, '2026-03-01'); assert.equal(cl[0].to, '2026-05-15');
+  assert.equal(buyClusters(txs.filter(x => x.own !== 'C')).length, 0);
+});

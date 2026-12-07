@@ -169,7 +169,10 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
   exits under 5%, and the stakes the company itself has reported in others. Older text filings are counted, not read.
 - **Screen filters**: done Dec 7 2026. Name or ticker, SIC division, and limits on P/E, EV/EBITDA or P/TBV, ROIC or
   ROE, revenue growth and leverage, saved on the device; a limit leaves out a company without that figure.
-- Later: Form 4 and 13F hub, alerts (web push or Telegram).
+- **Insiders by person**: done Dec 7 2026. On the Research tab, each insider's open-market buys and sells over 12
+  months and the whole period read, the share of sales under a 10b5-1 plan, the last trade, and cluster buying (three
+  or more insiders buying within 90 days). From the Form 4s already read for the price chart.
+- Later: 13F (no free reverse lookup by issuer), alerts (web push or Telegram).
 - **Yahoo dropped** (Dec 5 2026; its terms forbid this use): statements only from EDGAR, search only from SEC's
   ticker list; /api/yf removed. Yahoo's chart stays as the last-resort price after Stooq and Nasdaq (James's call), and as the last-resort FX rate
   after FRED, which Workers can't reach (James, Dec 6 2026);

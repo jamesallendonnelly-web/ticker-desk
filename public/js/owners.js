@@ -61,3 +61,38 @@ export function holders(filings, issuerCik) {
   });
   return rows.sort((a, b) => (a.exit - b.exit) || (b.pct ?? 0) - (a.pct ?? 0));
 }
+
+// Insiders' open-market trades (Form 4 codes P and S, parseForm4) by person: dollars bought and sold over the last
+// 12 months and the whole period read, the share of sales under a 10b5-1 plan, and the last trade. Sales of shares
+// from a same-day option exercise are left out, as on the price chart.
+export function insidersByPerson(txs, now = Date.now()) {
+  const y1 = new Date(now - 365.25 * 864e5).toISOString().slice(0, 10), by = new Map();
+  for (const x of txs || []) {
+    if (x.ex || !(x.sh > 0)) continue;
+    const k = String(x.own || '').trim().toUpperCase(); if (!k) continue;
+    const r = by.get(k) || {own: x.own, role: x.role, b: 0, s: 0, b1: 0, s1: 0, nb: 0, ns: 0, plan: 0, last: null};
+    const v = x.sh * (x.px || 0);
+    if (x.c === 'P') { r.b += v; r.nb++; if (x.d >= y1) r.b1 += v; } else { r.s += v; r.ns++; if (x.d >= y1) r.s1 += v; if (x.plan) r.plan += v; }
+    if (!r.last || x.d >= r.last.d) { r.last = {d: x.d, c: x.c}; r.role = x.role || r.role; r.own = x.own; }
+    by.set(k, r);
+  }
+  return [...by.values()].map(r => ({...r, planShare: r.s ? r.plan / r.s : null}))
+    .sort((a, b) => (b.b1 + b.s1) - (a.b1 + a.s1) || (b.b + b.s) - (a.b + a.s));
+}
+
+// Cluster buying: three or more different insiders buying in the open market within 90 days, the pattern most
+// studies find carries information (one person's purchase can be routine). Overlapping windows merge into one run.
+export function buyClusters(txs, days = 90, min = 3) {
+  const buys = (txs || []).filter(x => x.c === 'P' && !x.ex && x.sh > 0 && x.own).sort((a, b) => a.d.localeCompare(b.d));
+  const t = d => Date.parse(d + 'T12:00:00Z'), out = [];
+  let cur = null;
+  for (let i = 0; i < buys.length; i++) {
+    const w = buys.filter(x => t(x.d) >= t(buys[i].d) && t(x.d) <= t(buys[i].d) + days * 864e5);
+    const who = new Set(w.map(x => x.own.toUpperCase()));
+    if (who.size < min) continue;
+    const end = w[w.length - 1].d;
+    if (cur && buys[i].d <= cur.to) { w.forEach(x => cur.ids.add(x)); if (end > cur.to) cur.to = end; continue; }
+    cur = {from: buys[i].d, to: end, ids: new Set(w)}; out.push(cur);
+  }
+  return out.map(c => { const xs = [...c.ids]; return {from: c.from, to: c.to, people: new Set(xs.map(x => x.own.toUpperCase())).size, n: xs.length, v: xs.reduce((s, x) => s + x.sh * (x.px || 0), 0)}; });
+}

@@ -10,7 +10,7 @@ import {asRepSection, capSection, roeSection, roicSection, statements, typeSecti
 import {showScreen} from './screen.js';
 import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection, peersHas, peersLive, peersSection} from './tab-industry.js';
 import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, shortLine, wireHead} from './tab-overview.js';
-import {eventsSection, ownersSection, paySection, researchSection} from './tab-research.js';
+import {eventsSection, insidersSection, ownersSection, paySection, researchSection} from './tab-research.js';
 import {checksSection, filingsSection, materialsSection, notesSection, tagMapSection} from './tab-sources.js';
 import {bridgeOf, bridgeSection, brkSection, ctxB, dcfUI, modelSection, valueSection, wireModel} from './tab-valuation.js';
 import {$, ago, esc, etTime, num, salesOnly, showKpis, store, tipify} from './ui.js';
@@ -299,6 +299,7 @@ function sectionsOf(ctx) {
       || `<section id="mine"><h2>Your research</h2><p class="note">No notes in your Stock Research folder for ${esc(co.sym)} yet.</p></section>`),
     S('research', [['ev', 'Events']], () => eventsSection(ctx)),
     S('research', [ownersSection(ctx) && ['own', 'Holders']], () => ownersSection(ctx)),
+    S('research', [insidersSection(ctx) && ['ins', 'Insiders']], () => insidersSection(ctx)),
     S('research', [['pay', 'Pay']], () => paySection(ctx)),
     S('sources', [ctx.checks.length && ['chk', 'Checks']], () => checksSection(ctx)),
     S('sources', [co.stm?.src && ['tags', 'Tag map']], () => tagMapSection(co)),

@@ -3,7 +3,7 @@ import {researchLock} from './data.js';
 import {periodTable} from './ptable.js';
 import {signed, f0, f2, short, fmt, dateFmt} from './fmt.js';
 import {ago, esc, num} from './ui.js';
-import {holders} from './owners.js';
+import {buyClusters, holders, insidersByPerson} from './owners.js';
 
 // ---------- Your research: what your Stock Research Drive folder says about this company ----------
 const driveUrl = u => typeof u === 'string' && /^https:\/\/(docs|drive)\.google\.com\/[^\s"'<>]*$/.test(u) ? u : null;
@@ -132,5 +132,27 @@ export function ownersSection({co, deep}) {
     ${rows.length ? `<div class="tw"><table class="gtab">${head}<tbody>${live.map(tr).join('')}${gone.length ? `<tr class="sub"><th scope="row" class="lft" colspan="6">Now under 5%</th></tr>${gone.map(tr).join('')}` : ''}</tbody></table></div>` : ''}
     ${lastOut.length ? `<h3>Stakes ${esc(co.sym)} has reported in other companies</h3><ul class="plain">${lastOut.map(f => { const p = f.p.people[0]; return `<li><a href="${esc(secUrl(cik, f))}" target="_blank" rel="noopener">${esc(f.p.form.replace('SCHEDULE ', ''))}</a> on ${esc(issuerName(f))}: ${pct(p.pct)}${num(p.shares) ? `, ${fmt.shm(p.shares)} shares` : ''}, as of ${dateFmt(f.p.event || f.date)}</li>`; }).join('')}</ul>` : ''}
     <p class="note">From each holder's latest Schedule 13D or 13G naming ${esc(co.sym)} as the issuer, with the change on that holder's previous one. A 13D is filed by a holder who may act to influence the company (an activist, a founder, a controlling group); a 13G by a passive one. A group's members each report the group's whole stake, so it shows once. The stake is the filing's percent of the class (${esc(rows[0]?.cls || 'common stock')}) on its event date; holders under 5% have to say so, which is how an exit shows.${nOld ? ` ${nOld} older filing${nOld > 1 ? 's' : ''} in the text format used before December 2024 aren't read here; they're on EDGAR.` : ''}</p></section>`;
+}
+// Insiders by person: open-market buys and sells from the Form 4s read for the price chart, the last 12 months and
+// the whole period, and any cluster buying (three or more insiders within 90 days)
+export function insidersSection({co, deep}) {
+  const ins = deep.insider;
+  if (!ins?.txs?.length) return '';
+  const rows = insidersByPerson(ins.txs), cl = buyClusters(ins.txs);
+  if (!rows.length) return '';
+  const M = v => v ? fmt.money(v) : '—';
+  // a trade filed without a price counts, but has no dollar figure
+  const MN = (v, n, w) => v ? fmt.money(v) : n ? `<span class="s">${n} ${w}${n > 1 ? 's' : ''}, no price given</span>` : '—';
+  const role = r => String(r.role || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const net = r => { const v = r.b1 - r.s1; return !v ? '—' : `<span class="${v > 0 ? 'up' : 'dn'}">${v > 0 ? '+' : '−'}${fmt.money(Math.abs(v))}</span>`; };
+  const nameOf = n => /[a-z]/.test(n || '') ? n : String(n || '').toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+  const from = ins.from ? dateFmt(ins.from) : 'the start of the filings read';
+  const tr = r => `<tr><th scope="row" class="lft">${esc(nameOf(r.own))} <span class="s">${esc(role(r))}</span></th><td>${M(r.b1)}</td><td>${M(r.s1)}</td><td>${net(r)}</td><td>${MN(r.b, r.nb, 'buy')}</td><td>${MN(r.s, r.ns, 'sale')}${num(r.planShare) && r.s ? ` <span class="s">${Math.round(r.planShare * 100)}% plan</span>` : ''}</td><td>${r.last ? `${r.last.c === 'P' ? 'Bought' : 'Sold'} ${esc(dateFmt(r.last.d))}` : '—'}</td></tr>`;
+  const top = rows.slice(0, 15), more = rows.length - top.length;
+  return `<section id="ins"><h2>Insiders, open market</h2>
+    ${cl.length ? `<p><b>Cluster buying:</b> ${cl.slice(-3).reverse().map(c => `${c.people} insiders bought ${fmt.money(c.v)} between ${esc(dateFmt(c.from))} and ${esc(dateFmt(c.to))}`).join('; ')}.</p>` : ''}
+    <div class="tw"><table class="gtab"><thead><tr><th scope="col" class="corner lft">Insider</th><th scope="col">Bought, 12 mo</th><th scope="col">Sold, 12 mo</th><th scope="col">Net, 12 mo</th><th scope="col">Bought since ${esc(from)}</th><th scope="col">Sold since ${esc(from)}</th><th scope="col">Last trade</th></tr></thead>
+    <tbody>${top.map(tr).join('')}</tbody></table></div>
+    <p class="note">Open-market purchases and sales of common stock only (Form 4 codes P and S), in dollars, from ${ins.read || 0} of ${ins.filings || 0} Form 4s filed since ${esc(from)}${ins.all > (ins.filings || 0) ? ` (${ins.all} in all; the older ones aren't read)` : ''}. Grants, option exercises, shares withheld for tax, gifts and transfers are left out, and so are sales of shares from a same-day option exercise. "Plan" is the share of a person's sales made under a 10b5-1 trading plan set up in advance. Cluster buying is three or more different insiders buying within 90 days.${more > 0 ? ` ${more} more insider${more > 1 ? 's' : ''} with smaller trades aren't shown.` : ''}</p></section>`;
 }
 const issuerName = f => f.p.issuer || 'another company';
