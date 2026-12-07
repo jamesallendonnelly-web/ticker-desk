@@ -5,7 +5,7 @@
 // Your research is never put in these files; the page adds it through /api/research after sign-in.
 //
 // Usage: SEC_UA=... TD_SITE=https://... node scripts/build-co.mjs OUT [CVNA,WRBY,...] [--changed]
-//   no tickers: every company in research/research.json plus any listed in TD_BUILD_REQ
+//   no tickers: every company in research/research.json, any listed in TD_BUILD_REQ, and every page already built
 //   --changed:  skip a company whose built page is current: same newest SEC filing, same parser,
 //               built in the last 7 days
 // Prints counts and tickers only. Writes OUT/built.txt with the tickers it built this run.
@@ -25,9 +25,12 @@ if (!syms.length) {
   try { syms = Object.keys(JSON.parse(readFileSync(new URL('../research/research.json', import.meta.url)))).filter(k => k !== '_meta'); } catch { /* none */ }
   syms.push(...(process.env.TD_BUILD_REQ || '').split(','));
 }
-syms = [...new Set(syms.map(s => s.trim().toUpperCase()).filter(s => SYM.test(s)))];
 const idxPath = join(out, 'index.json');
 const index = existsSync(idxPath) ? JSON.parse(readFileSync(idxPath, 'utf8')) : {};
+// and every page built before on request (opened once, not in research.json): kept current, so none sits on an
+// older parser (KSS, JBI, M and YOU stayed on parser 68 through three bumps)
+if (!listArg) syms.push(...Object.keys(index).filter(k => index[k]?.cik));
+syms = [...new Set(syms.map(s => s.trim().toUpperCase()).filter(s => SYM.test(s)))];
 const WEEK = 7 * 86400e3, MAX_BYTES = 20e6;
 const built = [], skipped = [], failed = [];
 
