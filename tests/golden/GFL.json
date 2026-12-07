@@ -10,7 +10,7 @@
   },
   "notes": [
     "GFL files a 40-F each year under IFRS, in Canadian dollars, with no quarterly reports to the SEC, so only years are checked.",
-    "Basis: the FY2025 40-F re-presents 2024 without Environmental Services (sold in 2025, discontinued operations). Revenue and pretax are continuing operations; FY2023 and earlier are as first reported and marked as another basis on the site. Net income and EPS are totals attributable to GFL (diluted continuing EPS: 0.56 in 2025, -2.53 in 2024).",
+    "Basis: the FY2025 40-F re-presents 2024 without Environmental Services (sold in 2025, discontinued operations). Revenue and pretax are continuing operations; FY2023 and earlier are as first reported and marked as another basis on the site. Net income and EPS are totals attributable to GFL ; continuing diluted EPS (0.56 in 2025, -2.53 in 2024) is what P/E uses, since 2025's total includes the $3.6B gain on Environmental Services.",
     "D&A is the cash flow statement's depreciation of property and equipment plus amortization of intangible assets, for the whole company including Environmental Services until its sale; the income statement shows neither.",
     "The income statement has no operating income line (interest, foreign exchange and divestiture gains sit among expenses), so the site shows none.",
     "Debt is the balance sheet's long-term debt rows, current and non-current. Lease obligations ($510.5M in 2025) are not in it."
@@ -169,6 +169,16 @@
       ],
       "FY2024": [
         9999.5,
+        "F25"
+      ]
+    },
+    "epsContDiluted": {
+      "FY2025": [
+        0.56,
+        "F25"
+      ],
+      "FY2024": [
+        -2.53,
         "F25"
       ]
     }

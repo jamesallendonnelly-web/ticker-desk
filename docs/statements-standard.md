@@ -175,6 +175,9 @@ note under the tables names any years in another currency.
 - **Preferred stock with its paid-in capital.** PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount (and
   without the discount) fill preferred stock after PreferredStockValue: JPMorgan has tagged it that way since 2009,
   so the site had shown no preferred and left $20B in tangible common equity.
+- **IFRS continuing EPS.** DilutedEarningsLossPerShareFromContinuingOperations and ProfitLossFromDiscontinuedOperations
+  fill continuing EPS and discontinued operations for IFRS filers, so P/E leaves out a sale's gain (GFL 2025: 108x
+  on continuing EPS of $0.56, where the total's $9.99 had made it 6x).
 - **Splits reach the statements as filed.** Share counts and per-share figures read from a statement filed before
   a split go on the post-split basis, as the standardized lines do (Carvana's 5-for-1 of May 2026).
 - **Pretax by its label.** A "net income before income taxes" row tagged with an unusual concept (Carvana's

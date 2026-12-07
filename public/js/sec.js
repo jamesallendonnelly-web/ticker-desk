@@ -208,6 +208,8 @@ const IFRS = {
   netIncome: ['ProfitLossAttributableToOwnersOfParent', 'ProfitLoss'], netIncomeTotal: ['ProfitLoss'],
   prefDiv: ['AdjustmentToProfitLossForPreferenceShareDividends'],
   epsDiluted: ['DilutedEarningsLossPerShare'], epsBasic: ['BasicEarningsLossPerShare'],
+  // continuing operations, for P/E when a business was sold (GFL's Environmental Services, 2025)
+  epsContDiluted: ['DilutedEarningsLossPerShareFromContinuingOperations'], discOps: ['ProfitLossFromDiscontinuedOperations'],
   sharesDiluted: ['AdjustedWeightedAverageShares'], sharesBasic: ['WeightedAverageShares'],
   da: ['DepreciationAndAmortisationExpense', 'DepreciationAmortisationAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss'],
   sbc: ['AdjustmentsForSharebasedPayments', 'ExpenseFromSharebasedPaymentTransactionsWithEmployees'],
