@@ -411,6 +411,7 @@ main[data-tab]>section,main[data-tab]>.lead{content-visibility:auto;contain-intr
 .hmh{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:.2rem}
 .hmh .seg{margin:0;flex-wrap:nowrap;gap:.25rem}
 .hmh .seg button{font-size:.72rem;padding:.1rem .55rem;min-height:1.6rem;letter-spacing:0}
+.hmh .hmb1{font-size:.7rem;letter-spacing:0;text-transform:none;white-space:nowrap}
 .gtab.hmt{font-size:.82rem}
 .gtab.hmt th,.gtab.hmt td{padding-block:.2rem}
 .gtab.hmt td{min-width:3.6rem}

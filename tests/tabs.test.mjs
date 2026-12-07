@@ -67,6 +67,9 @@ test('the header carries the multiples by year with a CY/FY switch and the lever
   const app = src('app.js');
   const h = app.slice(app.indexOf('function headTable('), app.indexOf('function wireHead('));
   assert.match(h, /data-hb/);
+  // a December year end shows no switch (calendar and fiscal years are the same), a label in its place
+  assert.match(h, /FY = CY \(Dec year end\)/);
+  assert.match(h, /!cal && basis === 'cy'/);
   assert.match(h, /class="lim"/);
   assert.match(app, /\$\{full \? headTable\(ctx\) : ''\}/);
 });

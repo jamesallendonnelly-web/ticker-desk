@@ -753,7 +753,8 @@ const fmtLim = (v, u) => u === 'p' ? fmt.pct1(v) : (Math.round(v * 100) / 100).t
 const SRCK = f => /^10-Q/.test(f || '') ? '10-Q' : /agreement/i.test(f || '') ? 'Agreement' : '10-K';
 function headTable(ctx, basis = store.get('hmb', 'fy')) {
   const hm = ctx.hm; if (!hm?.fy) return '';
-  const h = (basis === 'cy' ? hm.cy : hm.fy) || hm.fy, cal = h.cal;
+  // a December year end: calendar and fiscal years are the same, so there is nothing to switch
+  const cal = !!hm.fy.cal, h = (!cal && basis === 'cy' ? hm.cy : hm.fy) || hm.fy;
   // a value that rounds to zero shows as zero, not −0.0
   const F = (v, u) => v === false ? 'n/m' : !num(v) ? '—' : u === 'p' ? fmt.pct1(Math.abs(v) < 5e-4 ? 0 : v) : fmt.x(Math.abs(v) < 0.05 ? 0 : v);
   const line = r => `<tr><th scope="row">${tipd(esc(r.label), r.tip)}</th>${h.cols.map((c, i) => `<td class="${c.est ? 'est' : ''}${negCls(F(r.vals[i], r.unit).startsWith(MINUS) ? -1 : 0)}">${F(r.vals[i], r.unit)}${r.at?.[i] ? `<span class="s">at ${esc(dateFmt(r.at[i]))}</span>` : ''}</td>`).join('')}</tr>`;
@@ -761,7 +762,8 @@ function headTable(ctx, basis = store.get('hmb', 'fy')) {
   const limRow = !L ? '' : num(L.v) ? `<tr class="lim"><th scope="row">${tipd(esc(L.label), L.tip)}${tag}</th>${h.cols.map(() => `<td>${fmtLim(L.v, L.unit)}${L.springing ? '*' : ''}</td>`).join('')}</tr>`
     : `<tr class="lim"><th scope="row">${tipd(esc(L.label), L.tip)}${tag}</th><td colspan="${h.cols.length}" class="lft">${esc(L.text)}</td></tr>`;
   const head = h.cols.map(c => `<th scope="col"${c.est ? ' class="est"' : ''}>${c.note ? tipd(esc(c.label), c.note) : esc(c.label)}</th>`).join('');
-  const tog = `<div class="seg hmb" role="group" aria-label="Calendar or fiscal years">${['cy', 'fy'].map(b => `<button type="button" data-hb="${b}" aria-pressed="${basis === b}"${cal ? ' title="The fiscal year ends in December: the same years either way"' : ''}>${b.toUpperCase()}</button>`).join('')}</div>`;
+  const tog = cal ? `<span class="hmb1" title="The fiscal year ends in December, so calendar and fiscal years are the same years">FY = CY (Dec year end)</span>`
+    : `<div class="seg hmb" role="group" aria-label="Calendar or fiscal years" title="Recalculates these multiples on calendar years (fiscal years spread by days) or the company's fiscal years">${['cy', 'fy'].map(b => `<button type="button" data-hb="${b}" aria-pressed="${basis === b}">${b.toUpperCase()}</button>`).join('')}</div>`;
   const qp = ctx.co.price, sp = ctx.px;
   return `<div class="hm" id="hm"><div class="hmh"><span>Multiples at ${fmt.price(qp.last, qp.currency)}${sp?.quoted ? ` (${fmt.price(sp.last, sp.currency)})` : ''}</span>${tog}</div>
     <div class="tw"><table class="gtab hmt"><thead><tr><th class="corner lft" scope="col"></th>${head}</tr></thead><tbody>${h.rows.map(line).join('')}${line(h.lev)}${limRow}</tbody></table></div></div>`;
