@@ -207,8 +207,12 @@ export function buildFdso(cap, price, asOf = Date.now()) {
       note: `${fmtM(n.shares)} shares at a $${n.price.toFixed(2)} conversion price, ${itm ? 'in the money' : 'out of the money, so excluded'}`});
     if (itm) total += n.shares;
   }
-  const check = cap.diluted ? {reported: cap.diluted.v, period: `${cap.diluted.start} to ${cap.diluted.end}`, diff: total / cap.diluted.v - 1} : null;
-  if (check && Math.abs(check.diff) > 0.1) flags.push(`Built count is ${(check.diff * 100).toFixed(0)}% ${check.diff > 0 ? 'above' : 'below'} the company's diluted count for ${check.period}. Usual reasons: share classes or LLC units the company leaves out of diluted EPS as anti-dilutive, or buybacks and issuance since.`);
+  // shares from the other classes (Up-C LLC units and the like), which many companies leave out of diluted EPS
+  const otherShares = rows.filter(r => !/outstanding$|Options|RSUs|Equity awards|Warrants|^Convertible/.test(r.label)).reduce((s, r) => s + r.shares, 0);
+  const check = cap.diluted ? {reported: cap.diluted.v, period: `${cap.diluted.start} to ${cap.diluted.end}`, diff: total / cap.diluted.v - 1,
+    ...(otherShares > 0 ? {otherShares, diffExOther: (total - otherShares) / cap.diluted.v - 1} : {})} : null;
+  if (check && Math.abs(check.diff) > 0.1 && num(check.diffExOther) && Math.abs(check.diffExOther) <= 0.1) check.explained = 'other classes';
+  else if (check && Math.abs(check.diff) > 0.1) flags.push(`Built count is ${(check.diff * 100).toFixed(0)}% ${check.diff > 0 ? 'above' : 'below'} the company's diluted count for ${check.period}. Usual reasons: share classes or LLC units the company leaves out of diluted EPS as anti-dilutive, or buybacks and issuance since.`);
   return {total, rows, check, flags, date: cap.coverDate, form: cap.form, filed: cap.filed, url: cap.url};
 }
 const fmtM = v => { const a = Math.abs(v); return a >= 1e9 ? (a / 1e9).toFixed(a < 1e10 ? 1 : 0) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(a < 1e7 ? 1 : 0) + 'M' : Math.round(a / 1e3) + 'K'; };

@@ -158,6 +158,10 @@ note under the tables names any years in another currency.
   replace tags read from the debt note, and where the debt total disagrees with the two, the two are the total.
   Carvana tagged its note's principal maturities ($4,918M in 2025, no finance leases or issuance costs) as the total
   and a note-basis current portion; the site had understated its debt in every year by up to $2.0B (2021).
+- **Up-C units are not a share-count error.** The fully diluted count includes the other share classes as
+  converted (Carvana's Class B, the LLC units), which the company leaves out of diluted EPS. When taking them out
+  brings the build within 10% of the company's diluted count, the check passes and says so; any other gap of
+  more than 10% still flags (public/js/fdso.js, check 10 in checks.js).
 - **Splits reach the statements as filed.** Share counts and per-share figures read from a statement filed before
   a split go on the post-split basis, as the standardized lines do (Carvana's 5-for-1 of May 2026).
 - **Pretax by its label.** A "net income before income taxes" row tagged with an unusual concept (Carvana's

@@ -113,8 +113,10 @@ export function runChecks(m, ctx = {}) {
     add('split', 'No unexplained jumps in diluted shares', 'year to year, under 1.8x', t, bad, 'A jump can be a split the filings don\'t show, a big issuance, or a change in which share classes count.'); }
 
   // 10. Fully diluted count vs the company's own diluted count
-  if (ctx.fdso) { const c = ctx.fdso.check;
-    add('fdso', 'Fully diluted count vs the company\'s diluted count', 'within 10%', c ? 1 : 0, c && Math.abs(c.diff) > 0.1 ? [`built ${fm(ctx.fdso.total)} vs reported ${(c.reported / 1e6).toFixed(1)}mm (${c.period})`] : [], ctx.fdso.flags?.join(' ') || ''); }
+  if (ctx.fdso) { const c = ctx.fdso.check, off = c && Math.abs(c.diff) > 0.1;
+    // a gap that the other share classes (e.g. Up-C LLC units, left out of diluted EPS) account for is expected, not an error
+    const why = off && c.explained ? `The built count is ${(c.diff * 100).toFixed(0)}% above the company's diluted count for ${c.period} because it counts the other share classes as converted (${fm(c.otherShares)}); the company leaves them out of diluted EPS. Without them the build is within ${Math.max(1, Math.round(Math.abs(c.diffExOther) * 100))}%.` : '';
+    add('fdso', 'Fully diluted count vs the company\'s diluted count', 'within 10%, or the gap is the other share classes', c ? 1 : 0, off && !c.explained ? [`built ${fm(ctx.fdso.total)} vs reported ${(c.reported / 1e6).toFixed(1)}mm (${c.period})`] : [], [why, ...(ctx.fdso.flags || [])].filter(Boolean).join(' ')); }
 
   // 11. Valuation identities
   if (ctx.val && num(ctx.val.mcap)) { const v = ctx.val, k = m.latestKey; const bad = [];
