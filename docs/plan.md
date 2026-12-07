@@ -157,7 +157,12 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
   no key): shares short, % of shares outstanding, days to cover, change on the report before and on a year earlier.
 - **Max range** on the price chart: done Dec 7 2026, loaded only when pressed. Stooq refuses the build and probe
   runners, so it is usually Nasdaq's ten years; Yahoo's full history only where both fail.
-- Later: Form 4/13D/13F hub, alerts (web push or Telegram), screens, comps.
+- **Peers**: done Dec 7 2026. On the Industry tab, the companies built here of the same kind (banks with banks, BDCs
+  with BDCs) on the closest SIC code, widening a tier at a time to three peers (the SIC division only for retail,
+  wholesale and finance). Calendar-year P / E and EV / EBITDA (P / TBV or NAV and yield for financials), leverage,
+  ROIC or ROE, growth, and the peer median. The build saves each page's multiples at its build price (index.json "pr",
+  public/js/peers.js); the page re-prices them with today's quotes. No research numbers: every row is the model.
+- Later: Form 4/13D/13F hub, alerts (web push or Telegram), screens.
 - **Yahoo dropped** (Dec 5 2026; its terms forbid this use): statements only from EDGAR, search only from SEC's
   ticker list; /api/yf removed. Yahoo's chart stays as the last-resort price after Stooq and Nasdaq (James's call), and as the last-resort FX rate
   after FRED, which Workers can't reach (James, Dec 6 2026);

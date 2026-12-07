@@ -14,6 +14,10 @@ import {join} from 'node:path';
 await import('./secshim.mjs');
 const {loadCompany, loadDeep, PARSER} = await import('../public/js/data.js');
 const {watchSummary} = await import('../public/js/watch.js');
+const {computeCtx} = await import('../public/js/compute.js');
+const {peerSummary, PEER_V} = await import('../public/js/peers.js');
+// the peer table's figures at the build price (peers.js); null when the page can't value the company
+const peerOf = co => { try { return peerSummary(computeCtx(co)); } catch { return null; } };
 
 const args = process.argv.slice(2), out = args[0], changedOnly = args.includes('--changed');
 if (!out) { console.error('usage: build-co.mjs OUT [TICKERS] [--changed]'); process.exit(2); }
@@ -60,7 +64,7 @@ for (const sym of syms) {
     const body = JSON.stringify(co);
     if (body.length > MAX_BYTES) throw new Error('too large: ' + Math.round(body.length / 1e6) + 'MB');
     writeFileSync(join(out, sym + '.json'), body);
-    index[sym] = {at: co.built.at, acc: co.built.acc, cik: co.entry?.cik || null, parser: PARSER, name: co.name, kb: Math.round(body.length / 1024), sum: watchSummary(co)};
+    index[sym] = {at: co.built.at, acc: co.built.acc, cik: co.entry?.cik || null, parser: PARSER, name: co.name, kb: Math.round(body.length / 1024), sum: watchSummary(co), pr: peerOf(co)};
     built.push(sym);
     console.log(`${sym}: built in ${co.built.secs}s, ${index[sym].kb} KB`);
   } catch (e) {
@@ -69,8 +73,9 @@ for (const sym of syms) {
   }
 }
 // the watchlist's figures for pages built before the index carried them (read from the saved page, no SEC call)
-for (const [sym, v] of Object.entries(index)) if (v && !v.sum && existsSync(join(out, sym + '.json')))
-  try { v.sum = watchSummary(JSON.parse(readFileSync(join(out, sym + '.json'), 'utf8'))); } catch { /* left without */ }
+// and the peer figures for pages built before the index carried them, or on an older layout
+for (const [sym, v] of Object.entries(index)) if (v && (!v.sum || v.pr === undefined || (v.pr && v.pr.v !== PEER_V)) && existsSync(join(out, sym + '.json')))
+  try { const co = JSON.parse(readFileSync(join(out, sym + '.json'), 'utf8')); if (!v.sum) v.sum = watchSummary(co); v.pr = peerOf(co); } catch { /* left without */ }
 writeFileSync(idxPath, JSON.stringify(index));
 writeFileSync(join(out, 'built.txt'), built.join(','));
 console.log(`Built ${built.length}, current ${skipped.length}, failed ${failed.length}${failed.length ? ': ' + failed.join(',') : ''}`);

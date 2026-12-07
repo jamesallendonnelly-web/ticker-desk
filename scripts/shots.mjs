@@ -76,6 +76,13 @@ for (const [name, viewport, dpr, mobile] of sizes) {
       await page.waitForSelector(`main[data-tab="${t}"] section`, {timeout: 60000}); await page.waitForTimeout(1000);
       const n = await page.evaluate(() => ({secs: document.querySelectorAll('main section').length, links: document.querySelectorAll('main a.fl').length}));
       console.log(`TAB ${s} ${t}: ${n.secs} sections${n.links ? `, ${n.links} figures link to their filing` : ''}`);
+      // the peer table once today's quotes are in
+      if (t === 'industry' && await page.locator('#peers').count()) {
+        await page.waitForFunction(() => !document.querySelector('#peers .note')?.textContent.includes('quotes are loading'), null, {timeout: 20000}).catch(() => {});
+        const pe = page.locator('#peers'); await pe.scrollIntoViewIfNeeded().catch(() => {});
+        console.log(`PEERS ${s} ${(await pe.locator('tbody th[scope=row] a').allTextContents()).join(',')} | ${(await pe.locator('.note').textContent()).replace(/\s+/g, ' ').slice(0, 160)}`);
+        console.log(`IMG ${s}-${name}-peers ${(await pe.screenshot({type: 'jpeg', quality: 55, scale: 'css', timeout: 10000})).toString('base64')}`);
+      }
     } catch (e) { errs.push(`tab ${t} ` + e.message.split('\n')[0]); }
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     console.log(`${s} ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;

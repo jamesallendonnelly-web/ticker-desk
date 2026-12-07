@@ -7,7 +7,7 @@ import {COMMODITY, commodityView} from './commodity.js';
 import {MINUS, f2, fmt, setCoUnit, dateFmt} from './fmt.js';
 import {stmPrice, computeCtx} from './compute.js';
 import {asRepSection, capSection, roeSection, roicSection, statements, typeSection} from './tab-financials.js';
-import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection} from './tab-industry.js';
+import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection, peersHas, peersLive, peersSection} from './tab-industry.js';
 import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, shortLine, wireHead} from './tab-overview.js';
 import {eventsSection, paySection, researchSection} from './tab-research.js';
 import {checksSection, filingsSection, materialsSection, notesSection, tagMapSection} from './tab-sources.js';
@@ -135,6 +135,7 @@ async function showCompany(sym) {
   document.title = sym + ' · Ticker Desk';
   window.scrollTo(0, 0);
   const [local, idx] = await Promise.all([getCompany(sym), builtIndex()]);
+  st.idx = idx;
   const b = idx[sym] && idx[sym].parser === PARSER ? idx[sym] : null;
   const localOk = local && local.savedAt && local.parser === PARSER;
   // A page built ahead of time that's newer than this device's copy: open it, then add the live price.
@@ -285,6 +286,7 @@ function sectionsOf(ctx) {
     S('valuation', [m && !co.financial && ['dcf', 'DCF']], () => m && !co.financial ? '<section id="dcf"><h2>DCF</h2><div id="dcfbox"></div></section>'
       : `<section id="dcf"><h2>DCF</h2><p class="note">${co.financial ? 'No DCF for banks, insurers and other financials: their debt is raw material, not financing, so free cash flow to the firm doesn\'t mean much. Value and ROE carry the valuation.' : 'Needs financial statements.'}</p></section>`),
     S('industry', [['mkt', 'Market']], () => marketSection(ctx)),
+    S('industry', [peersHas(co) && ['peers', 'Peers']], () => peersSection(ctx)),
     S('industry', [m && commodityView(co.sym, m, st.commod) && ['cmdty', 'Commodity']], () => commoditySection(ctx)),
     S('industry', [type === 'bank' && m && betasHas(m, tr, co.sym) && ['betas', 'Betas']], () => type === 'bank' && m && betasHas(m, tr, co.sym) ? betasSection(ctx, tr) : ''),
     S('industry', [type === 'bank' ? ['reg', 'FDIC and Fed'] : (type === 'insurer' || type === 'life') && ['reg', 'NAIC']],
@@ -401,6 +403,7 @@ function render(co) {
   wireModel(co);
   if (px && $('#chart')) firstChart(co, ctx.mv || m, store.get('range2', 'ytd'));
   if (px && $('#si')) shortLine(co, ctx.shares?.value);
+  if ($('#peerbox')) peersLive(co);
   if ($('#dcfbox') && m && !co.financial && ctx.dc) dcfUI(co, ctx.mv, val, cur, ctx.dc);
   tipify($('#app'));
   wireHead(ctx);

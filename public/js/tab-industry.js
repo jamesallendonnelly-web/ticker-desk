@@ -5,6 +5,8 @@ import {commodityView} from './commodity.js';
 import {marketHistory, kpiMarket} from './markethist.js';
 import {MINUS, f0, f1, f2, short, fmt, dateFmt} from './fmt.js';
 import {latestCet1} from './compute.js';
+import {atYear, median, peersOf, repriced} from './peers.js';
+import {quote} from './data.js';
 import {ago, esc, heatOf, niceStep, num, shareFmt, statsOf, table} from './ui.js';
 import {st} from './state.js';
 
@@ -340,4 +342,50 @@ ${esc(c.label)}: ${num(c.price[i]) ? esc(pf(c.price[i], c.unit)) : '—'}</title
   const lastI = c.price.map(num).lastIndexOf(true);
   const key = `<span><i class="kb"></i>Revenue (${esc(cur)})</span><span><i class="kb op"></i>Operating profit</span><span><i class="kl0"></i>${esc(c.label)}${c.unit === 'index' ? ' (index)' : ` (${esc(c.unit)})`}${lastI >= 0 ? ` <b>${esc(pf(c.price[lastI], c.unit))}</b>` : ''}</span>`;
   return `<figure class="combo"><figcaption>${esc(c.label)} vs revenue and operating profit</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.label)} by quarter with revenue and operating profit">${g}</svg><div class="ckey">${key}</div></figure>`;
+}
+
+// ---------- peers: the companies built here in the same line of business, re-priced with today's quotes ----------
+const peerPx = new Map();   // ticker → today's quote (or null), fetched once a session
+// SEC names come in capitals for many filers (AMAZON COM INC): those read better in title case
+const nameOf = n => /[a-z]/.test(n || '') ? n : String(n || '').toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+export const peersHas = co => !!peersOf(co.sym, st.idx || {});
+export function peersSection({co}) {
+  const pp = peersOf(co.sym, st.idx || {});
+  if (!pp) return '';
+  return `<section id="peers"><h2>Peers</h2><div id="peerbox">${peerTable(co, pp)}</div></section>`;
+}
+function peerTable(co, pp) {
+  const me0 = st.idx[co.sym].pr, live = t => peerPx.get(t);
+  const at = (t, s) => { const q = live(t); return q?.last ? repriced(s, q.last) : s; };
+  const me = at(co.sym, me0), y1 = me.yrs[me.est.indexOf(true)] ?? me.yrs[0], y2 = y1 + 1;
+  const std = me.k === 'std', cy = y => `CY${String(y).slice(-2)}${me.est[me.yrs.indexOf(y)] === false ? 'A' : 'E'}`;
+  const valL = std ? 'EV / EBITDA' : me.k === 'bdc' ? 'P / NAV' : 'P / TBV';
+  const levL = me.lev?.label || (std ? 'Net debt / EBITDA' : 'Leverage'), levU = me.lev?.unit || 'x';
+  const X = v => num(v) && v > 0 ? fmt.x(v) : '—', P = v => num(v) ? fmt.pct(v) : '—', L = v => !num(v) ? '—' : levU === 'p' ? fmt.pct(v) : fmt.x(v);
+  // one row's cells; n is the row's figures (each a number or null), so the median row can reuse the layout
+  const cols = std
+    ? [[`P / E ${cy(y1)}`, s => atYear(s, s.m.pe, y1), X], [`P / E ${cy(y2)}`, s => atYear(s, s.m.pe, y2), X], [`${valL} ${cy(y1)}`, s => atYear(s, s.m.ev, y1), X], [`${valL} ${cy(y2)}`, s => atYear(s, s.m.ev, y2), X],
+      [`${levL} ${cy(y1)}`, s => atYear(s, s.lev?.vals, y1), L], ['ROIC, LTM', s => s.ret, P], ['Revenue growth, last FY', s => s.g, P]]
+    : [[`P / E ${cy(y1)}`, s => atYear(s, s.m.pe, y1), X], [`P / E ${cy(y2)}`, s => atYear(s, s.m.pe, y2), X], [`${valL} ${cy(y1)}`, s => atYear(s, s.m.tbv, y1), X], [`Dividend yield ${cy(y1)}`, s => atYear(s, s.m.dy, y1), P],
+      [`${levL} ${cy(y1)}`, s => s.lev?.label === me.lev?.label ? atYear(s, s.lev?.vals, y1) : null, L], ['ROE, LTM', s => s.ret, P], ['Revenue growth, last FY', s => s.g, P]];
+  const row = (name, t, s, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row" class="lft">${t ? `<a href="#/t/${encodeURIComponent(t)}/industry">${esc(t)}</a> <span class="s">${esc(nameOf(name))}</span>` : esc(name)}</th>
+    <td>${num(s.mcap) ? fmt.money(s.mcap, s.cur) : '—'}</td>${cols.map(([, f, F]) => `<td>${F(f(s))}</td>`).join('')}</tr>`;
+  const peers = pp.tiers.flatMap(x => x.list.map(p => ({...p, s: at(p.t, p.s)})));
+  const med = {mcap: median(peers.map(p => p.s.mcap)), cur: me.cur};
+  const medRow = `<tr class="sub"><th scope="row" class="lft">Peer median</th><td>${peers.every(p => p.s.cur === me.cur) && num(med.mcap) ? fmt.money(med.mcap, me.cur) : '—'}</td>${cols.map(([, f, F]) => `<td>${F(median(peers.map(p => f(p.s)).filter(v => num(v) && (F !== X || v > 0))))}</td>`).join('')}</tr>`;
+  const head = `<tr><th scope="col" class="corner lft">Company</th><th scope="col">Market cap</th>${cols.map(([l]) => `<th scope="col">${esc(l)}</th>`).join('')}</tr>`;
+  const tiers = pp.tiers.map(x => `<tr class="ind"><th scope="row" class="lft" colspan="${cols.length + 2}">${esc(x.basis)}</th></tr>${x.list.map(p => row(p.name, p.t, at(p.t, p.s))).join('')}`).join('');
+  const nLive = [co.sym, ...peers.map(p => p.t)].filter(t => live(t)?.last).length, nAll = peers.length + 1;
+  const priced = nLive === nAll ? 'today\'s prices' : nLive ? `today's prices for ${nLive} of ${nAll}, the rest at the price when their page was built` : 'the price when each page was built (today\'s quotes are loading)';
+  return `<div class="tw"><table class="gtab"><thead>${head}</thead><tbody>${row(co.name, co.sym, me, 'sub')}${tiers}${peers.length > 1 ? medRow : ''}</tbody></table></div>
+    <p class="note">The companies built here that compare with ${esc(co.sym)}, on calendar years so different fiscal years line up, at ${priced}. Every row, ${esc(co.sym)}'s included, is the model on each company's filed figures and guidance; your own numbers aren't used here, so the rows compare like with like (the header uses yours). ${std ? 'Enterprise value and net debt leave operating leases out. ' : ''}A dash is a loss, a negative figure or a year the company's model doesn't reach. Industry codes are the SEC's.${me.peL ? ` ${esc(co.sym)}'s P / E is on operating earnings, as its letters measure it.` : ''}</p>`;
+}
+// Today's quotes for the company and its peers, then the table again
+export async function peersLive(co) {
+  const pp = peersOf(co.sym, st.idx || {});
+  if (!pp) return;
+  const need = [co.sym, ...pp.tiers.flatMap(x => x.list.map(p => p.t))].filter(t => !peerPx.has(t));
+  if (need.length) await Promise.all(need.map(t => quote(t).then(q => peerPx.set(t, q?.last > 0 ? q : null), () => peerPx.set(t, null))));
+  const box = document.getElementById('peerbox');
+  if (box && st.lastCtx?.co?.sym === co.sym) box.innerHTML = peerTable(co, pp);
 }
