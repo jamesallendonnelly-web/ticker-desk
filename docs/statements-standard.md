@@ -234,3 +234,7 @@ note under the tables names any years in another currency.
 - **Held-to-maturity securities as investments** (QURE). The data feed gives uniQure's held-to-maturity securities
   only as one total; the balance sheet's current and noncurrent rows now fill short- and long-term investments
   ($570M and $100M at 3Q26), so enterprise value is $916M, not $1,586M.
+- **Revenue without equity earnings and gains** (NRP). Where revenue is read from a filing's own total that adds
+  equity-method earnings and gains on asset sales ("Total revenues and other income"), those are taken out, but only
+  where the filing's product or service lines add up to what's left, in every period read. NRP's 2024 revenue is
+  $245M (royalties $234M, transport $11M), not $268M, and the segment note's total no longer looks $36M short.

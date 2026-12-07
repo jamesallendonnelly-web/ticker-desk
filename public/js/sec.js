@@ -555,7 +555,9 @@ const CORE_IS = ['revenue', 'cogs', 'grossProfit', 'opIncome', 'pretax', 'sga'];
 const REV_STD = /^(Revenues|RevenueFromContractWithCustomer(Excluding|Including)AssessedTax|SalesRevenueNet)$/;
 const REV_OWN = /^(Total)?(Net)?(Operating)?Revenues?(Net|AndOtherIncome|Net[A-Za-z]*|Including[A-Za-z]*)?$/i;
 const REV_NOT = /Deferred|Cost|PerShare|PerUnit|Remaining|Unbilled|Receivable|Percent|Related|Proforma|ProForma|Segment/i;
-export const REV_WANT = /(?:^|:)[A-Za-z]*Revenue[A-Za-z]*$/;
+// Read from the filings too: what a total "including gains" adds to revenue, so it can be taken back out
+const NON_REV = /^(IncomeLossFromEquityMethodInvestments|GainLossOnDispositionOfAssets1?|GainLossOnSaleOfPropertyPlantEquipment)$/;
+export const REV_WANT = /(?:^|:)([A-Za-z]*Revenue[A-Za-z]*|IncomeLossFromEquityMethodInvestments|GainLossOnDispositionOfAssets1?|GainLossOnSaleOfPropertyPlantEquipment)$/;
 export function revenueGap(facts, recent) {
   const g = facts?.['us-gaap'] || {}, lastEnd = tags => tags.map(t => Object.values(g[t]?.units || {}).flat().filter(e => OK_FORMS.test(e.form || '')).map(e => e.end).sort().at(-1) || '').sort().at(-1) || '';
   const rev = lastEnd(LINES.revenue.tags.filter(t => t !== 'TdRevenueFromFilings')), other = lastEnd(['OperatingIncomeLoss', 'NetIncomeLoss', 'ProfitLoss', 'Assets']);
@@ -581,9 +583,22 @@ export function revenueFromFilings(facts, filings) {
     const main = pool.filter(x => x.e === (f.period || pool.map(y => y.e).sort().at(-1)));
     const pick = (main.length ? main : pool).reduce((a, b) => (b.v > a.v ? b : a)), key = pick.ns + ':' + pick.n;
     const meta = byAccn.get(f.acc) || {fy: +String(f.period || f.filed).slice(0, 4), fp: /^10-K/.test(f.form) ? 'FY' : null};
-    for (const x of pool) if (x.ns + ':' + x.n === key && x.v > 0) out.push({start: x.s, end: x.e, val: x.v, form: f.form, filed: f.filed, accn: f.acc, fy: meta.fy, fp: meta.fp});
+    // A total that adds equity-method earnings and gains on asset sales to revenue (NRP's "Total revenues and other
+    // income"): revenue is the total less those, where the filing's product or service lines add up to what's left
+    const plus = /Gain|OtherIncome/i.test(pick.n) ? x => {
+      const same = y => y.s === x.s && y.e === x.e, add = {}, byTag = {};
+      for (const y of fs) if (y.ns === 'us-gaap' && NON_REV.test(y.n) && same(y)) add[y.n] = y.v;
+      for (const y of f.ix.facts) if (y.ns === 'us-gaap' && REV_STD.test(y.n) && same(y) && typeof y.v === 'number' && Object.keys(y.d || {}).join() === 'ProductOrServiceAxis') (byTag[y.n] = byTag[y.n] || {})[y.d.ProductOrServiceAxis] = y.v;
+      const left = x.v - Object.values(add).reduce((a, b) => a + b, 0);
+      return Object.values(byTag).some(m => Math.abs(Object.values(m).reduce((a, b) => a + b, 0) - left) <= Math.abs(left) * 0.005) ? left : null;
+    } : null;
+    for (const x of pool) if (x.ns + ':' + x.n === key && x.v > 0) out.push({start: x.s, end: x.e, val: x.v, form: f.form, filed: f.filed, accn: f.acc, fy: meta.fy, fp: meta.fp, ...(plus ? {net: plus(x)} : {})});
     tags.add(key);
   }
+  // Taken out only if every figure can be, so the series keeps one definition
+  const withGains = out.filter(e => 'net' in e);
+  const net = withGains.length && withGains.every(e => e.net != null && e.net > 0);
+  for (const e of withGains) { if (net) e.val = e.net; delete e.net; }
   // Switch over at the start of the earliest fiscal year whose first quarter the filings cover, so a year is
   // never half one definition and half the other: from there on only the filings' figures count.
   const yStarts = new Set(out.filter(e => dur(e.start, e.end) > 100).map(e => e.start));

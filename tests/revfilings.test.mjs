@@ -50,6 +50,24 @@ test('revenue read from the filings where companyfacts stops, switching over at 
   assert.equal(v('Q3-2026'), 60e6);
 });
 
+test('a total including equity earnings and gains is revenue only after taking them out, where the product lines confirm it (NRP)', () => {
+  const withLines = (drop = null) => Object.fromEntries(Object.entries(ix).map(([acc, v]) => [acc, {facts: v.facts.flatMap(x => {
+    if (x.ns !== 'nrp') return [x];
+    const p = (n, val, d = {}) => ({n, ns: 'us-gaap', v: val, s: x.s, e: x.e, i: false, d});
+    const eq = x.v * 0.1, gain = x.v * 0.02, rest = x.v - eq - gain;
+    const lines = drop === acc ? [] : [p('Revenues', rest * 0.95, {ProductOrServiceAxis: 'RoyaltyMember'}), p('Revenues', rest * 0.05, {ProductOrServiceAxis: 'TransportMember'})];
+    return [x, p('IncomeLossFromEquityMethodInvestments', eq), p('GainLossOnDispositionOfAssets1', gain), ...lines];
+  })}]));
+  const gap = revenueGap(facts, recent);
+  const r = revenueFromFilings(facts, gap.map(g => ({...g, ix: withLines()[g.acc]})));
+  const rev = parseCompanyFacts(withFilingRevenue(facts, r, 'USD')).data.revenue, v = k => rev[k]?.v ?? rev[k];
+  assert.ok(Math.abs(v('FY2025') - 240e6 * 0.88) < 1);
+  assert.ok(Math.abs(v('Q3-2026') - 60e6 * 0.88) < 1);
+  // one filing without product lines: the whole series stays on the filings' total
+  const r2 = revenueFromFilings(facts, gap.map(g => ({...g, ix: withLines('a2025q2')[g.acc]})));
+  assert.equal(parseCompanyFacts(withFilingRevenue(facts, r2, 'USD')).data.revenue.FY2025.v, 240e6);
+});
+
 test('no gap, nothing read', () => {
   const full = {'us-gaap': {...facts['us-gaap'], RevenueFromContractWithCustomerExcludingAssessedTax: {units: {USD: [...std, Q(2026, 3, 50e6, 'a2026q3')]}}}};
   assert.deepEqual(revenueGap(full, recent), []);
