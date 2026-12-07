@@ -57,11 +57,19 @@ const run = async (sym, cik, opts) => safe(sym, async () => {
   else console.log(' no DEF 14A in recent filings');
   if (opts?.outlook) { const i = r.form.findIndex((f, j) => f === '8-K' && /2\.02/.test(r.items[j])); const idx = await get(`https://www.sec.gov/Archives/edgar/data/${cik}/${r.accessionNumber[i].replace(/-/g, '')}/${r.accessionNumber[i]}-index.htm`, true); const m = idx.match(/href="(\/Archives\/[^"]+\.htm)"[^<]*<\/a>\s*<\/td>\s*<td[^>]*>\s*EX-99\.1/i); if (m) { const o = extractOutlook(htmlToText(await get('https://www.sec.gov' + m[1], true)), r.filingDate[i]); console.log(' OUTLOOK', J(o.items.map(x => [x.label, x.period.label, x.low, x.high]))); } else console.log(' no ex99 link'); }
 });
-// Liftoff (LFTO): its IPO prospectus (424B4, June 2026), gzipped and base64'd into the log for offline parser work
-await safe('LFTO', async () => {
-  const {gzipSync} = await import('node:zlib');
-  const dump = (name, text) => { const b = gzipSync(Buffer.from(text)).toString('base64'); for (let i = 0, k = 0; i < b.length; i += 60000, k++) console.log('DUMP', name, k, b.slice(i, i + 60000)); console.log('DUMPEND', name, b.length); };
-  dump('424B4-ipo.htm', await get('https://www.sec.gov/Archives/edgar/data/1850351/000119312526257410/iron_424b4_round_2.htm', true));
+// NRP: the revenue read from its filings' own total, and what each period's product lines and other income add up to
+await safe('NRP rev', async () => {
+  const {revenueGap, revenueFromFilings, REV_WANT} = await import('../public/js/sec.js');
+  const cik = 1171486, facts = await get(`https://data.sec.gov/api/xbrl/companyfacts/CIK${pad(cik)}.json`), s = await get(`https://data.sec.gov/submissions/CIK${pad(cik)}.json`);
+  const gap = revenueGap(facts.facts, s.filings.recent); console.log('NRP gap', gap.map(g => g.form + ' ' + g.period).join(', '));
+  const docs = [];
+  for (const g of gap) { const h = await get(`https://www.sec.gov/Archives/edgar/data/${cik}/${g.acc.replace(/-/g, '')}/${g.doc}`, true); docs.push({...g, ix: parseIx(h, REV_WANT)}); }
+  for (const d of docs) {
+    const rows = {};
+    for (const f of d.ix.facts) { if (f.i) continue; const k = f.s + '..' + f.e; const dk = Object.entries(f.d || {}).map(([a, m]) => a + '=' + m).join('&'); (rows[k] = rows[k] || {})[f.ns + ':' + f.n + (dk ? '|' + dk : '')] = f.v; }
+    console.log('NRP', d.form, d.period); for (const [k, v] of Object.entries(rows)) console.log('  ', k, J(v));
+  }
+  const r = revenueFromFilings(facts.facts, docs); console.log('NRP result', r.cutoff, J(r.entries.map(e => [e.start, e.end, e.val])));
 });
 await run('CVNA', 1690820);
 await run('V', 1403161);
