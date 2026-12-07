@@ -588,7 +588,12 @@ export function revenueFromFilings(facts, filings) {
     const plus = /Gain|OtherIncome/i.test(pick.n) ? x => {
       const same = y => y.s === x.s && y.e === x.e, add = {}, byTag = {};
       for (const y of fs) if (y.ns === 'us-gaap' && NON_REV.test(y.n) && same(y)) add[y.n] = y.v;
-      for (const y of f.ix.facts) if (y.ns === 'us-gaap' && REV_STD.test(y.n) && same(y) && typeof y.v === 'number' && Object.keys(y.d || {}).join() === 'ProductOrServiceAxis') (byTag[y.n] = byTag[y.n] || {})[y.d.ProductOrServiceAxis] = y.v;
+      // product lines, alone or also by segment (NRP tags its one segment too); each set of axes summed on its own
+      for (const y of f.ix.facts) {
+        const ax = Object.keys(y.d || {}).sort();
+        if (y.ns !== 'us-gaap' || !REV_STD.test(y.n) || !same(y) || typeof y.v !== 'number' || !ax.includes('ProductOrServiceAxis') || ax.some(a => !/^(ProductOrServiceAxis|StatementBusinessSegmentsAxis)$/.test(a))) continue;
+        (byTag[y.n + '|' + ax.join()] = byTag[y.n + '|' + ax.join()] || {})[ax.map(a => y.d[a]).join('|')] = y.v;
+      }
       const left = x.v - Object.values(add).reduce((a, b) => a + b, 0);
       return Object.values(byTag).some(m => Math.abs(Object.values(m).reduce((a, b) => a + b, 0) - left) <= Math.abs(left) * 0.005) ? left : null;
     } : null;

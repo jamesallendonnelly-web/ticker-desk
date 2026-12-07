@@ -55,7 +55,9 @@ test('a total including equity earnings and gains is revenue only after taking t
     if (x.ns !== 'nrp') return [x];
     const p = (n, val, d = {}) => ({n, ns: 'us-gaap', v: val, s: x.s, e: x.e, i: false, d});
     const eq = x.v * 0.1, gain = x.v * 0.02, rest = x.v - eq - gain;
-    const lines = drop === acc ? [] : [p('Revenues', rest * 0.95, {ProductOrServiceAxis: 'RoyaltyMember'}), p('Revenues', rest * 0.05, {ProductOrServiceAxis: 'TransportMember'})];
+    const seg = {StatementBusinessSegmentsAxis: 'MineralRightsSegmentMember'};   // NRP tags its one segment on the lines too
+    const lines = drop === acc ? [] : [p('Revenues', rest * 0.95, {ProductOrServiceAxis: 'RoyaltyMember', ...seg}), p('Revenues', rest * 0.05, {ProductOrServiceAxis: 'TransportMember', ...seg}),
+      p('RevenueFromContractWithCustomerExcludingAssessedTax', rest * 0.7, {ProductOrServiceAxis: 'CoalMember', ...seg})];
     return [x, p('IncomeLossFromEquityMethodInvestments', eq), p('GainLossOnDispositionOfAssets1', gain), ...lines];
   })}]));
   const gap = revenueGap(facts, recent);
