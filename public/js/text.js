@@ -61,9 +61,16 @@ export function pctRange(p) {
 // "Fourth Quarter 2026 Financial Outlook", "… the following outlook for the fourth quarter:"
 const Q_INTRO = /\bfor\s+the\s+(first|second|third|fourth)\s+(?:fiscal\s+)?quarter(?:\s+(?:of\s+)?(?:fiscal\s+)?(?:year\s+)?(20\d\d))?|\b(first|second|third|fourth)\s+quarter(?:\s+(?:of\s+)?(?:fiscal\s+)?(?:year\s+)?(20\d\d))?\s+(?:financial\s+|fiscal\s+)?(?:outlook|guidance)/i;
 
+// A quarter named as the comparison ("… grow 12% to 16% compared with fourth quarter 2025", "… compared with $21.2
+// billion in fourth quarter 2025") is not the guided quarter
+const Q_VS = /\b(?:compared (?:with|to)|versus|vs\.?|over|from|relative to)\s+(?:the\s+)?(?:[$€£]?[\d.,]+\s*(?:billion|million|thousand|%)?\s+(?:in|for)\s+(?:the\s+)?)?(?:prior[- ]year\s+|year[- ]ago\s+)?(?:first|second|third|fourth|q[1-4])\b\s*(?:fiscal\s+)?(?:quarter)?(?:\s+of)?(?:\s+(?:fiscal\s+)?(?:year\s+)?['’]?(?:20\d\d|\d\d)\b)?/gi;
+
 function periodOf(s, ctx, releaseDate, intro = '') {
+  const vsQ = Q_VS.test(s); Q_VS.lastIndex = 0; s = s.replace(Q_VS, ' ');
   let q = s.match(/\b(first|second|third|fourth|q[1-4])\s*(?:fiscal\s*)?(?:quarter)?\s*(?:of\s*)?(?:fiscal\s*)?(20\d\d)?/i);
-  if (!(q && /quarter|q[1-4]/i.test(q[0])) && intro) { const qi = intro.match(Q_INTRO); if (qi) q = [qi[0] + ' quarter', qi[1] || qi[3], qi[2] || qi[4] || (intro.match(/\b(20\d\d)\b/) || [])[1]]; }
+  // a sentence set against a quarter is about a quarter: the one in the heading above it ("Fourth Quarter 2026 Guidance")
+  const qintro = intro || (vsQ && !/full[- ]year|fiscal(?: year)?\s+20|for the year/i.test(s) ? (ctx || '').replace(Q_VS, ' ') : '');
+  if (!(q && /quarter|q[1-4]/i.test(q[0])) && qintro) { const qi = qintro.match(Q_INTRO); if (qi) q = [qi[0] + ' quarter', qi[1] || qi[3], qi[2] || qi[4] || (qintro.match(/\b(20\d\d)\b/) || [])[1]]; }
   // A year after "over", "compared with", "versus" or "from" is the comparison, not the guided year
   const strip = x => x.replace(/\b(?:over|compared (?:with|to)|versus|vs\.?|from|relative to|prior)\s+(?:the\s+)?(?:full[- ]year\s+|fiscal(?: year)?\s+|fy\s*)?['’]?(?:20\d\d|\d\d)\b/gi, ' ');
   const s2 = strip(s), c2 = strip(ctx || '');
@@ -73,9 +80,13 @@ function periodOf(s, ctx, releaseDate, intro = '') {
   // "For 2026, management is anticipating the following:" in the line that introduced the rows
   const FY4 = /^\W*(?:for|in|during)\s+(20\d\d)\b/i;
   const fy = s2.match(FY1) || s2.match(FY2) || c2.match(FY1) || c2.match(FY2) || c2.match(FY3) || strip(intro || '').match(FY4);
-  if (q && /quarter|q[1-4]/i.test(q[0])) {
+  // A guided quarter can't have ended well before the release: a quarter named with a past year is a reported one
+  const ry = releaseDate ? +releaseDate.slice(0, 4) : null, rm = releaseDate ? +releaseDate.slice(5, 7) : 0;
+  const past = y => ry && y && (y < ry - 1 || (y === ry - 1 && rm >= 6));
+  if (q && /quarter|q[1-4]/i.test(q[0]) && !past(q[2] ? +q[2] : null)) {
     const n = {first: 1, second: 2, third: 3, fourth: 4}[q[1].toLowerCase()] || +q[1].slice(1);
-    const qy = q[2] ? +q[2] : fy && (fy[1] || fy[2]).length === 4 ? +(fy[1] || fy[2]) : null;
+    let qy = q[2] ? +q[2] : fy && (fy[1] || fy[2]).length === 4 ? +(fy[1] || fy[2]) : null;
+    if (past(qy)) qy = null;
     return {kind: 'Q', q: n, year: qy, label: `Q${n}${qy ? ' ' + qy : ''}`};
   }
   if (fy) { const y = fy[1] || fy[2]; let yr = y.length === 2 ? 2000 + +y : +y;
@@ -159,7 +170,9 @@ export function extractOutlook(text, releaseDate) {
       // "… GUIDANCE TO 10% Q2 EARNINGS PER SHARE OF $4.53 ROSE 11%": a quarter's result in a headline, not guidance
       const lead = s.slice(Math.max(0, s.indexOf(p) - 40), s.indexOf(p));
       const result = /\b(was|were|generated|delivered|reported|achieved|totaled|grew|increased|decreased|rose|fell|declined|climbed|jumped|came in)\b/i.test(p.slice(0, (pt?.index || 0) + 40))
-        || /\b(Q[1-4]|(first|second|third|fourth)[\s-]quarter)\s*$/i.test(lead);
+        || /\b(Q[1-4]|(first|second|third|fourth)[\s-]quarter)\s*$/i.test(lead)
+        // "Adjusted EBITDA of $43.6 million, a 1.2% increase compared to $43.1 million for the third quarter of 2024"
+        || /^[^.;]{0,60}\b(?:increase|decrease|decline|improvement)\s+(?:compared|from|over|versus)\b|\bcompared (?:to|with)\s+(?:a\s+)?(?:loss of\s+)?\$/i.test(p.slice((pt?.index || 0) + (pt?.[0]?.length || 0)));
       if (pt && /expect|outlook|guidance|anticipate|forecast|target/i.test(before) && !result) { const v = amount(pt[1], pt[2]); if (num(v) && v > 0) items.push({metric: m[0], label: m[1], low: v, high: v, unit: '$', period: per, held, text: fwd === s ? s : ctx + ' ' + s}); }
     }
   }

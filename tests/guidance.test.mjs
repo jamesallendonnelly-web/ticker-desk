@@ -222,3 +222,16 @@ test('retail series: a misread sub-count is dropped, stated AUV stays on its own
   const r2 = retailSeries({releases: rel2, m})[0];
   assert.equal(r2.stores.n, 3880); assert.equal(r2.stores.src.kind, '10-Q');
 });
+
+test('a quarter named as the comparison is not the guided quarter (Amazon, Oct 2026)', async () => {
+  const {extractOutlook} = await import('../public/js/text.js');
+  const t = 'Fourth Quarter 2026 Guidance\n• Net sales are expected to be between $240.0 billion and $247.0 billion, or to grow between 12% and 16% compared with fourth quarter 2025. This guidance anticipates a favorable impact of approximately 140 basis points from foreign exchange rates.\n• Operating income is expected to be between $28.5 billion and $33.5 billion, compared with $21.2 billion in fourth quarter 2025.\n';
+  const items = extractOutlook(t, '2026-10-29').items;
+  assert.deepEqual(items.map(i => [i.metric, i.period.label]), [['revenue', 'Q4 2026'], ['opIncome', 'Q4 2026']]);
+});
+
+test('a result set against last year\'s amount is not guidance, even under a guidance headline', async () => {
+  const {extractOutlook} = await import('../public/js/text.js');
+  const t = 'Updated Full-year 2025 Revenue and Adjusted EBITDA Guidance\nAdjusted EBITDA of $43.6 million, a 1.2% increase compared to $43.1 million for the third quarter of 2024.\n';
+  assert.equal(extractOutlook(t, '2025-11-06').items.length, 0);
+});
