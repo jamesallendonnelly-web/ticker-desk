@@ -213,7 +213,8 @@ export function brkValue(co, {m, shares, price, seg, rf} = {}) {
 export function opEarningsLines(m, v) {
   if (!m || !v) return;
   const line = m.lines.opEarnings = m.lines.opEarnings || {};
-  v.cols.forEach((c, i) => { if (!c.ltm && num(v.at.op[i])) line[c.key] = {v: v.at.op[i]}; });
+  const ps = m.lines.opEps = m.lines.opEps || {};
+  v.cols.forEach((c, i) => { if (!c.ltm && num(v.at.op[i])) { line[c.key] = {v: v.at.op[i]}; if (num(v.opPs[i])) ps[c.key] = {v: v.opPs[i]}; } });
   const Q = v.src.q, ytd = Q?.cols?.findIndex(c => c.kind === 'YTD' && c.year === (v.cols.find(c => c.ltm) ? +v.cols.at(-2).fy + 1 : -1));
   for (const a of m.estAnnual || []) {
     const ni = m.lines.netIncome?.[a.key]?.v; if (!num(ni)) continue;
