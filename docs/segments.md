@@ -25,5 +25,6 @@ Every company page has a Segments section after the income statement, and the Mo
 11. **Netted totals.** A product split whose lines include costs netted against the others (JPM card income less rewards) gets no % of total, and says why.
 12. **Ratios.** Ratios tagged by segment (JPM's return on equity and overhead ratio) are never added across quarters for the LTM column. A segment KPI needs at least two segments tagged.
 13. **Reconciling items.** A member renamed between filings is one line; two members tagged with the same figures are counted once.
+14. **External and gross revenue.** Where a company tags each segment both before and after intersegment sales, the after figure is segment revenue and the before figure is shown as including intersegment. A prior period tagged only before intersegment, in a filing that shows no intersegment for that period (Rayonier's 2025 quarters, before its merger brought wood products), is external revenue.
 
 Fixed 2026-12-05: until then the page read the segment basis from the wrong level of the saved data, so only product and region tables showed on every company.

@@ -344,7 +344,21 @@ function blockOf(files, ax, lab, skip = null, b = null, single = false) {
     const same = plain && ['A', 'Q', 'I'].every(p => Object.keys(row[p]).every(e => plain[p][e] === undefined || Math.abs(plain[p][e] - row[p][e]) <= Math.abs(row[p][e]) * 1e-6));
     if (!plain) row.role = row.role.replace(/:ops$/, '');
     else if (same) { for (const p of ['A', 'Q', 'I']) for (const e of Object.keys(row[p])) if (plain[p][e] === undefined) plain[p][e] = row[p][e]; if (row.q4) plain.q4 = [...new Set([...(plain.q4 || []), ...row.q4])]; rows.delete(k); }
-    else { row.role = 'gross'; row.name = row.name + ', including intersegment'; }
+    else {
+      // Periods tagged only as an operating segment, with no intersegment for that member or in total (before
+      // a merger brought intersegment sales, say): there gross is external, so the plain row takes it
+      const [c, u, , m] = k.split('|');
+      const zero = (r, p, e) => !r || !num(r[p][e]) || r[p][e] === 0;
+      const inter = rows.get([c, u, 'inter', m].join('|'));
+      const iTot = [...rows.values()].filter(r => r.c === c && r.u === u && r.role === 'interTotal');
+      for (const p of ['A', 'Q', 'I']) for (const e of Object.keys(row[p])) {
+        if (!inter && !iTot.length) break;
+        if (plain[p][e] !== undefined || !zero(inter, p, e) || !iTot.every(r => zero(r, p, e))) continue;
+        plain[p][e] = row[p][e];
+        if (row.q4?.includes(e)) plain.q4 = [...new Set([...(plain.q4 || []), e])];
+      }
+      row.role = 'gross'; row.name = row.name + ', including intersegment';
+    }
   }
   const list = [...rows.values()].map(r => { delete r.start; return r; }).filter(r => Object.keys(r.A).length + Object.keys(r.Q).length + Object.keys(r.I).length);
   // Drop concepts that are only a consolidated total (no breakdown in this block)

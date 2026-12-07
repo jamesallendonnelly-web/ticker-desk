@@ -174,3 +174,23 @@ test('products: no % of total when costs are netted inside the total (JPM card i
   assert.match(t.note, /netted/);
   assert.equal(shortName('JPMORGAN CHASE & CO'), 'JPMorgan Chase');
 });
+
+test('a prior period tagged only as an operating segment, with no intersegment then, is external revenue (Rayonier)', () => {
+  const OPS = {[CIA]: 'srt:OperatingSegmentsMember'}, INTER = {[CIA]: 'srt:IntersegmentEliminationMember'};
+  const q = inst([
+    // 2026: gross, intersegment and external per segment
+    {n: 'Revenues', v: 107, ctx: seg(Q(2026, 3), 'TimberMember', OPS)}, {n: 'Revenues', v: -10, ctx: seg(Q(2026, 3), 'TimberMember', INTER)},
+    {n: 'Revenues', v: 97, ctx: seg(Q(2026, 3), 'TimberMember')},
+    {n: 'Revenues', v: 208, ctx: seg(Q(2026, 3), 'LandMember', OPS)}, {n: 'Revenues', v: 208, ctx: seg(Q(2026, 3), 'LandMember')},
+    {n: 'Revenues', v: -10, ctx: {...Q(2026, 3), dims: INTER}}, {n: 'Revenues', v: 305, ctx: Q(2026, 3)},
+    // 2025 comparative: tagged only as an operating segment, no intersegment yet
+    {n: 'Revenues', v: 67, ctx: seg(Q(2025, 3), 'TimberMember', OPS)},
+    {n: 'Revenues', v: 91, ctx: seg(Q(2025, 3), 'LandMember')}, {n: 'Revenues', v: 158, ctx: Q(2025, 3)},
+  ]);
+  const main = buildSegments([{form: '10-Q', date: '2026-11-01', acc: 'q', facts: parseInstance(q)}]).seg.main;
+  const ext = main.rows.find(r => r.c === 'Revenues' && r.role === 'seg' && r.m === 'timber');
+  assert.equal(ext.Q['2026-09-30'], 97);
+  assert.equal(ext.Q['2025-09-30'], 67);
+  assert.equal(main.rows.find(r => r.role === 'gross' && r.m === 'timber').Q['2026-09-30'], 107);
+  assert.deepEqual([...tieGaps(main)], []);
+});
