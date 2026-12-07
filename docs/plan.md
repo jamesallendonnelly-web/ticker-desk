@@ -117,7 +117,9 @@ Also from the $0 plan:
   the site's loaders prints its calls per source and stops calling the site past TD_SITE_BUDGET (4,000) a run.
 - **Staleness alert**: the health check opens an issue if pages haven't rebuilt in 36 hours. Done Dec 7 2026
   (scripts/staleness.mjs; also flags pages still on an older parser 12 hours after a bump; closes itself when fresh).
-- **Spot-check flag** on anything Claude extracts (guidance, KPIs, move reasons): "verified" only after a check.
+- **Spot-check flag** on anything Claude extracts (guidance, KPIs, move reasons): "verified" only after a check. Started Dec 7
+  2026 (docs/spotcheck.md): guidance figures confirmed against the release are marked ✓ (spotcheck.json); the first
+  check found Amazon's guided quarters a year off, fixed. KPIs next.
 
 First screen built (Dec 5 2026, docs/first-screen.md): relative chart vs SPY and the sector ETF, callouts with the
 filing behind each move, insider dollars excluding exercise sales. Open: Claude-written reasons for moves with no

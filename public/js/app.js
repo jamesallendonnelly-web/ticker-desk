@@ -22,6 +22,8 @@ let MODELS = {};          // ticker -> link to a hand-built model page (models.j
 fetch('/models.json').then(r => r.ok ? r.json() : {}).then(j => { MODELS = j || {}; if (!/^#\/[tc]\//.test(location.hash)) showHome(); }).catch(() => {});
 let VERIFIED = {};        // ticker -> {date, figures, marks}: figures checked by hand against the filings (verified.json, docs/plan.md)
 fetch('/verified.json').then(r => r.ok ? r.json() : {}).then(j => { VERIFIED = j || {}; if (current && VERIFIED[current.sym]) { bumpExt(); redraw(); } }).catch(() => {});
+let SPOT = {};            // ticker -> guidance figures checked by reading the release (spotcheck.json, docs/spotcheck.md)
+fetch('/spotcheck.json').then(r => r.ok ? r.json() : {}).then(j => { SPOT = j || {}; if (current && SPOT[current.sym]) { bumpExt(); redraw(); } }).catch(() => {});
 fetch('/market.json').then(r => r.ok ? r.json() : {}).then(j => { st.MARKET = j || {}; bumpExt(); redraw(); }).catch(() => {});
 
 
@@ -332,6 +334,7 @@ function render(co) {
   if (!ctx) return renderWaiting(co, tab);
   const {m, val, cur, p, deep, checks, type} = ctx, px = co.price;
   setCoUnit(m); st.lastCtx = ctx;
+  ctx.spot = SPOT[co.sym] || null;   // guidance figures checked by reading the release (guideSection, spotOf)
   if (m) m.vf = VERIFIED[co.sym] || null;   // the statements mark the figures checked by hand (table, vfOf)
   if (m) m.src = co.stm?.src && co.entry?.cik ? {...co.stm.src, cik: co.entry.cik, data: co.stm.data} : null;   // tap a figure to open its filing (srcOf)
   const recent = store.get('recent', []); if (recent[0] !== co.sym) store.set('recent', [co.sym, ...recent.filter(t => t !== co.sym)].slice(0, 8));

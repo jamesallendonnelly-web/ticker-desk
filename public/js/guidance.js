@@ -129,3 +129,10 @@ export function withTranscripts(outlooks, transcripts, {issues} = {}) {
   }
   return out;
 }
+
+// A guided figure checked by reading the release (spotcheck.json, docs/spotcheck.md): the same release, figure and
+// period, and the same range within 0.5%. Only a match counts, so a figure read differently later shows as unchecked.
+export function spotOf(spot, date, it) {
+  const near = (a, b) => Math.abs(a - b) <= 0.005 * Math.max(Math.abs(a), Math.abs(b)) + 1e-9;
+  return (spot?.guidance || []).find(g => g.date === date && g.metric === it.metric && g.period === it.period?.label && near(g.low, it.low) && near(g.high, it.high)) || null;
+}

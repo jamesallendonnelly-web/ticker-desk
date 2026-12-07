@@ -3,7 +3,7 @@ import {loadBench} from './data.js';
 import {claimsOf} from './model.js';
 import {insiderBuckets} from './text.js';
 import {RANGES, rangeStart, rebase, bigMoves, filingEvents, reasonFor, quarterFor, sectorEtf} from './movechart.js';
-import {guidanceHistory, guideMatrix} from './guidance.js';
+import {guidanceHistory, guideMatrix, spotOf} from './guidance.js';
 import {periodTable} from './ptable.js';
 import {compsLookup} from './retail.js';
 import {MINUS, f0, f1, short, fmt, dateFmt} from './fmt.js';
@@ -246,7 +246,7 @@ export function keyFinancials(co, m, ym, cur) {
 }
 
 // ---------- guidance vs Base case, and how guidance moved ----------
-export function guideSection({co, mv: m, m: mAll, deep, ntm, dcfRes, cur, kpis}) {
+export function guideSection({co, mv: m, m: mAll, deep, ntm, dcfRes, cur, kpis, spot}) {
   const o = latestOutlook(deep);
   const res = co.research?.guidance;
   if (!deep.outlooks) return `<section id="guide"><h2>Guidance vs Base case</h2><p class="note">Reading the outlook in the last 40 earnings releases…</p></section>`;
@@ -260,16 +260,20 @@ export function guideSection({co, mv: m, m: mAll, deep, ntm, dcfRes, cur, kpis})
   const stale = Date.now() - Date.parse(o.date) > 400 * 864e5;
   // A per-share figure in the millions is a misread (a share count or dollar amount picked up as EPS)
   const sane = it => !(/eps|Eps/.test(it.metric) && Math.max(Math.abs(it.low), Math.abs(it.high)) > 1000);
-  const rows = o.items.filter(sane).map(it => {
+  // Read automatically from the release text; a figure is marked checked only where a read of the release confirmed it
+  const shown = o.items.filter(sane), nChk = shown.filter(it => spotOf(spot, o.date, it)).length;
+  const chkNote = nChk ? ` ${nChk === shown.length ? 'Every figure here was' : `${nChk} of ${shown.length} figures here were`} checked against the release ${dateFmt(spot.on)} (✓).` : ' Read automatically from the release text; not yet checked against it.';
+  const rows = shown.map(it => {
+    const ck = spotOf(spot, o.date, it) ? ' <span class="vchk" title="Checked against the release">✓</span>' : '';
     const fy = it.period?.kind !== 'Q', mid = (it.low + it.high) / 2, b = it.unit === '$' && !stale && fy ? base[it.metric] : null, a = it.unit === '$' && fy ? actual[it.metric] : null;
     const diff = num(b) && mid ? b / mid - 1 : null;
-    return `<tr><th scope="row" class="lft">${esc(it.label)}</th><td class="lft">${esc(it.period?.label || '')}</td><td>${fv(it, it.low)}</td><td>${fv(it, it.high)}</td><td class="calc">${fv(it, mid)}</td>
+    return `<tr><th scope="row" class="lft">${esc(it.label)}${ck}</th><td class="lft">${esc(it.period?.label || '')}</td><td>${fv(it, it.low)}</td><td>${fv(it, it.high)}</td><td class="calc">${fv(it, mid)}</td>
       <td class="est">${fv(it, b)}</td><td class="calc${num(diff) ? (diff >= 0 ? ' pos' : ' neg') : ''}">${num(diff) ? fmt.pct(diff) : '—'}</td><td>${fv(it, a)}</td></tr>`;
   }).join('');
   const hist = guideHistory(deep, mAll || m, kpis, fv);
   return `<section id="guide"><h2>Guidance vs Base case</h2>
     ${stale ? `<p class="warn">The newest release with guided figures is from ${dateFmt(o.date)}, so this is history, not current guidance. The company's recent releases give no ranges, so there's nothing current to set the Base case against.</p>` : ''}
-    <p class="note">From the ${dateFmt(o.date)} <a href="${esc(o.url)}" target="_blank" rel="noopener">earnings release</a>. Base case = the DCF's Base inputs for the next twelve months, which is close to, not the same as, the guided fiscal year. Per-share figures in dollars, amounts with B and M.</p>
+    <p class="note">From the ${dateFmt(o.date)} <a href="${esc(o.url)}" target="_blank" rel="noopener">earnings release</a>. Base case = the DCF's Base inputs for the next twelve months, which is close to, not the same as, the guided fiscal year. Per-share figures in dollars, amounts with B and M.${chkNote}</p>
     <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">Guided</th><th scope="col" class="lft">Period</th><th scope="col">Low</th><th scope="col">High</th><th scope="col">Mid</th><th scope="col">Base</th><th scope="col">Base vs mid</th><th scope="col">LTM</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${o.sentences?.length ? o.sentences.slice(0, 3).map(s => `<p class="quote">${esc(s)}<span class="qs">${esc(co.name)}, ${dateFmt(o.date)}</span></p>`).join('') : ''}
     ${hist}
