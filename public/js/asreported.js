@@ -500,6 +500,10 @@ export function reconcile(stm, asRep, opt = {}) {
       if (o.fill && typeof cur === 'number') continue;
       if (o.neg) v = -v;
       if (typeof cur === 'number' && Math.abs(cur - v) <= Math.max(0.005 * Math.abs(v), 5e5)) continue;
+      // a zero in the row doesn't overwrite a figure another row of the same statement shows for that period (Playboy's
+      // ProfitLoss reads 0 for 2025 and 1Q24 while its NetIncomeLoss row shows the loss the data feed has)
+      if (v === 0 && typeof cur === 'number' && cur !== 0 && t.rows.some(x => !x.member && x.key !== r?.key && typeof t.vals[x.key]?.[k] === 'number'
+        && Math.abs(Math.abs(t.vals[x.key][k]) - Math.abs(cur)) <= Math.max(0.005 * Math.abs(cur), 5e5))) continue;
       row ||= (data[line] = {...(data[line] || {})});
       row[k] = der[k] ? {v, r: true, d: true} : {v, r: true};
       fixes.push({line, key: k, label: lab(k), was: typeof cur === 'number' ? cur : null, now: v, name: (r || one).label});

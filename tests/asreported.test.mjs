@@ -198,3 +198,17 @@ test('reconcile: insurance lines shown under one business group, and per-share r
     vals: {'us-gaap:PremiumsEarnedNet|p': {FY2025: 60e9}, 'us-gaap:PremiumsEarnedNet|c': {FY2025: 10e9}}, derived: {}}};
   assert.equal(reconcile(stm, seg).stm.data.premiumsEarned, undefined);
 });
+
+test('a zero in the statement row does not overwrite a figure another row shows (Playboy 2025)', () => {
+  const stm = {annual: [{key: 'FY2025', label: 'FY25', end: '2025-12-31'}], quarters: [],
+    data: {netIncomeTotal: {FY2025: {v: -12672000}}, netIncome: {FY2025: {v: -12672000}}}};
+  const asRep = {is: {rows: [{key: 'us-gaap:ProfitLoss', concept: 'us-gaap:ProfitLoss', label: 'Net income (loss)', member: null, nf: 0},
+    {key: 'us-gaap:NetIncomeLoss', concept: 'us-gaap:NetIncomeLoss', label: 'Net loss attributable', member: null, nf: 3}],
+  vals: {'us-gaap:ProfitLoss': {FY2025: 0}, 'us-gaap:NetIncomeLoss': {FY2025: -12672000}}}};
+  const r = reconcile(stm, asRep);
+  assert.equal(r.stm.data.netIncomeTotal.FY2025.v, -12672000);
+  assert.equal(r.fixes.filter(f => f.line === 'netIncomeTotal').length, 0);
+  // with no other row showing the figure, the statement's figure still wins
+  const lone = reconcile(stm, {is: {rows: [asRep.is.rows[0]], vals: {'us-gaap:ProfitLoss': {FY2025: -12000000}}}});
+  assert.equal(lone.stm.data.netIncomeTotal.FY2025.v, -12000000);
+});
