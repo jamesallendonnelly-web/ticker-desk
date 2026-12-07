@@ -54,3 +54,13 @@ test('no gap, nothing read', () => {
   const full = {'us-gaap': {...facts['us-gaap'], RevenueFromContractWithCustomerExcludingAssessedTax: {units: {USD: [...std, Q(2026, 3, 50e6, 'a2026q3')]}}}};
   assert.deepEqual(revenueGap(full, recent), []);
 });
+
+test('mineral rights fill PP&E where a company tags no PP&E (NRP), and never replace a PP&E line', () => {
+  const bal = (val, acc, y) => ({end: `${y}-12-31`, val, form: '10-K', fy: y, fp: 'FY', filed: `${y + 1}-02-20`, accn: acc});
+  const min = [2024, 2025].map(y => bal(380e6 - (y - 2024) * 13e6, 'k' + y, y));
+  const base = {...facts['us-gaap'], MineralPropertiesNet: {units: {USD: min}}};
+  const only = parseCompanyFacts({facts: {'us-gaap': base}});
+  assert.equal(only.data.ppe?.FY2025?.v, 367e6);
+  const both = parseCompanyFacts({facts: {'us-gaap': {...base, PropertyPlantAndEquipmentNet: {units: {USD: [bal(900e6, 'k2025', 2025)]}}}}});
+  assert.equal(both.data.ppe?.FY2025?.v, 900e6);
+});

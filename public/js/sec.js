@@ -107,7 +107,8 @@ export const LINES = {
   receivables: {tags: ['AccountsReceivableNetCurrent', 'ReceivablesNetCurrent', 'AccountsNotesAndLoansReceivableNetCurrent']},
   inventory: {tags: ['InventoryNet', 'InventoryFinishedGoodsNetOfReserves']},
   currentAssets: {tags: ['AssetsCurrent']},
-  ppe: {tags: ['PropertyPlantAndEquipmentNet', 'PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization']},
+  // mineral rights where a company has no PP&E line (Natural Resource Partners: its depletion runs on them)
+  ppe: {tags: ['PropertyPlantAndEquipmentNet', 'PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization', 'MineralPropertiesNet']},
   rou: {tags: ['OperatingLeaseRightOfUseAsset']},
   goodwill: {tags: ['Goodwill']},
   intangibles: {tags: ['IntangibleAssetsNetExcludingGoodwill', 'FiniteLivedIntangibleAssetsNet']},

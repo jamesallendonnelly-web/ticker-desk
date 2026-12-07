@@ -217,3 +217,6 @@ note under the tables names any years in another currency.
 - **Oil and gas by recent revenue** (NRP). A company outside the oil and gas industry codes is typed oil and gas only
   when it reported oil and gas revenue in one of its last three fiscal years. Natural Resource Partners, a coal royalty
   owner (SIC 1221) that sold its oil and gas business after 2015, now gets the mining layout.
+- **Mineral rights as PP&E where no PP&E is tagged** (NRP). A company that tags no PP&E but carries mineral rights
+  (Natural Resource Partners: $367M at the end of 2025, depleted as it mines) gets them as its PP&E line, so
+  depreciation and depletion estimates run on them instead of falling to zero. A PP&E tag always comes first.
