@@ -20,7 +20,12 @@ export function companyType(sic, data = {}) {
   if (sic === 6798) return 'reit';
   if (BANK_SIC.has(sic) || (sic >= 6000 && sic < 6300 && has('nii') && has('deposits') && has('loans'))) return 'bank';
   if (INS_SIC.has(sic) || (sic >= 6300 && sic < 6400 && has('premiumsEarned'))) return LIFE_SIC.has(sic) ? 'life' : 'insurer';
-  if (OIL_SIC.has(sic) || (has('ogRevenue') && !REFINE_SIC.has(sic))) return 'oilgas';
+  // oil and gas revenue in one of the last three fiscal years, not only long ago (Natural Resource Partners, a coal
+  // royalty owner, sold its oil and gas business after 2015)
+  const fys = Object.values(data).flatMap(r => Object.keys(r || {})).filter(k => /^FY\d{4}$/.test(k)).map(k => +k.slice(2));
+  const lastFy = fys.length ? Math.max(...fys) : 0;
+  const ogNow = Object.keys(data.ogRevenue || {}).some(k => /^FY\d{4}$/.test(k) && +k.slice(2) >= lastFy - 2);
+  if (OIL_SIC.has(sic) || (ogNow && !REFINE_SIC.has(sic))) return 'oilgas';
   if (REFINE_SIC.has(sic)) return 'refiner';
   if (MINE_SIC.has(sic)) return 'mining';
   if (STEEL_SIC.has(sic)) return 'steel';

@@ -214,3 +214,6 @@ note under the tables names any years in another currency.
   restricted cash, $141M at 3Q26) and RYN (2Q-3Q24); parent equity net of small interests at MA 2Q09, V 3Q09, NRP
   2012-14 and PGR 2015-16. With the interests now read, MLM's 2016 quarters no longer take net income as the
   total with interests (MLM had interests then).
+- **Oil and gas by recent revenue** (NRP). A company outside the oil and gas industry codes is typed oil and gas only
+  when it reported oil and gas revenue in one of its last three fiscal years. Natural Resource Partners, a coal royalty
+  owner (SIC 1221) that sold its oil and gas business after 2015, now gets the mining layout.

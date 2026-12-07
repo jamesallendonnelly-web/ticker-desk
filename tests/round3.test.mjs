@@ -51,3 +51,11 @@ test('holding company names match NAIC and FDIC spellings', () => {
   assert.deepEqual(tokens('WELLS FARGO & COMPANY/MN'), tokens('Wells Fargo'));
   assert.deepEqual(tokens('US BANCORP \\DE\\'), tokens('U.S. Bancorp').length ? tokens('US Bancorp') : []);
 });
+
+test('a company is typed oil and gas by oil and gas revenue in one of its last three years, not only long ago', () => {
+  // Natural Resource Partners (coal royalties, SIC 1221) sold its oil and gas business after 2015
+  const old = {ogRevenue: {FY2014: {v: 50e6}, FY2015: {v: 30e6}}, revenue: {FY2014: {v: 400e6}, FY2025: {v: 207e6}}};
+  assert.notEqual(companyType(1221, old), 'oilgas');
+  const now = {ogRevenue: {FY2024: {v: 50e6}}, revenue: {FY2025: {v: 207e6}}};
+  assert.equal(companyType(1221, now), 'oilgas');
+});
