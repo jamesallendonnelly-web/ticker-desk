@@ -120,7 +120,7 @@ Income taxes|331|794|1,328|1,722|`;
 
 test('stocks at cost and market: the total row of the equity securities note', async () => {
   const {eqGainsFromText} = await import('../public/js/brk.js');
-  const T = `Investments in equity securities are summarized as follows (in millions).|Cost Basis|Net Unrealized Gains|Fair Value|
+  const T = `Investments in equity securities are summarized as follows (in millions).|Cost|Net Unrealized Gains|Fair Value|
 September 30, 2026|Banks, insurance and finance|$|15,357|$|70,511|$|85,868|
 Consumer products|8,654|103,808|112,462|
 Commercial, industrial and other|84,451|52,734|137,185|

@@ -69,7 +69,7 @@ export function uwPretaxFromText(t) {
 }
 
 // Equity securities at cost and at market: the note "Investments in equity securities are summarized as follows (in
-// millions). Cost Basis Net Unrealized Gains Fair Value <date> … $ cost $ gains $ fair value", the first date's
+// millions)", then columns of cost, net unrealized gains and fair value at <date> … $ cost $ gains $ fair value", the first date's
 // totals, in dollars. The 2018 letter values the stocks net of the tax on selling them, which is the tax on these gains.
 export function eqGainsFromText(t) {
   const s0 = String(t || ''), at = s0.search(/Investments in equity securities are summarized/i);
