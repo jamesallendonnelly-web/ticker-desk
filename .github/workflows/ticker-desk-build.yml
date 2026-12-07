@@ -13,9 +13,10 @@ on:
       tickers:
         description: "Tickers to rebuild now, comma separated (blank: the usual check)"
         default: ""
-  push:   # a change to the build itself rebuilds the two pilot companies (and lets GitHub find this workflow)
+  push:   # a change to the build itself rebuilds the two pilot companies (and lets GitHub find this workflow);
+          # a parser bump (PARSER in data.js) rebuilds every page built by an older parser, so none goes stale
     branches: [main]
-    paths: [.github/workflows/ticker-desk-build.yml, scripts/build-co.mjs]
+    paths: [.github/workflows/ticker-desk-build.yml, scripts/build-co.mjs, public/js/data.js]
 concurrency: { group: ticker-desk-build, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
 env:
@@ -29,7 +30,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: main, fetch-depth: 30 }
       - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
         run: node scripts/public-guard.mjs
       - uses: actions/setup-node@v4
@@ -60,7 +61,13 @@ jobs:
         env:
           TD_BUILD_REQ: ${{ steps.req.outputs.list }}
           TICKERS: ${{ inputs.tickers || (github.event_name == 'push' && 'CVNA,WRBY') || '' }}
+          BEFORE: ${{ github.event.before }}
         run: |
+          # a push that changed PARSER: every page from an older parser (the usual check finds them)
+          if [ "${{ github.event_name }}" = push ] && git diff "$BEFORE" HEAD -- public/js/data.js 2>/dev/null | grep -q '^[-+]export const PARSER'; then
+            echo "parser changed: rebuilding the pages it makes stale"; TICKERS=""
+          elif [ "${{ github.event_name }}" = push ] && ! git diff --quiet "$BEFORE" HEAD -- scripts/build-co.mjs .github/workflows/ticker-desk-build.yml 2>/dev/null; then :
+          elif [ "${{ github.event_name }}" = push ]; then echo "data.js changed without a parser bump: nothing to build"; touch "$RUNNER_TEMP/co/built.txt"; exit 0; fi
           if [ -n "$TICKERS" ]; then node scripts/build-co.mjs "$RUNNER_TEMP/co" "$TICKERS"
           else node scripts/build-co.mjs "$RUNNER_TEMP/co" --changed; fi
       - name: Save the pages and redeploy if any changed

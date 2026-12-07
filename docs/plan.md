@@ -100,11 +100,11 @@ Parser fixes already known (from running the checks on 30 saved pages, 23 had at
 - **Left as flagged, because they're real**: operating margins out of range at CRON (tiny early revenue, write-downs)
   and NRP (equity income above revenue), CRON revenue FY16 to FY17.
 - **Gross profit, EBIT above gross profit, balance sheet not balancing**: trace tag choices per company.
-- **Stale built pages** after a parser bump (AMZN, KSS, YOU): rebuild every page when PARSER changes.
+- **Stale built pages** after a parser bump (AMZN, KSS, YOU): rebuild every page when PARSER changes. Done Dec 7 2026: a push that changes PARSER starts the build, which rebuilds every page from an older parser.
 
 Also from the $0 plan:
 - **Click-through to source**: every cell records the tag and filing (accession) that filled it; tap a number to
-  open the filing.
+  open the filing. Done Dec 7 2026 (sec.js cellSources, checks.js srcOf; PARSER 72).
 - **Keep every filed version** of a figure; the page shows the latest, and a "as first reported" view is possible.
 - **Tag map**: a hand-kept table of which XBRL tags fill each line, with per-company overrides.
 - **Usage budget**: count calls per source per day; stop a job before a free cap is hit.
