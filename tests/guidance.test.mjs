@@ -235,3 +235,11 @@ test('a result set against last year\'s amount is not guidance, even under a gui
   const t = 'Updated Full-year 2025 Revenue and Adjusted EBITDA Guidance\nAdjusted EBITDA of $43.6 million, a 1.2% increase compared to $43.1 million for the third quarter of 2024.\n';
   assert.equal(extractOutlook(t, '2025-11-06').items.length, 0);
 });
+
+test('the guided quarter comes from the heading nearest above, not the first outlook heading (Amazon, Oct 2026)', async () => {
+  const {extractOutlook} = await import('../public/js/text.js');
+  const t = 'Financial Guidance\nThe following forward-looking statements reflect Amazon.com\'s expectations as of October 29, 2026, and are subject to substantial uncertainty. Our results are inherently unpredictable and may be materially affected by many factors, such as fluctuations in foreign exchange rates and energy prices, changes in global economic conditions and customer demand and spending, inflation, interest rates, regional labor market constraints, world events, the rate of growth of the internet, online commerce, cloud services, and new and emerging technologies, and the various factors detailed below.\nFourth Quarter 2026 Guidance\nNet sales are expected to be between $240.0 billion and $247.0 billion, or to grow between 12% and 16% compared with fourth quarter 2025. This guidance anticipates an unfavorable impact of approximately 60 basis points from foreign exchange rates.\nOperating income is expected to be between $28.5 billion and $33.5 billion, compared with $25.0 billion in fourth quarter 2025.\nWe continue to expect 2026 cash capital expenditures to be approximately $220 billion.\n';
+  const by = Object.fromEntries(extractOutlook(t, '2026-10-29').items.map(i => [i.metric, i.period.label]));
+  assert.equal(by.revenue, 'Q4 2026'); assert.equal(by.opIncome, 'Q4 2026');
+  assert.equal(by.capex, 'FY2026');
+});

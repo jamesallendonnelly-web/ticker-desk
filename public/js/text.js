@@ -65,11 +65,11 @@ const Q_INTRO = /\bfor\s+the\s+(first|second|third|fourth)\s+(?:fiscal\s+)?quart
 // billion in fourth quarter 2025") is not the guided quarter
 const Q_VS = /\b(?:compared (?:with|to)|versus|vs\.?|over|from|relative to)\s+(?:the\s+)?(?:[$€£]?[\d.,]+\s*(?:billion|million|thousand|%)?\s+(?:in|for)\s+(?:the\s+)?)?(?:prior[- ]year\s+|year[- ]ago\s+)?(?:first|second|third|fourth|q[1-4])\b\s*(?:fiscal\s+)?(?:quarter)?(?:\s+of)?(?:\s+(?:fiscal\s+)?(?:year\s+)?['’]?(?:20\d\d|\d\d)\b)?/gi;
 
-function periodOf(s, ctx, releaseDate, intro = '') {
+function periodOf(s, ctx, releaseDate, intro = '', head = '') {
   const vsQ = Q_VS.test(s); Q_VS.lastIndex = 0; s = s.replace(Q_VS, ' ');
   let q = s.match(/\b(first|second|third|fourth|q[1-4])\s*(?:fiscal\s*)?(?:quarter)?\s*(?:of\s*)?(?:fiscal\s*)?(20\d\d)?/i);
   // a sentence set against a quarter is about a quarter: the one in the heading above it ("Fourth Quarter 2026 Guidance")
-  const qintro = intro || (vsQ && !/full[- ]year|fiscal(?: year)?\s+20|for the year/i.test(s) ? (ctx || '').replace(Q_VS, ' ') : '');
+  const qintro = intro || (vsQ && !/full[- ]year|fiscal(?: year)?\s+20|for the year/i.test(s) ? (head || ctx || '').replace(Q_VS, ' ') : '');
   if (!(q && /quarter|q[1-4]/i.test(q[0])) && qintro) { const qi = qintro.match(Q_INTRO); if (qi) q = [qi[0] + ' quarter', qi[1] || qi[3], qi[2] || qi[4] || (qintro.match(/\b(20\d\d)\b/) || [])[1]]; }
   // A year after "over", "compared with", "versus" or "from" is the comparison, not the guided year
   const strip = x => x.replace(/\b(?:over|compared (?:with|to)|versus|vs\.?|from|relative to|prior)\s+(?:the\s+)?(?:full[- ]year\s+|fiscal(?: year)?\s+|fy\s*)?['’]?(?:20\d\d|\d\d)\b/gi, ' ');
@@ -79,7 +79,9 @@ function periodOf(s, ctx, releaseDate, intro = '') {
   const FY3 = /\b(20\d\d)\s+(?:[A-Za-z&-]+\s+){1,4}(?:guidance|outlook)\b/i;
   // "For 2026, management is anticipating the following:" in the line that introduced the rows
   const FY4 = /^\W*(?:for|in|during)\s+(20\d\d)\b/i;
-  const fy = s2.match(FY1) || s2.match(FY2) || c2.match(FY1) || c2.match(FY2) || c2.match(FY3) || strip(intro || '').match(FY4);
+  // "We continue to expect 2026 cash capital expenditures to be approximately $220 billion"
+  const FY5 = /\b(?:expect|anticipate|forecast|project)\w*\s+(?:(?:our|the|full)\s+)?(20\d\d)\s+(?!(?:first|second|third|fourth)\b)[a-z]/i;
+  const fy = s2.match(FY1) || s2.match(FY2) || s2.match(FY5) || c2.match(FY1) || c2.match(FY2) || c2.match(FY5) || c2.match(FY3) || strip(intro || '').match(FY4);
   // A guided quarter can't have ended well before the release: a quarter named with a past year is a reported one
   const ry = releaseDate ? +releaseDate.slice(0, 4) : null, rm = releaseDate ? +releaseDate.slice(5, 7) : 0;
   const past = y => ry && y && (y < ry - 1 || (y === ry - 1 && rm >= 6));
@@ -128,6 +130,9 @@ export function extractOutlook(text, releaseDate) {
       if (OPENINGS.test(cl)) { opens.push({s: cl, ctx: intro.join(' ')}); continue; }
       if (METRICS.some(([, , re]) => re.test(cl.slice(0, 60)))) rows.push({s: cl, ctx: intro.join(' ')});
     } }
+  // The outlook heading nearest above a sentence ("Fourth Quarter 2026 Guidance"), for a sentence set against a quarter
+  const headAbove = x => { const at = zone.indexOf(x.slice(0, 50)); if (at < 0) return '';
+    return zone.slice(0, at).split('\n').reverse().map(l => l.replace(/[|•·\s]+/g, ' ').trim()).find(l => l.length > 5 && l.length < 90 && /\b(outlook|guidance)\b/i.test(l) && !/[.;,:]$/.test(l)) || ''; };
   const items = [];
   // Table rows first: they carry their period in the heading above them
   const cands = [...rows, ...ss.map(s => ({s, ctx: ''}))];
@@ -140,7 +145,7 @@ export function extractOutlook(text, releaseDate) {
       let m = null, at = 1e9; for (const x of METRICS) { const k = p.slice(0, 60).search(x[2]); if (k >= 0 && k < at) { m = x; at = k; } } if (!m) continue;
       // "Net income per share of $1.37 to $1.42" is a per-share figure, not net income in dollars
       if (m[0] === 'netIncome' && /per\s+(diluted\s+)?share/i.test(p.slice(0, 90))) m = ['eps', 'Net income per share'];
-      const per = periodOf(p, s + ' ' + ctx + ' ' + zone.slice(0, 400), releaseDate, ctx);
+      const per = periodOf(p, s + ' ' + ctx + ' ' + zone.slice(0, 400), releaseDate, ctx, headAbove(s));
       const fwd = ctx || s;
       const r = m[0] === 'comps' ? null : p.match(RANGE);
       if (r) {
