@@ -35,13 +35,14 @@ for (const [name, viewport, dpr, mobile] of sizes) {
       const clip = {x: 0, y: Math.max(0, b.y - 70), width: viewport.width, height: Math.min(b.height + 130, viewport.height - Math.max(0, b.y - 70))};
       await page.screenshot({path: `shots/${s}-${name}-hover.png`, clip});
       console.log(`IMG ${s}-${name}-hover ${(await page.screenshot({type: 'jpeg', quality: 50, scale: 'css', clip})).toString('base64')}`); }
-    const hit = await page.$('#trend .hit:last-of-type');
-    if (hit) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
+    // locators, not element handles: a late price or data update redraws the section, and a locator finds it again
+    const hit = page.locator('#trend .hit').last();
+    if (await hit.count()) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
       await page.screenshot({path: `shots/${s}-${name}-trend.png`}); } catch (e) { errs.push('trend hover ' + e.message.split('\n')[0]); }
     // the header multiples on each basis (desktop only): fiscal, then calendar where the switch shows
     if (!mobile) try {
       for (const b of ['fy', 'cy']) {
-        const btn = await page.$(`#hm button[data-hb="${b}"]`); if (btn) { await btn.click(); await page.waitForTimeout(400); } else if (b === 'cy') break;
+        const btn = page.locator(`#hm button[data-hb="${b}"]`); if (await btn.count()) { await btn.first().click({timeout: 5000}); await page.waitForTimeout(400); } else if (b === 'cy') break;
         const hm = await page.$('#hm'); if (hm) { await hm.scrollIntoViewIfNeeded().catch(() => {}); console.log(`IMG ${s}-${name}-hm-${b} ${(await hm.screenshot({type: 'jpeg', quality: 60, scale: 'css'})).toString('base64')}`); }
       }
     } catch (e) { errs.push('hm ' + e.message.split('\n')[0]); }
