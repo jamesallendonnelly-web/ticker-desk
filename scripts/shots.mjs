@@ -1,0 +1,46 @@
+// Screenshots of company pages at phone and desktop widths, for checking layout changes.
+// Runs in GitHub Actions (ticker-desk-shots.yml) through Access with the jobs' service token.
+// Usage: node scripts/shots.mjs AMZN,COF  → shots/<SYM>-phone.png, shots/<SYM>-desk.png
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const site = process.env.TD_SITE || 'https://td-a36557b4.pages.dev';
+const host = new URL(site).host;
+const syms = (process.argv[2] || 'AMZN,COF').split(',').map(s => s.trim()).filter(Boolean);
+const ah = process.env.TD_ACCESS_ID ? {'cf-access-client-id': process.env.TD_ACCESS_ID, 'cf-access-client-secret': process.env.TD_ACCESS_SECRET} : {};
+fs.mkdirSync('shots', {recursive: true});
+const browser = await chromium.launch();
+const sizes = [['phone', {width: 390, height: 844}, 2, true], ['desk', {width: 1440, height: 900}, 1, false]];
+for (const [name, viewport, dpr, mobile] of sizes) {
+  const ctx = await browser.newContext({viewport, deviceScaleFactor: dpr, isMobile: mobile, hasTouch: mobile});
+  // the service token goes to this site only
+  await ctx.route('**/*', r => new URL(r.request().url()).host === host ? r.continue({headers: {...r.request().headers(), ...ah}}) : r.continue());
+  const page = await ctx.newPage();
+  const errs = []; page.on('pageerror', e => errs.push(e.message));
+  for (const s of syms) {
+    await page.goto(`${site}/#/t/${encodeURIComponent(s)}`, {waitUntil: 'domcontentloaded', timeout: 90000}).catch(e => errs.push('goto ' + e.message));
+    await page.waitForSelector('#cs, #snap', {timeout: 60000}).catch(() => errs.push(`${s}: no page`));
+    await page.waitForTimeout(6000);
+    // the top of the Overview tab: price, capital structure (up to Guidance)
+    const h = await page.evaluate(() => { const v = document.querySelector('#guide, #val'); return v ? Math.ceil(v.getBoundingClientRect().top + scrollY) : 2400; });
+    await page.screenshot({path: `shots/${s}-${name}.png`, clip: {x: 0, y: 0, width: viewport.width, height: Math.min(h, 4000)}, fullPage: true});
+    // a small copy in the log too, since artifacts can't always be downloaded where the pictures are checked
+    const jpg = await page.screenshot({type: 'jpeg', quality: 45, scale: 'css', clip: {x: 0, y: 0, width: viewport.width, height: Math.min(h, 4000)}, fullPage: true});
+    console.log(`IMG ${s}-${name} ${jpg.toString('base64')}`);
+    // hover the price chart and the first trend chart, to check the readouts
+    // (a viewport shot, not full page: a full-page shot resizes the window, and the chart redraws on resize)
+    const svg = await page.$('#chart svg');
+    if (svg) await svg.scrollIntoViewIfNeeded().catch(() => {});
+    const b = svg && await svg.boundingBox();
+    if (b) { await page.mouse.move(b.x + b.width * 0.6, b.y + b.height / 2); await page.waitForTimeout(400);
+      const clip = {x: 0, y: Math.max(0, b.y - 70), width: viewport.width, height: Math.min(b.height + 130, viewport.height - Math.max(0, b.y - 70))};
+      await page.screenshot({path: `shots/${s}-${name}-hover.png`, clip});
+      console.log(`IMG ${s}-${name}-hover ${(await page.screenshot({type: 'jpeg', quality: 50, scale: 'css', clip})).toString('base64')}`); }
+    const hit = await page.$('#trend .hit:last-of-type');
+    if (hit) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
+      await page.screenshot({path: `shots/${s}-${name}-trend.png`}); } catch (e) { errs.push('trend hover ' + e.message.split('\n')[0]); }
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+    console.log(`${s} ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;
+  }
+  await ctx.close();
+}
+await browser.close();

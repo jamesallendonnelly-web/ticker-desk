@@ -1,0 +1,39 @@
+{
+ "CVNA": {
+  "asOf": "2026-12-01",
+  "build": {
+   "kpi": "Retail units",
+   "label": "Retail units"
+  },
+  "adjKpi": "Adj. EBITDA",
+  "adjEbitdaAdds": [
+   "da",
+   "sbc"
+  ],
+  "policy": {
+   "refinance": true
+  },
+  "targets": [
+   {
+    "metric": "adjEbitda",
+    "fy": 2026,
+    "v": 2925000000,
+    "s": "G",
+    "note": "upper half of the $2.7-3.0B range; Carvana guided to the higher end on Oct 28, 2026"
+   },
+   {
+    "metric": "adjEbitda",
+    "fy": 2028,
+    "v": 4600000000,
+    "s": "Y",
+    "note": "implied by your FY28E EV/Adj. EBITDA of 17.5x on $80.5B EV"
+   }
+  ],
+  "notes": [
+   "Revenue builds from retail units times revenue per retail unit (wholesale and other revenue ride along in the per-unit figure).",
+   "Adjusted EBITDA is EBIT plus stock comp, plus the other add-backs (D&A included, since the quarterly filings here don't break it out) at their trailing share of revenue, calibrated to Carvana's reported figure.",
+   "Your FY28E adjusted EBITDA sets the 2028 margin; unit growth is Claude's, fading from the latest year-over-year rate, so if you expect slower units, margins would have to rise to reach $4.6B.",
+   "Debt is refinanced as it matures, as Carvana has done with its notes."
+  ]
+ }
+}

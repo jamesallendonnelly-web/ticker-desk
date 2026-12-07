@@ -1,0 +1,18 @@
+# Prints live SEC data shapes for parser checks (read-only). Runs when scripts/probe.mjs changes.
+name: Ticker Desk probe
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/probe.mjs', '.github/workflows/ticker-desk-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        run: node scripts/public-guard.mjs
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: node scripts/probe.mjs
+        env:
+          SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com

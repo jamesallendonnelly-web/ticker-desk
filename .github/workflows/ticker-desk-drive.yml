@@ -1,0 +1,77 @@
+# Ticker Desk's Drive check: lists the Stock Research folder with a read-only Google service account and
+# records in research/research.json which companies have documents newer than their summary, and any
+# company folder with no summary yet (scripts/drive-refresh.mjs). It reads names, links and dates only.
+# If that changes the file, it commits it here and starts the deploy, so the site shows it (still locked).
+# Sign-in is keyless (Workload Identity Federation): GitHub's own token for this run is traded for a
+# short, read-only Drive token for the service account. No key is stored anywhere. The provider and
+# service account below aren't secrets (neither is a credential); repo variables GCP_WIF_PROVIDER and
+# GCP_DRIVE_SA override them if set. Google only accepts tokens from this repository's main branch,
+# pinned by repository ID (the provider's attribute condition).
+# Runs weekdays on the schedule below, by hand, and once when this file changes.
+name: Ticker Desk Drive check
+on:
+  schedule:
+    - cron: "13 11 * * 1-5"   # weekdays, about 6 AM Eastern (7 AM in summer time)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/ticker-desk-drive.yml]
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+concurrency: { group: ticker-desk-drive, cancel-in-progress: false }
+env:
+  WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER || 'projects/368915755633/locations/global/workloadIdentityPools/github/providers/ticker-desk' }}
+  DRIVE_SA: ${{ vars.GCP_DRIVE_SA || 'chuck-723@ticker-desk-516315.iam.gserviceaccount.com' }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Skip until Google sign-in is set up
+        id: key
+        env: { P: "${{ env.WIF_PROVIDER }}", S: "${{ env.DRIVE_SA }}" }
+        run: |
+          if [ -z "$P" ] || [ -z "$S" ]; then echo "::notice::GCP_WIF_PROVIDER and GCP_DRIVE_SA aren't saved yet, so there's nothing to do."; echo "on=0" >> "$GITHUB_OUTPUT"
+          else echo "on=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.key.outputs.on == '1'
+        uses: actions/checkout@v5
+        with: { ref: main }
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        if: steps.key.outputs.on == '1'
+        run: node scripts/public-guard.mjs
+      - if: steps.key.outputs.on == '1'
+        uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Sign in to Google without a key (read-only Drive)
+        if: steps.key.outputs.on == '1'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DRIVE_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          access_token_lifetime: 900s
+          create_credentials_file: false
+      - name: Read the Stock Research folder (read-only)
+        if: steps.key.outputs.on == '1'
+        id: read
+        env: { GDRIVE_TOKEN: "${{ steps.auth.outputs.access_token }}" }
+        run: |
+          set -o pipefail
+          node scripts/drive-refresh.mjs | tee drive.log
+          echo "result=$(tail -1 drive.log)" >> "$GITHUB_OUTPUT"
+      - name: Test, commit and deploy if anything changed
+        if: steps.key.outputs.on == '1' && steps.read.outputs.result == 'changed'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          npm test
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/research.json
+          git commit -m "Drive check: newer documents and new company folders"
+          git push origin HEAD:main
+          # A push made with this token doesn't start workflows, so start the deploy directly
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/ticker-desk.yml/dispatches" -f ref=main

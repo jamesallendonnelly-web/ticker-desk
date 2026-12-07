@@ -1,0 +1,177 @@
+{
+ "COF": {
+  "source": "Capital One Q3 2026 financial supplement (8-K Exhibit 99.2), Table 8 and Table 15",
+  "asOf": "2026-10-20",
+  "units": "USD millions",
+  "quarters": [
+   {
+    "end": "2025-09-30",
+    "label": "3Q25",
+    "amort": 603,
+    "amortExp": 498,
+    "integration": {
+     "Discover": 348
+    },
+    "legal": 0,
+    "fdic": 0,
+    "gain": 0,
+    "gainAT": 0,
+    "taxImpact": 236,
+    "adjNI": 3801,
+    "adjEps": 5.95,
+    "nco": 3473,
+    "marketing": 1403
+   },
+   {
+    "end": "2025-12-31",
+    "label": "4Q25",
+    "amort": 546,
+    "amortExp": 509,
+    "integration": {
+     "Discover": 352
+    },
+    "legal": 117,
+    "fdic": -29,
+    "gain": -483,
+    "gainAT": -380,
+    "taxImpact": 124,
+    "adjNI": 2436,
+    "adjEps": 3.86,
+    "nco": 3833,
+    "marketing": 1934
+   },
+   {
+    "end": "2026-03-31",
+    "label": "1Q26",
+    "amort": 477,
+    "amortExp": 478,
+    "integration": {
+     "Discover": 415
+    },
+    "legal": 0,
+    "fdic": 0,
+    "gain": 0,
+    "gainAT": 0,
+    "taxImpact": 221,
+    "adjNI": 2752,
+    "adjEps": 4.42,
+    "nco": 3847,
+    "marketing": 1497
+   },
+   {
+    "end": "2026-06-30",
+    "label": "2Q26",
+    "amort": 494,
+    "amortExp": 518,
+    "integration": {
+     "Discover": 298,
+     "Brex": 96
+    },
+    "legal": 0,
+    "fdic": 0,
+    "gain": 0,
+    "gainAT": 0,
+    "taxImpact": 219,
+    "adjNI": 3604,
+    "adjEps": 5.81,
+    "nco": 3642,
+    "marketing": 1661
+   },
+   {
+    "end": "2026-09-30",
+    "label": "3Q26",
+    "amort": 483,
+    "amortExp": 519,
+    "integration": {
+     "Discover": 338,
+     "Brex": 47
+    },
+    "legal": 0,
+    "fdic": 0,
+    "gain": 0,
+    "gainAT": 0,
+    "taxImpact": 214,
+    "adjNI": 4076,
+    "adjEps": 6.69,
+    "nco": 3121,
+    "marketing": 1594
+   }
+  ],
+  "gainLabel": "Gain on the home loan portfolio sale (4Q25, in discontinued operations)",
+  "cet1": {
+   "end": "2026-09-30",
+   "v": 0.138
+  },
+  "ntm": {
+   "amort": {
+    "how": "latest",
+    "note": "held at the latest quarter's rate; Capital One gives no forecast"
+   },
+   "integration": {
+    "q": [
+     385,
+     193,
+     193,
+     193
+    ],
+    "note": "Claude: the latest quarter's rate for one more quarter, then half that; Capital One gives no forecast"
+   }
+  },
+  "commentary": [
+   "Remaining Discover synergies and the lost interchange from the Visa/Mastercard settlement are roughly offsetting (Q3 2026 call).",
+   "About $1.8B of the $2.7B Discover synergy target is achieved on an annualized basis (Q3 2026 call).",
+   "Marketing is heavier in 2027, and Q4 marketing is seasonally higher (Q3 2026 call).",
+   "Discover's structural effects on the margin have largely run their course, and the balance sheet is roughly neutral to rates (Q3 2026 call).",
+   "Capital One gives no numeric EPS, margin, credit or buyback guidance."
+  ]
+ },
+ "_betaNotes": {
+  "_about": "Claude's own summaries of what management said about betas on its calls; numbers are as management stated them.",
+  "COF": [
+   {
+    "call": "Q3 2026 earnings call",
+    "points": [
+     "The falling-rate cycle's beta says little, because the Discover acquisition changed the mix of deposits and loans.",
+     "The last rising-rate cycle is the better guide to the beta in the hiking cycle now starting.",
+     "The eventual beta will depend on product mix, the size and pace of Fed moves, and how competitors price."
+    ]
+   }
+  ],
+  "JPM": [
+   {
+    "call": "Q3 2026 earnings call",
+    "points": [
+     "Deposit betas have run below what JPMorgan models, so it is somewhat more asset-sensitive than its earnings-at-risk figure shows.",
+     "The deposit base is barbelled: high-beta wholesale, CD and premium deposits on one side, a large low-beta operating base on the other.",
+     "In this hiking cycle the open question is how much money moves out of checking and savings into CDs and other higher-rate products; it doesn't expect big changes from small moves in rates."
+    ]
+   },
+   {
+    "call": "Q1 2026 earnings call",
+    "points": [
+     "The low-beta part of the deposit base had little room left to reprice down, since clients value the service bundle more than the rate."
+    ]
+   }
+  ],
+  "ALLY": [
+   {
+    "call": "Q3 2026 earnings call",
+    "points": [
+     "Ally had guided to a 60% to 70% deposit beta for the cutting cycle and says it achieved about 70%."
+    ]
+   },
+   {
+    "call": "Q1 2026 earnings call",
+    "points": [
+     "Liquid savings rate cuts took the cumulative deposit beta to 57% in the quarter and 63% just after it."
+    ]
+   },
+   {
+    "call": "Q4 2025 earnings call",
+    "points": [
+     "New auto loans were pricing at about the expected 80% beta on originated yields, with the portfolio yield catching up more slowly."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "OBDC": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "dps": {
+    "2026": {
+     "v": 1.24,
+     "s": "G",
+     "note": "4 x the $0.31 base distribution, before supplementals"
+    }
+   }
+  },
+  "notes": [
+   "Blue Owl Capital Corp. pays supplemental distributions on top of its base when earnings run ahead; the model carries the base only."
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+# Screenshots of company pages at phone and desktop widths (read-only), for checking layout changes.
+name: Ticker Desk screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      tickers: { description: "Tickers, comma separated", default: "AMZN,COF" }
+  push:
+    branches: [main]
+    paths: ['scripts/shots.mjs', '.github/workflows/ticker-desk-shots.yml']
+permissions: { contents: read }
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        run: node scripts/public-guard.mjs
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: npm install --no-save playwright@1.55.1 && npx playwright install --with-deps chromium
+      - run: node scripts/shots.mjs "$TICKERS"
+        env:
+          TICKERS: ${{ inputs.tickers || 'AMZN,COF,V' }}
+          TD_ACCESS_ID: ${{ secrets.TD_ACCESS_ID }}
+          TD_ACCESS_SECRET: ${{ secrets.TD_ACCESS_SECRET }}
+      - uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots, retention-days: 3 }

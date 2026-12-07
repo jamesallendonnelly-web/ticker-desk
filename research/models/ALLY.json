@@ -1,0 +1,44 @@
+{
+ "ALLY": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "ncoRate": {
+    "2026": {
+     "v": 0.012,
+     "s": "G",
+     "note": "about 1.2% across the book, in line with Ally's charge-off outlook"
+    }
+   },
+   "nim": {
+    "2026": {
+     "v": 0.03625,
+     "s": "G",
+     "note": "middle of Ally's 3.60-3.65% net interest margin guide"
+    }
+   },
+   "gLoans": {
+    "2026": {
+     "v": 0.055,
+     "s": "G",
+     "note": "middle of Ally's raised 5-6% earning-asset growth guide"
+    }
+   },
+   "dps": {
+    "2026": {
+     "v": 1.25,
+     "s": "G",
+     "note": "three $0.30 quarterly dividends plus the $0.35 declared for Q4"
+    },
+    "2027": {
+     "v": 1.4,
+     "s": "G",
+     "note": "4 x the new $0.35 quarterly dividend"
+    }
+   }
+  },
+  "notes": [
+   "Ally's filings don't tag net interest income on its own, so the page takes total revenue less non-interest income.",
+   "Retail auto charge-offs drive most of the credit cost; the model holds the charge-off rate at the outlook after 2026."
+  ]
+ }
+}

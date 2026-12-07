@@ -1,0 +1,17 @@
+{
+ "CLPT": {
+  "asOf": "2026-12-01",
+  "targets": [
+   {
+    "metric": "revenue",
+    "fy": 2026,
+    "v": 49000000.0,
+    "s": "G",
+    "note": "middle of the $48-50M guide, cut for the third time in October"
+   }
+  ],
+  "notes": [
+   "ClearPoint reports restricted cash that doesn't fully reconcile in some years; the page shows that gap separately."
+  ]
+ }
+}

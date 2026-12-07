@@ -1,0 +1,25 @@
+{
+ "AXP": {
+  "asOf": "2026-12-01",
+  "targets": [
+   {
+    "metric": "revenue",
+    "fy": 2026,
+    "v": 79450000000.0,
+    "s": "G",
+    "note": "about 10% revenue growth guided for 2026"
+   },
+   {
+    "metric": "eps",
+    "fy": 2026,
+    "v": 18.45,
+    "s": "G",
+    "note": "middle of the $18.30-18.60 GAAP EPS guide"
+   }
+  ],
+  "notes": [
+   "American Express is modeled as a bank: card fees and discount revenue grow with spending, and net interest income comes from card loans.",
+   "The 2026 EPS guide sets the efficiency ratio; marketing and card member rewards sit inside non-interest expense."
+  ]
+ }
+}

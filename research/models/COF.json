@@ -1,0 +1,39 @@
+{
+ "COF": {
+  "asOf": "2026-12-01",
+  "targets": [
+   {
+    "metric": "eps",
+    "fy": 2026,
+    "v": 17.11,
+    "s": "Y",
+    "note": "your FY26 EPS"
+   },
+   {
+    "metric": "eps",
+    "fy": 2027,
+    "v": 18.38,
+    "s": "Y",
+    "note": "your FY27 EPS"
+   },
+   {
+    "metric": "eps",
+    "fy": 2028,
+    "v": 22.58,
+    "s": "Y",
+    "note": "your FY28 EPS"
+   },
+   {
+    "metric": "eps",
+    "fy": 2029,
+    "v": 26.61,
+    "s": "Y",
+    "note": "your FY29 EPS"
+   }
+  ],
+  "notes": [
+   "Your EPS path sets the efficiency ratio each year; loan growth, margin and credit costs are Claude's, from the latest quarters.",
+   "Capital One now includes Discover, so year-over-year growth in 2025 and 2026 is inflated by the deal; the model starts from the combined run rate."
+  ]
+ }
+}

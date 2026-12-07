@@ -1,0 +1,22 @@
+{
+ "EVC": {
+  "asOf": "2026-12-01",
+  "adjKpi": "Adjusted EBITDA",
+  "adjEbitdaAdds": [
+   "da",
+   "sbc"
+  ],
+  "targets": [
+   {
+    "metric": "adjEbitda",
+    "fy": 2027,
+    "v": 129600000.0,
+    "s": "Y",
+    "note": "your run rate: first-half adjusted EBITDA times two"
+   }
+  ],
+  "notes": [
+   "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Entravision's reported figure."
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "MIAX": {
+  "asOf": "2026-12-01",
+  "adjKpi": "Adjusted EBITDA",
+  "adjEbitdaAdds": [
+   "da",
+   "sbc"
+  ],
+  "targets": [
+   {
+    "metric": "adjEbitda",
+    "fy": 2027,
+    "v": 277000000.0,
+    "s": "Y",
+    "note": "your FY27 adjusted EBITDA estimate"
+   }
+  ],
+  "notes": [
+   "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to MIAX's reported figure.",
+   "MIAX reports a restricted-cash amount that its own cash flow statement doesn't fully reconcile in some years; the page shows that gap separately rather than hiding it."
+  ]
+ }
+}

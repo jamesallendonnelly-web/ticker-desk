@@ -1,0 +1,26 @@
+{
+ "TSLX": {
+  "asOf": "2026-12-01",
+  "targets": [
+   {
+    "metric": "nii",
+    "fy": 2026,
+    "v": 161800000.0,
+    "s": "G",
+    "note": "the 10-10.5% NII return-on-equity guide applied to average equity"
+   }
+  ],
+  "drivers": {
+   "dps": {
+    "2026": {
+     "v": 1.68,
+     "s": "G",
+     "note": "4 x the $0.42 base distribution, before supplementals"
+    }
+   }
+  },
+  "notes": [
+   "Sixth Street pays supplementals tied to earnings above the base; the model carries the base only."
+  ]
+ }
+}

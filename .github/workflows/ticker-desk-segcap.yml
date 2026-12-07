@@ -1,0 +1,29 @@
+# Saves the SEC files behind the Segments section for a few companies (read-only), on the seg-capture branch.
+name: Ticker Desk segment capture
+on:
+  workflow_dispatch:
+    inputs:
+      tickers: { description: "Tickers, comma separated", default: "" }
+  push:
+    branches: [seg-dev]
+permissions: { contents: write }
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        run: node scripts/public-guard.mjs
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: node scripts/segcap.mjs "$RUNNER_TEMP/cap" "${{ inputs.tickers }}"
+        env:
+          SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com
+      - name: Keep the capture on the seg-capture branch (gzipped)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd "$RUNNER_TEMP/cap" && find . -type f -exec gzip -9 {} +
+          git init -q && git checkout -q -b seg-capture && git add -A
+          git -c user.name="Ticker Desk capture" -c user.email=noreply@anthropic.com commit -qm "Segment capture"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" seg-capture

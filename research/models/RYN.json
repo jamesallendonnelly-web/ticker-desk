@@ -1,0 +1,18 @@
+{
+ "RYN": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "dps": {
+    "2026": {
+     "v": 1.04,
+     "s": "G",
+     "note": "4 x the $0.26 quarterly dividend"
+    }
+   }
+  },
+  "notes": [
+   "Rayonier is a timber REIT, so FFO (net income plus depletion and depreciation) is the earnings figure that matters; the page shows it next to EPS.",
+   "Land sales are lumpy and sit inside revenue."
+  ]
+ }
+}

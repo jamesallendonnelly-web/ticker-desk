@@ -1,0 +1,22 @@
+{
+ "BXSL": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "dps": {
+    "2027": {
+     "v": 2.4,
+     "s": "G",
+     "note": "4 x the $0.60 quarterly distribution in force"
+    },
+    "2026": {
+     "v": 3.08,
+     "s": "G",
+     "note": "4 x $0.77, the rate paid through Q4 2026"
+    }
+   }
+  },
+  "notes": [
+   "Almost all of the portfolio is first-lien senior secured, so realized losses have been small; the gains rate stays near zero."
+  ]
+ }
+}

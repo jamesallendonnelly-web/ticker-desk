@@ -1,0 +1,56 @@
+// A company that moves its top line to a tag of its own (NRP) keeps a revenue line: the total is read
+// from the filings' own tables, and the switch-over falls on a fiscal year start. Synthetic facts only.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCompanyFacts, revenueGap, revenueFromFilings, withFilingRevenue} from '../public/js/sec.js';
+
+const qEnd = {1: '03-31', 2: '06-30', 3: '09-30', 4: '12-31'};
+const Q = (y, q, val, acc, form = '10-Q') => ({start: `${y}-${String(q * 3 - 2).padStart(2, '0')}-01`, end: `${y}-${qEnd[q]}`, val, form, fy: y, fp: 'Q' + q, filed: `${y}-11-01`, accn: acc});
+const YTD = (y, q, val, acc) => ({start: `${y}-01-01`, end: `${y}-${qEnd[q]}`, val, form: q === 4 ? '10-K' : '10-Q', fy: y, fp: q === 4 ? 'FY' : 'Q' + q, filed: `${y}-11-01`, accn: acc});
+const std = [], op = [], assets = [];
+for (const y of [2023, 2024, 2025, 2026]) for (const q of [1, 2, 3, 4]) {
+  if (y === 2026 && q === 4) break;
+  const acc = `a${y}q${q}`;
+  if (y < 2025 || (y === 2025 && q === 1)) { std.push(Q(y, q, 50e6, acc)); if (q > 1) std.push(YTD(y, q, 50e6 * q, acc)); }
+  op.push(Q(y, q, 20e6, acc)); if (q > 1) op.push(YTD(y, q, 20e6 * q, acc));
+  assets.push({end: `${y}-${qEnd[q]}`, val: 700e6, form: q === 4 ? '10-K' : '10-Q', fy: y, fp: q === 4 ? 'FY' : 'Q' + q, filed: `${y}-11-01`, accn: acc});
+}
+const facts = {'us-gaap': {RevenueFromContractWithCustomerExcludingAssessedTax: {units: {USD: std}}, OperatingIncomeLoss: {units: {USD: op}}, Assets: {units: {USD: assets}}}};
+// Filings newest first, as SEC's submissions list has them
+const recent = {form: [], accessionNumber: [], primaryDocument: [], filingDate: [], reportDate: []};
+const ix = {};
+for (const [y, q] of [[2026, 3], [2026, 2], [2026, 1], [2025, 4], [2025, 3], [2025, 2], [2025, 1], [2024, 4]]) {
+  const acc = `a${y}q${q}`, form = q === 4 ? '10-K' : '10-Q';
+  recent.form.push(form); recent.accessionNumber.push(acc); recent.primaryDocument.push('x.htm'); recent.filingDate.push(`${y}-11-01`); recent.reportDate.push(`${y}-${qEnd[q]}`);
+  const own = (s, e, v) => ({n: 'RevenueNetIncludingGainLossOnDispositionOfAssets', ns: 'nrp', v, s, e, i: false, d: {}});
+  const f = [];
+  for (const yy of [y, y - 1]) {
+    if (q === 4) f.push(own(`${yy}-01-01`, `${yy}-12-31`, 240e6));
+    else { f.push(own(`${yy}-${String(q * 3 - 2).padStart(2, '0')}-01`, `${yy}-${qEnd[q]}`, 60e6)); if (q > 1) f.push(own(`${yy}-01-01`, `${yy}-${qEnd[q]}`, 60e6 * q)); }
+  }
+  // the standard tag only for a segment (dimensioned) and, before the gap, as a smaller undimensioned subtotal
+  f.push({n: 'Revenues', ns: 'us-gaap', v: 45e6, s: `${y}-07-01`, e: `${y}-09-30`, i: false, d: {StatementBusinessSegmentsAxis: 'X'}});
+  if (y === 2025 && q === 1) f.push({n: 'RevenueFromContractWithCustomerExcludingAssessedTax', ns: 'us-gaap', v: 50e6, s: '2025-01-01', e: '2025-03-31', i: false, d: {}});
+  ix[acc] = {facts: f};
+}
+
+test('revenue read from the filings where companyfacts stops, switching over at a fiscal year start', () => {
+  const gap = revenueGap(facts, recent);
+  assert.deepEqual(gap.map(g => g.acc), ['a2026q3', 'a2026q2', 'a2026q1', 'a2025q4', 'a2025q3', 'a2025q2', 'a2025q1']);
+  const r = revenueFromFilings(facts, gap.map(g => ({...g, ix: ix[g.acc]})));
+  assert.deepEqual(r.tags, ['nrp:RevenueNetIncludingGainLossOnDispositionOfAssets']);
+  assert.equal(r.cutoff, '2024-01-01');
+  const stm = parseCompanyFacts(withFilingRevenue(facts, r, 'USD'));
+  const rev = stm.data.revenue, v = k => rev[k]?.v ?? rev[k];
+  assert.equal(v('FY2023'), 200e6);           // before the switch: the standard tag
+  assert.equal(v('FY2024'), 240e6);           // the whole year on the filings' total
+  assert.equal(v('Q1-2024'), 60e6);
+  assert.equal(v('FY2025'), 240e6);
+  assert.equal(v('Q4-2025'), 60e6);           // full year less nine months, both on the same total
+  assert.equal(v('Q3-2026'), 60e6);
+});
+
+test('no gap, nothing read', () => {
+  const full = {'us-gaap': {...facts['us-gaap'], RevenueFromContractWithCustomerExcludingAssessedTax: {units: {USD: [...std, Q(2026, 3, 50e6, 'a2026q3')]}}}};
+  assert.deepEqual(revenueGap(full, recent), []);
+});

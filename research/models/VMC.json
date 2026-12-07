@@ -1,0 +1,30 @@
+{
+ "VMC": {
+  "asOf": "2026-12-01",
+  "adjKpi": "Adjusted EBITDA",
+  "adjEbitdaAdds": [
+   "da"
+  ],
+  "targets": [
+   {
+    "metric": "adjEbitda",
+    "fy": 2026,
+    "v": 2400000000.0,
+    "s": "G",
+    "note": "middle of the 2026 adjusted EBITDA guide"
+   }
+  ],
+  "drivers": {
+   "dps": {
+    "2026": {
+     "v": 2.08,
+     "s": "G",
+     "note": "4 x the $0.52 quarterly dividend"
+    }
+   }
+  },
+  "notes": [
+   "Vulcan's cash gross profit per ton is the unit measure management steers by; the model works at the EBITDA level."
+  ]
+ }
+}

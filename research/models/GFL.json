@@ -1,0 +1,9 @@
+{"GFL": {
+  "asOf": "2026-12-01",
+  "notes": [
+    "GFL files annual IFRS statements only (40-F), so the model runs on full years; the quarters split each year evenly by days.",
+    "Operating profit is revenue less cost of sales and SG&A, as GFL presents it; finance costs, FX and disposal gains stay below that line.",
+    "FY2025 net income is mostly the gain on selling Environmental Services, so the dividend and payout use continuing earnings.",
+    "Growth is organic only: your notes show acquisitions drive much of GFL's growth, and the model adds no deals."
+  ]
+}}

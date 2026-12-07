@@ -1,0 +1,156 @@
+# Ticker Desk: tests, then deploys public/ + functions/ to its own Cloudflare Pages project.
+# Lives on its own branch, so Market Monitor's workflow and site are untouched.
+# Reuses the repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: Ticker Desk
+
+on:
+  push:
+    branches: [main, 'td-*']   # td-* branches deploy a preview (<branch>.td-a36557b4.pages.dev); the live site is untouched
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"         # daily: redeploy so the SEC ticker list and the earnings-call figures stay current
+
+concurrency: { group: 'ticker-desk-${{ github.ref_name }}', cancel-in-progress: true }   # a preview never cancels a live deploy
+permissions: { contents: read, issues: write }
+
+env:
+  PROJECT: td-a36557b4            # becomes https://td-a36557b4.pages.dev
+  SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com   # SEC asks for a contact
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  # Sign-in (Cloudflare Access): the team name and application tag are not secret; the service token is,
+  # and lets these checks through Access to the site's data APIs (never to your research)
+  # Team td-a36557b4-pages (the sign-in page is td-a36557b4-pages.cloudflareaccess.com); the tag is the
+  # "Ticker Desk" Access application's audience. Repo variables of the same names override these.
+  ACCESS_TEAM: ${{ vars.TD_ACCESS_TEAM || 'td-a36557b4-pages' }}
+  ACCESS_AUD: ${{ vars.TD_ACCESS_AUD || 'd055d42d0a26d976c15a3dd77b1054a0dd49987d3849e318ee462bbefb4519fb' }}
+  TD_ACCESS_ID: ${{ secrets.TD_ACCESS_ID }}
+  TD_ACCESS_SECRET: ${{ secrets.TD_ACCESS_SECRET }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        run: node scripts/public-guard.mjs
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Offline tests
+        run: npm test
+      - name: Install wrangler
+        run: npm install -g wrangler@3 && wrangler --version
+      - name: Save SEC's ticker list with the site
+        continue-on-error: true
+        run: |
+          code=$(curl -s --compressed -o public/tickers.json -w '%{http_code}' -H "User-Agent: $SEC_UA" https://www.sec.gov/files/company_tickers_exchange.json)
+          echo "SEC ticker list -> $code ($(wc -c < public/tickers.json) bytes)"
+          if [ "$code" != 200 ] || ! jq -e '.data | length > 1000' public/tickers.json >/dev/null; then rm -f public/tickers.json; echo "::warning::Couldn't save SEC's ticker list ($code)."; fi
+      - name: Read guidance and KPIs said on earnings calls (numbers only; the transcripts stay off the site)
+        continue-on-error: true
+        run: |
+          # calls.json (numbers, periods and labels; no call text) is built from the private transcripts by their own
+          # workflow and pushed to this repo's calls branch; the transcripts themselves never come here
+          git fetch -q --depth=1 origin calls:refs/remotes/origin/calls
+          git show origin/calls:calls.json > "$RUNNER_TEMP/calls.json" && mv "$RUNNER_TEMP/calls.json" public/data/calls.json
+          if ! node scripts/public-guard.mjs public/data; then rm -f public/data/calls.json; exit 1; fi
+      - name: Save the NAIC's insurance market share tables with the site
+        continue-on-error: true
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+          node scripts/naic.mjs public/data/naic.json
+      - name: Save the Fed's H.8 bank loan and deposit totals with the site
+        continue-on-error: true
+        run: node scripts/h8.mjs public/data/h8.csv
+      - name: Save the fed funds rate and the Fed's projections (deposit and loan betas) with the site
+        continue-on-error: true
+        run: node scripts/rates.mjs public/data/rates.json
+      - name: Save commodity prices (coal, timber, lumber futures, aggregates) with the site
+        continue-on-error: true
+        run: node scripts/commodities.mjs public/data/commodities.json
+      - name: Create the Pages project (first run only)
+        continue-on-error: true    # fails harmlessly once the project exists
+        run: wrangler pages project create "$PROJECT" --production-branch=main
+      - name: Saved-companies store (Workers KV namespace td-store, made once in the Cloudflare account)
+        id: kv
+        run: echo "id=3366ffb339624f2c9169ae69dc2ad96e" >> "$GITHUB_OUTPUT"
+      - name: Company pages built ahead of time (co-pages branch, made by ticker-desk-build.yml)
+        continue-on-error: true
+        run: |
+          mkdir -p public/data/co
+          if git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages 2>/dev/null; then
+            git archive origin/co-pages | tar -x -C public/data/co
+          fi
+          echo "company pages: $(ls public/data/co | grep -c '\.json$' || true)"
+      - name: Write the Pages config
+        env:
+          KV_ID: ${{ steps.kv.outputs.id }}
+        run: |
+          {
+            echo "name = \"$PROJECT\""
+            echo 'pages_build_output_dir = "public"'
+            echo 'compatibility_date = "2024-09-23"'
+            echo '[vars]'
+            echo "SEC_UA = \"$SEC_UA\""
+            if [ -n "$ACCESS_TEAM" ]; then echo "ACCESS_TEAM = \"$ACCESS_TEAM\""; echo "ACCESS_AUD = \"$ACCESS_AUD\""; fi
+            if [ -n "$KV_ID" ]; then echo '[[kv_namespaces]]'; echo 'binding = "TD"'; echo "id = \"$KV_ID\""; fi
+          } > wrangler.toml
+          cat wrangler.toml
+      - name: Deploy to Cloudflare Pages
+        run: |
+          if ! wrangler pages deploy --project-name="$PROJECT" --branch="${{ github.ref_name }}" --commit-dirty=true; then
+            echo "::warning::Deploy with the KV store failed; deploying without it (edge cache only)."
+            sed -i '/kv_namespaces/,$d' wrangler.toml
+            wrangler pages deploy --project-name="$PROJECT" --branch="${{ github.ref_name }}" --commit-dirty=true
+          fi
+      - name: Smoke test the live site
+        if: ${{ !startsWith(github.ref_name, 'td-') }}
+        run: |
+          sleep 20
+          B="https://${PROJECT}.pages.dev"
+          AH=(); if [ -n "$TD_ACCESS_ID" ]; then AH=(-H "CF-Access-Client-Id: $TD_ACCESS_ID" -H "CF-Access-Client-Secret: $TD_ACCESS_SECRET"); fi
+          curl() { command curl "${AH[@]}" "$@"; }
+          check() { code=$(curl -s -D /tmp/h -o /tmp/r -w '%{http_code}' "$B$1"); src=$(grep -i '^x-source:' /tmp/h | tr -d '\r' | cut -d' ' -f2-); st=$(grep -i '^x-store:' /tmp/h | tr -d '\r' | cut -d' ' -f2-);
+            echo "$1 -> $code source=$src store=$st $(head -c 100 /tmp/r | tr -d '\n')"; [ "$code" = 200 ] || FAIL=1; }
+          FAIL=0
+          check /
+          check /tickers.json
+          check "/api/sec?f=tickers"
+          check "/api/sec?f=facts&cik=0001690820"     # Carvana
+          check "/api/sec?f=subs&cik=0001690820"
+          check "/api/sec?f=idx&cik=1690820&acc=0001690820-26-000066"
+          check "/api/px?f=chart&s=CVNA"
+          check "/api/px?f=quote&s=CVNA"
+          check "/api/px?f=chart&s=WRBY"
+          check "/api/px?f=rf"
+          check "/api/fdic?f=banks"
+          check "/api/fdic?f=fin&certs=628"
+          check "/api/fdic?f=agg&date=20250630"
+          check "/api/fdic?f=h8"
+          check "/data/naic.json"
+          check "/data/h8.csv"
+          echo "rates.json -> $(command curl -s "${AH[@]}" -o /dev/null -w "%{http_code}" "$B/data/rates.json") (soft check)"
+          check "/data/commodities.json"
+          echo "JPMorgan proxy pay-versus-performance tags:"
+          curl -s "$B/api/sec?f=doc&cik=19617&acc=0000019617-26-000096&doc=jpm-20260402.htm" > /tmp/px.htm; wc -c < /tmp/px.htm
+          grep -o '<ix:nonFraction[^>]*\(PeoTotalCompAmt\|TotalShareholderRtnAmt\)[^>]*>[^<]\{0,40\}' /tmp/px.htm | head -4
+          c=$(grep -o '<ix:nonFraction[^>]*PeoTotalCompAmt[^>]*' /tmp/px.htm | head -1 | grep -o 'contextRef="[^"]*"' | cut -d'"' -f2); echo "context $c"
+          [ -n "$c" ] && grep -o "<xbrli:context id=\"$c\">.\{0,700\}" /tmp/px.htm | head -c 900; echo
+          echo "Every loan field FDIC has for JPMorgan's bank, latest quarter (straight from FDIC):"
+          curl -s "https://api.fdic.gov/banks/financials?filters=CERT:628&sort_by=REPDTE&sort_order=DESC&limit=1&format=json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s).data[0].data;console.log(Object.keys(r).length+" fields; "+Object.keys(r).filter(k=>/^(LN|NC|NT|P3|P9|LS)/.test(k)&&r[k]).map(k=>k+"="+r[k]).join(" "))}catch(e){console.log("unreadable",e.message,s.slice(0,200))}})'
+          echo "FDIC loan-type fields returned for JPMorgan's bank:"
+          curl -s "$B/api/fdic?f=fin&certs=628" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s).data[0].data;console.log(Object.keys(r).filter(k=>/^(LN|NCRE|NTRE|P3|P9|NA)/.test(k)).map(k=>k+"="+r[k]).join(" "))}catch(e){console.log("unreadable",e.message)}})'
+          echo "What each price source returned:"
+          curl -s "$B/api/px?f=chart&s=CVNA&debug=1" | head -c 900; echo
+          curl -s "$B/api/px?f=quote&s=CVNA&debug=1" | head -c 600; echo
+          curl -s "$B/api/px?f=rf&debug=1" | head -c 900; echo
+          echo "Second read (should come from the saved store):"
+          check "/api/sec?f=facts&cik=0001690820"
+          check "/api/px?f=chart&s=CVNA"
+          if [ "$FAIL" = 1 ]; then echo "::warning::Some data endpoints failed; see above."; fi
+      - name: Data checks (held-back figures and failed tie-outs, filed to the "Ticker Desk data checks" issue)
+        if: ${{ !startsWith(github.ref_name, 'td-') }}
+        continue-on-error: true
+        timeout-minutes: 30
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: node scripts/datacheck.mjs --issue

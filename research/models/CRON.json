@@ -1,0 +1,30 @@
+{
+ "CRON": {
+  "asOf": "2026-12-06",
+  "adjKpi": "Adjusted EBITDA",
+  "adjEbitdaAdds": [
+   "da",
+   "sbc"
+  ],
+  "targets": [
+   {
+    "metric": "revenue",
+    "fy": 2027,
+    "v": 282000000.0,
+    "s": "Y",
+    "note": "your FY27 revenue base case in the Dec 6 model summary (FY26E $235M)"
+   },
+   {
+    "metric": "adjEbitda",
+    "fy": 2027,
+    "v": 63000000.0,
+    "s": "Y",
+    "note": "your FY27 adjusted EBITDA base case in the Dec 6 model summary (bear $39M, bull $88M)"
+   }
+  ],
+  "notes": [
+   "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Cronos's reported figure.",
+   "Cronos holds a large net cash pile, so interest income on that cash is a real part of earnings; it moves with the cash balance in the model."
+  ]
+ }
+}

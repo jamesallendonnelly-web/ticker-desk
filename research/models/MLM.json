@@ -1,0 +1,34 @@
+{
+ "MLM": {
+  "asOf": "2026-12-01",
+  "adjKpi": "Adjusted EBITDA",
+  "adjEbitdaAdds": [
+   "da"
+  ],
+  "targets": [
+   {
+    "metric": "revenue",
+    "fy": 2026,
+    "v": 7800000000.0,
+    "s": "G",
+    "note": "middle of the 2026 revenue guide"
+   },
+   {
+    "metric": "adjEbitda",
+    "fy": 2026,
+    "v": 2475000000.0,
+    "s": "G",
+    "note": "middle of the 2026 adjusted EBITDA guide"
+   }
+  ],
+  "notes": [
+   "Aggregates pricing has grown faster than volumes for several years; the margin path reflects that.",
+   "The 2026 guide includes the Lhoist operations and the aggregates received in the Quikrete exchange, so part of that year's growth is acquired."
+  ],
+  "oneOffs": [
+   "acquisition.*integration",
+   "divestiture.*integration"
+  ],
+  "oneOffLabel": "acquisition, divestiture and integration costs"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "ticker": "MLM",
+  "verified": "2026-12-05",
+  "fixture": "tests/fixtures/sec-MLM.json.gz",
+  "units": "USD millions, except per-share (USD) and shares (millions)",
+  "tolerance": {"amount": 0.5, "perShare": 0.005, "shares": 0.05},
+  "notes": [
+    "Continuing operations: the 2025 10-K (filed Feb 2026) and the 2026 10-Qs move the cement and ready-mix business exchanged with QUIKRETE to discontinued operations, so 2023-2025 are on the restated basis.",
+    "LNA (Lhoist North America) closed Aug 21, 2026 for $12.9B ($7.0B cash, 10,953,543 shares); Q3 2026 includes about 40 days of it.",
+    "Q1 2015 diluted EPS $0.07 against $6.1M net income is the company's own figure (two-class method with dividends above earnings)."
+  ],
+  "sources": {
+    "K25": "10-K for FY2025, filed 2026-02-19",
+    "Q326": "10-Q for the quarter ended 2026-09-30, filed 2026-11-04"
+  },
+  "figures": {
+    "revenue":       {"FY2023": [5851, "K25"], "FY2024": [5662, "K25"], "FY2025": [6150, "K25"], "Q3-2025": [1846, "Q326"], "Q3-2026": [2369, "Q326"]},
+    "grossProfit":   {"FY2023": [1745, "K25"], "FY2024": [1636, "K25"], "FY2025": [1889, "K25"], "Q3-2025": [611, "Q326"], "Q3-2026": [651, "Q326"]},
+    "opIncome":      {"FY2023": [1333, "K25"], "FY2024": [2479, "K25"], "FY2025": [1437, "K25"], "Q3-2025": [505, "Q326"], "Q3-2026": [438, "Q326"]},
+    "netIncome":     {"FY2023": [1169, "K25"], "FY2024": [1995, "K25"], "FY2025": [1137, "K25"], "Q3-2025": [414, "Q326"], "Q3-2026": [256, "Q326"]},
+    "epsDiluted":    {"FY2023": [18.82, "K25"], "FY2024": [32.41, "K25"], "FY2025": [18.77, "K25"]},
+    "epsContDiluted":{"FY2023": [15.96, "K25"], "FY2024": [29.50, "K25"], "FY2025": [16.34, "K25"]},
+    "sharesDiluted": {"FY2023": [62.1, "K25"], "FY2024": [61.6, "K25"], "FY2025": [60.6, "K25"], "Q3-2026": [65.1, "Q326"]},
+    "cfo":           {"FY2023": [1528, "K25"], "FY2024": [1459, "K25"], "FY2025": [1785, "K25"]},
+    "capexPPE":      {"FY2023": [650, "K25"], "FY2024": [855, "K25"], "FY2025": [807, "K25"]},
+    "cash":          {"FY2025": [67, "K25"], "Q3-2026": [140, "Q326"]},
+    "assets":        {"FY2025": [18711, "K25"], "Q3-2026": [37085, "Q326"]},
+    "equity":        {"FY2025": [10032, "K25"], "Q3-2026": [17659, "Q326"]}
+  }
+}

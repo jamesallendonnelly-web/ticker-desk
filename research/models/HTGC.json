@@ -1,0 +1,29 @@
+{
+ "HTGC": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "dps": {
+    "2026": {
+     "v": 1.88,
+     "s": "G",
+     "note": "4 x ($0.40 base + $0.07 supplemental)"
+    },
+    "2027": {
+     "v": 1.6,
+     "s": "G",
+     "note": "base only, 4 x $0.40, once the 2026 supplemental programme ends"
+    }
+   },
+   "lev": {
+    "2027": {
+     "v": 1.075,
+     "s": "G",
+     "note": "middle of Hercules's target debt-to-equity range"
+    }
+   }
+  },
+  "notes": [
+   "Venture lending yields are high but loans repay early; prepayment fees show up in total investment income in lumpy quarters."
+  ]
+ }
+}

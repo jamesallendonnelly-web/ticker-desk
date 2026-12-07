@@ -1,0 +1,13 @@
+{"WRBY": {
+  "asOf": "2026-12-01",
+  "adjKpi": "Adj. EBITDA",
+  "adjEbitdaAdds": ["da", "sbc"],
+  "targets": [
+    {"metric": "revenue", "fy": 2026, "v": 971000000, "s": "G", "note": "midpoint of $966-976M guided Nov 5, 2026; your notes find the Q3-stage guide lands within 1% every year"},
+    {"metric": "adjEbitda", "fy": 2026, "v": 118000000, "s": "G", "note": "midpoint of $117-119M guided Nov 5, 2026; FY2025 came in below its final range"}
+  ],
+  "notes": [
+    "Adjusted EBITDA is EBIT plus D&A and stock comp, plus the other add-backs at FY2025's share of revenue, calibrated to the reported $95.2M.",
+    "Your notes put the US optical market at about $69.5B, so 2026E revenue is about 1.4% of it."
+  ]
+}}

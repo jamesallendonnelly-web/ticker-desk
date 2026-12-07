@@ -1,0 +1,17 @@
+{
+ "GBDC": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "dps": {
+    "2027": {
+     "v": 1.32,
+     "s": "G",
+     "note": "4 x the $0.33 quarterly distribution (fiscal year to September 2027)"
+    }
+   }
+  },
+  "notes": [
+   "Golub's fiscal year ends in September."
+  ]
+ }
+}

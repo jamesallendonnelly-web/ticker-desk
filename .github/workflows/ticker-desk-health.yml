@@ -1,0 +1,54 @@
+# Daily check that Ticker Desk's data sources still work. A failed run makes GitHub email the
+# person who started it. It runs daily on the schedule below (this is the default branch, so GitHub
+# runs it), by hand, and when a push changes the check.
+name: Ticker Desk health check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/health.mjs, scripts/kvusage.mjs, scripts/datacheck.mjs, scripts/calls.mjs, public/js/quality.js, .github/workflows/ticker-desk-health.yml]
+  schedule:
+    - cron: "37 11 * * *"
+concurrency: { group: ticker-desk-health, cancel-in-progress: false }
+permissions: { contents: read, issues: write }
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        run: node scripts/public-guard.mjs
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Open a few companies through the live API
+        env:
+          TD_ACCESS_ID: ${{ secrets.TD_ACCESS_ID }}
+          TD_ACCESS_SECRET: ${{ secrets.TD_ACCESS_SECRET }}
+        run: node scripts/health.mjs https://td-a36557b4.pages.dev
+      - name: Storage use against the free plan's daily allowance (counts only)
+        if: always()
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/kvusage.mjs 3
+      - name: Read the earnings-call figures, as the deploy does
+        if: always()
+        continue-on-error: true
+        env:
+          SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com
+        run: |
+          # calls.json (numbers, periods and labels; no call text) is built from the private transcripts by their own
+          # workflow and pushed to this repo's calls branch; the transcripts themselves never come here
+          git fetch -q --depth=1 origin calls:refs/remotes/origin/calls
+          git show origin/calls:calls.json > "$RUNNER_TEMP/calls.json" && mv "$RUNNER_TEMP/calls.json" public/data/calls.json
+          if ! node scripts/public-guard.mjs public/data; then rm -f public/data/calls.json; exit 1; fi
+      - name: Data checks (held-back figures and failed tie-outs, filed to the "Ticker Desk data checks" issue)
+        if: always()
+        timeout-minutes: 30
+        env:
+          SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/datacheck.mjs --issue

@@ -1,0 +1,15 @@
+{"JPM": {
+  "asOf": "2026-12-01",
+  "targets": [
+    {"metric": "nii", "fy": 2026, "v": 106200000000, "s": "Y", "note": "your read of the guide after Q3 (company says about $105.5B)"},
+    {"metric": "nonIntExpense", "fy": 2026, "v": 108600000000, "s": "Y", "note": "your read of the adjusted expense guide after Q3 (company says about $107.5B)"}
+  ],
+  "drivers": {
+    "dps": {"2026": {"v": 6.6, "s": "Y", "note": "4 x the $1.65 quarterly dividend declared in Q3 2026"},
+            "2027": {"v": 6.6, "s": "Y", "note": "held at 4 x $1.65 until the next raise"}}
+  },
+  "notes": [
+    "JPM targets a 17% through-the-cycle ROTCE; the model runs above it because credit costs stay at today's charge-off rate.",
+    "CET1 is held at the 14.0% reported in Q3 2026, against 11.5% required; your notes count about $30B of excess capital, and buybacks under the new $50B authorization absorb what the target frees up."
+  ]
+}}

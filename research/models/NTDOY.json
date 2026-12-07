@@ -1,0 +1,32 @@
+{
+ "NTDOY": {
+  "asOf": "2026-12-01",
+  "targets": [
+   {
+    "metric": "revenue",
+    "fy": 2027,
+    "v": 2050000000000.0,
+    "s": "G",
+    "note": "Nintendo's \u00a52,050bn sales guide for the year to March 2027, reaffirmed in November"
+   },
+   {
+    "metric": "opIncome",
+    "fy": 2027,
+    "v": 370000000000.0,
+    "s": "G",
+    "note": "Nintendo's \u00a5370bn operating profit guide for the year to March 2027"
+   },
+   {
+    "metric": "revenue",
+    "fy": 2028,
+    "v": 2150000000000.0,
+    "s": "Y",
+    "note": "your estimate for the year to March 2028, in yen"
+   }
+  ],
+  "notes": [
+   "Nintendo's fiscal year ends in March, so FY2027 here is the year to March 2027.",
+   "Figures are in yen; Switch 2 hardware drives revenue but carries a thinner margin than software."
+  ]
+ }
+}

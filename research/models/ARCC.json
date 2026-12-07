@@ -1,0 +1,17 @@
+{
+ "ARCC": {
+  "asOf": "2026-12-01",
+  "drivers": {
+   "dps": {
+    "2026": {
+     "v": 1.92,
+     "s": "G",
+     "note": "4 x the $0.48 quarterly distribution"
+    }
+   }
+  },
+  "notes": [
+   "Management backs the $0.48 dividend with about $1.37 a share of taxable spillover."
+  ]
+ }
+}

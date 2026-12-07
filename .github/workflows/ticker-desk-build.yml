@@ -1,0 +1,78 @@
+# Builds Ticker Desk's company pages ahead of time (scripts/build-co.mjs) and keeps them on the
+# co-pages branch; the deploy copies them into the site at /data/co/. Runs every 6 hours (the schedule
+# below), or by hand with a list of tickers.
+# Each run rebuilds only companies with a new SEC filing (or a built page older than 7 days) and names
+# opened on the site that have no page yet, then redeploys the site if anything was built.
+# Logs show tickers and counts only.
+name: Ticker Desk build
+on:
+  schedule:
+    - cron: "41 3,9,15,21 * * *"
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Tickers to rebuild now, comma separated (blank: the usual check)"
+        default: ""
+  push:   # a change to the build itself rebuilds the two pilot companies (and lets GitHub find this workflow)
+    branches: [main]
+    paths: [.github/workflows/ticker-desk-build.yml, scripts/build-co.mjs]
+concurrency: { group: ticker-desk-build, cancel-in-progress: false }
+permissions: { contents: write, actions: write }
+env:
+  TD_SITE: https://td-a36557b4.pages.dev
+  TD_ACCESS_ID: ${{ secrets.TD_ACCESS_ID }}
+  TD_ACCESS_SECRET: ${{ secrets.TD_ACCESS_SECRET }}
+  SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Public guard (no holdings, account numbers or call quotes; nothing runs if this fails)
+        run: node scripts/public-guard.mjs
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Bring in the pages built before
+        run: |
+          mkdir -p "$RUNNER_TEMP/co"
+          if git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages 2>/dev/null; then
+            git archive origin/co-pages | tar -x -C "$RUNNER_TEMP/co"
+          fi
+          echo "pages so far: $(ls "$RUNNER_TEMP/co" | grep -c '\.json$' || true)"
+      - name: Names opened on the site that have no page yet
+        id: req
+        run: |
+          h=(-H "cf-access-client-id: $TD_ACCESS_ID" -H "cf-access-client-secret: $TD_ACCESS_SECRET")
+          list=$(curl -s "${h[@]}" "$TD_SITE/api/build?list=1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log((JSON.parse(s).syms||[]).join(","))}catch{console.log("")}})')
+          echo "asked for: ${list:-none}"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Calls figures, as the deploy builds them (pages read them for guidance)
+        continue-on-error: true
+        run: |
+          # calls.json (numbers, periods and labels; no call text) is built from the private transcripts by their own
+          # workflow and pushed to this repo's calls branch; the transcripts themselves never come here
+          git fetch -q --depth=1 origin calls:refs/remotes/origin/calls
+          git show origin/calls:calls.json > "$RUNNER_TEMP/calls.json" && mv "$RUNNER_TEMP/calls.json" public/data/calls.json
+          if ! node scripts/public-guard.mjs public/data; then rm -f public/data/calls.json; exit 1; fi
+      - name: Build the pages that changed
+        env:
+          TD_BUILD_REQ: ${{ steps.req.outputs.list }}
+          TICKERS: ${{ inputs.tickers || (github.event_name == 'push' && 'CVNA,WRBY') || '' }}
+        run: |
+          if [ -n "$TICKERS" ]; then node scripts/build-co.mjs "$RUNNER_TEMP/co" "$TICKERS"
+          else node scripts/build-co.mjs "$RUNNER_TEMP/co" --changed; fi
+      - name: Save the pages and redeploy if any changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          built=$(cat "$RUNNER_TEMP/co/built.txt"); rm -f "$RUNNER_TEMP/co/built.txt"
+          [ -z "$built" ] && { echo "nothing new"; exit 0; }
+          cd "$RUNNER_TEMP/co"
+          git init -q && git checkout -q -b co-pages && git add -A
+          git -c user.name="Ticker Desk build" -c user.email=noreply@anthropic.com commit -qm "Company pages: $built"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" co-pages
+          h=(-H "cf-access-client-id: $TD_ACCESS_ID" -H "cf-access-client-secret: $TD_ACCESS_SECRET")
+          curl -s -X POST "${h[@]}" "$TD_SITE/api/build?done=$built" > /dev/null || true
+          # GitHub sometimes answers the dispatch with an empty body that gh can't read; try up to 3 times
+          for i in 1 2 3; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/ticker-desk.yml/dispatches" -f ref=main && break || sleep 10; done
