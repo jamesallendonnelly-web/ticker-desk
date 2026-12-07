@@ -68,6 +68,24 @@ export function uwPretaxFromText(t) {
   return rows.total ? {cols, rows} : null;
 }
 
+// Equity securities at cost and at market: the note "Investments in equity securities are summarized as follows (in
+// millions). Cost Basis Net Unrealized Gains Fair Value <date> … $ cost $ gains $ fair value", the first date's
+// totals, in dollars. The 2018 letter values the stocks net of the tax on selling them, which is the tax on these gains.
+export function eqGainsFromText(t) {
+  const s0 = String(t || ''), at = s0.search(/Investments in equity securities are summarized/i);
+  if (at < 0) return null;
+  const s = s0.slice(at, at + 3000).replace(/[|]/g, ' ').replace(/\s+/g, ' ');
+  const end = iso(s); if (!end) return null;
+  // the rows by industry, then their total: the first set of three that adds up the sets before it
+  const v = x => (/\(/.test(x) ? -1 : 1) * +x.replace(/[(),$\s]/g, '') * 1e6;
+  const tr = [...s.matchAll(/\$?\s*(\(?[\d,]{3,}\)?)\s+\$?\s*(\(?[\d,]{3,}\)?)\s+\$?\s*(\(?[\d,]{3,}\)?)(?![\d,])/g)].map(m => [v(m[1]), v(m[2]), v(m[3])]);
+  for (let i = 2; i < tr.length; i++) {
+    const sum = [0, 1, 2].map(j => tr.slice(0, i).reduce((a, r) => a + r[j], 0));
+    if (sum.every((x, j) => Math.abs(x - tr[i][j]) <= 3e6)) { const [cost, gains, fv] = tr[i]; return Math.abs(cost + gains - fv) <= 2e6 ? {end, cost, gains, fv} : null; }
+  }
+  return null;
+}
+
 // Float as the filing states it ("Float was approximately $176 billion at December 31, 2025, $171 billion at …"),
 // newest first, in dollars.
 export function floatFromText(t) {

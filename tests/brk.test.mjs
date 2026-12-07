@@ -117,3 +117,15 @@ Income taxes|331|794|1,328|1,722|`;
   assert.deepEqual(q.rows.total, [1683e6, 3163e6, 6128e6, 7419e6]);
   assert.equal(uwPretaxFromText('no table here'), null);
 });
+
+test('stocks at cost and market: the total row of the equity securities note', async () => {
+  const {eqGainsFromText} = await import('../public/js/brk.js');
+  const T = `Investments in equity securities are summarized as follows (in millions).|Cost Basis|Net Unrealized Gains|Fair Value|
+September 30, 2026|Banks, insurance and finance|$|15,357|$|70,511|$|85,868|
+Consumer products|8,654|103,808|112,462|
+Commercial, industrial and other|84,451|52,734|137,185|
+|$|108,462|$|227,053|$|335,515|
+December 31, 2025|Banks, insurance and finance|$|15,454|$|88,675|$|104,129|`;
+  assert.deepEqual(eqGainsFromText(T), {end: '2026-09-30', cost: 108462e6, gains: 227053e6, fv: 335515e6});
+  assert.equal(eqGainsFromText('nothing'), null);
+});

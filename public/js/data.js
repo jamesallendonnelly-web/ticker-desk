@@ -8,12 +8,12 @@ import {parseInstance, parseLabels, instanceName, labelsName, pickSegmentFilings
 import {parseDebtInstance, buildDebt, pickDebtFilings, mergeDebt} from './debt.js';
 import {OPS_TAGS, breakdowns, employeesFrom, propertiesFrom, capitalFrom, capitalHeadline, cet1FromText, reservesFrom, loansFrom, proxyPay, covenantsFromText, capitalReqFromText, bdcCoverageFromText, premiumLimitFromText, creditAgreementLinks} from './ops.js';
 import {companyType} from './layouts.js';
-import {afterTaxFromText, floatFromText, uwPretaxFromText} from './brk.js';
+import {afterTaxFromText, floatFromText, uwPretaxFromText, eqGainsFromText} from './brk.js';
 import {extractRetailKpis, storesFromFacts} from './retail.js';
 import {naicFor, tokens} from './naic.js';
 import {rng} from './quality.js';
 // Bump when parsing changes, so copies saved on a device are re-read from the (fast) server store.
-export const PARSER = 70;
+export const PARSER = 71;
 import {parseChart} from './yahoo.js';
 import {parseStooq, parseNasdaq, parseTreasury, parseFred, parseFx, parseFilingIndex, pickExhibits, materialKind} from './sources.js';
 
@@ -203,7 +203,7 @@ async function loadFilingFacts(cik, recent, factsBody, stm, sym, fresh) {
   const atK = kPlain ? afterTaxFromText(kPlain) : null;
   if (atK) {
     const qT = hq && iq !== ik ? htmlToText(hq) : '', atQ = qT ? afterTaxFromText(qT) : null;
-    out.brk = {k: {...atK, uwPre: uwPretaxFromText(kPlain), ...ref(ik)}, q: atQ ? {...atQ, uwPre: uwPretaxFromText(qT), ...ref(iq)} : null, float: floatFromText(qT + '\n' + kPlain)};
+    out.brk = {k: {...atK, uwPre: uwPretaxFromText(kPlain), ...ref(ik)}, q: atQ ? {...atQ, uwPre: uwPretaxFromText(qT), ...ref(iq)} : null, float: floatFromText(qT + '\n' + kPlain), eqGains: eqGainsFromText(qT) || eqGainsFromText(kPlain)};
   }
   out.terms = terms;   // always set once read, so a page built before this reader shows "not read yet", not "none"
   return out;
