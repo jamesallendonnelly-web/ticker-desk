@@ -1,4 +1,4 @@
-// Prints what live sources look like, so parsers can be checked against them. Read-only.
+// Prints what live sources look like (also the Max-range and short interest sources, "P" lines), so parsers can be checked against them. Read-only.
 // Now: the outlook section of a few recent earnings releases (public SEC filings) beside what the site reads from
 // it, for the hand spot-check of guidance (docs/spotcheck.md). Prints "L <ticker> <line>" for the release's outlook
 // lines, "K <ticker> <line>" for its KPI lines and "R <ticker> <metric> <low> <high> <period>" for each figure read.
@@ -26,4 +26,18 @@ for (const [sym, date, url] of RELEASES) {
     for (const it of extractOutlook(text, date).items) console.log('R', sym, it.metric, it.low, it.high, it.unit, it.period.label);
     console.log('END', sym);
   } catch (e) { console.log('ERR', sym, e.message); }
+}
+
+// Max range and short interest sources: what Stooq's whole history and FINRA's short interest data look like
+const UAB = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'};
+for (const [name, url, opt] of [
+  ['stooq-max', 'https://stooq.com/q/d/l/?s=amzn.us&i=d', {headers: UAB}],
+  ['stooq-5y', 'https://stooq.com/q/d/l/?s=amzn.us&i=d&d1=20211201', {headers: UAB}],
+  ['finra-si', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify({limit: 3, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'AMZN'}], sortFields: ['-settlementDate']})}],
+  ['finra-si-csv', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest?limit=2', {headers: {...UAB, Accept: 'text/plain'}}],
+]) {
+  try { const r = await fetch(url, opt); const t = await r.text(); const ls = t.split('\n');
+    console.log('P', name, r.status, r.headers.get('content-type'), ls.length, 'lines |', ls.slice(0, 3).join(' / ').slice(0, 400), '| …', ls.slice(-3).join(' / ').slice(0, 200)); }
+  catch (e) { console.log('P', name, 'ERR', e.message); }
 }
