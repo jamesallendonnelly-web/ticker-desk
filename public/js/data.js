@@ -484,9 +484,15 @@ async function loadFdic(co, fresh) {
 export async function loadBench(sym, fresh = false) { return (await loadPrice(sym, fresh)).px; }
 // The price alone (the home page's watchlist)
 export const quote = sym => loadPrice(sym, false).then(r => r.px).catch(() => null);
-async function loadPrice(sym, fresh) {
+// Every daily close there is, for the chart's Max range (loaded only when Max is pressed)
+const maxCache = new Map();
+export function loadMax(sym) {
+  if (!maxCache.has(sym)) maxCache.set(sym, loadPrice(sym, false, 'max').then(r => r.px.series || null).catch(() => null));
+  return maxCache.get(sym);
+}
+async function loadPrice(sym, fresh, f = 'chart') {
   const s = encodeURIComponent(sym);
-  const [c, q] = await Promise.all([getSaved(`/api/px?f=chart&s=${s}`, {fresh, text: true}),
+  const [c, q] = await Promise.all([getSaved(`/api/px?f=${f}&s=${s}`, {fresh, text: true}),
     getSaved(`/api/px?f=quote&s=${s}`, {fresh, text: true}).catch(() => null)]);
   const J = t => { try { return JSON.parse(t); } catch { return null; } };
   const qs = q?.src, qb = q?.body;

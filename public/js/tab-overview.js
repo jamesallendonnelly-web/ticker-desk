@@ -1,5 +1,5 @@
 // The Overview tab: price chart, capital structure, key financials, the header's multiples, guidance, KPIs and charts.
-import {loadBench} from './data.js';
+import {loadBench, loadMax} from './data.js';
 import {claimsOf} from './model.js';
 import {insiderBuckets} from './text.js';
 import {RANGES, rangeStart, rebase, bigMoves, filingEvents, reasonFor, quarterFor, sectorEtf} from './movechart.js';
@@ -58,19 +58,26 @@ export function firstChart(co, m, range) {
   const draw = () => drawChart(co, m, range, Object.fromEntries(syms.map(x => [x, benchCache.get(x)?.v])), sec);
   draw();
   syms.forEach(x => { const p = getBench(x); if (!p.done) p.then(v => { p.v = v; p.done = true; if ($('#chart')) draw(); }); });
+  // Max: every close there is, for the stock and its benchmarks, fetched only when Max is pressed
+  if (range === 'max') [co.sym, ...syms].forEach(x => { if (!maxV.has(x)) loadMax(x).then(v => { maxV.set(x, v); if ($('#chart') && chartArgs?.[2] === 'max') draw(); }); });
 }
+const maxV = new Map();
 function drawChart(co, m, range, bench, sec) {
   const box = $('#chart'); if (!box) return;
   const px = co.price, insider = co.deep?.insider;
   document.querySelectorAll('.rng button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.r === range); b.onclick = () => { store.set('range2', b.dataset.r); firstChart(co, m, b.dataset.r); }; });
-  const all = (px.series || []).filter(x => num(x[1]) && x[1] > 0);
+  const isMax = range === 'max', full = isMax && maxV.get(co.sym);
+  const all = (full || px.series || []).filter(x => num(x[1]) && x[1] > 0);
   if (all.length < 2) { box.innerHTML = '<p class="note">Not enough price history.</p>'; return; }
   const tEnd = all[all.length - 1][0], t0 = rangeStart(range, tEnd);
   let s = rebase(all, t0);
   if (s.length < 2) { box.innerHTML = '<p class="note">Not enough price history for this range.</p>'; return; }
   const ts = s[0][0], te = s[s.length - 1][0];
   const lines = [{k: co.sym, name: co.sym, cls: 'ln', pts: s}];
-  const spy = bench.SPY?.series, sx = bench[sec?.sym]?.series;
+  // On Max, a benchmark that starts well after the stock is left off rather than drawn from a later zero
+  const late = [];
+  const bs = (k, name) => { const v = (isMax && maxV.get(k)) || bench[k]?.series; if (v && isMax && v[0]?.[0] > ts + 31 * 864e5) { late.push(`${name} starts ${new Date(v[0][0]).getUTCFullYear()}`); return null; } return v; };
+  const spy = bs('SPY', 'S&P 500'), sx = sec ? bs(sec.sym, sec.name) : null;
   if (spy) lines.push({k: 'SPY', name: 'S&P 500', cls: 'b1', pts: rebase(spy, t0).filter(x => x[0] <= te)});
   if (sec && sx) lines.push({k: sec.sym, name: sec.name, cls: 'b2', pts: rebase(sx, t0).filter(x => x[0] <= te)});
   const thin = p => { const st = Math.ceil(p.length / 400); return st > 1 ? p.filter((_, i) => i % st === 0 || i === p.length - 1) : p; };
@@ -87,7 +94,7 @@ function drawChart(co, m, range, bench, sec) {
   // Callouts: the biggest moves against the S&P 500 (or the stock's own moves until SPY loads)
   // Callouts: the biggest moves against the S&P 500 that a filing explains. A move with no filing behind it
   // gets no callout at all. Found only once SPY has loaded, so they don't jump around.
-  const nMoves = {'1m': 2, '3m': 3, ytd: 3, '1y': 4, '3y': 5, '5y': 5}[range] || 4;
+  const nMoves = {'1m': 2, '3m': 3, ytd: 3, '1y': 4, '3y': 5, '5y': 5, max: 6}[range] || 4;
   const ev = filingEvents(co.recentForms, co.entry?.cik, co.deep?.outlooks);
   const moves = spy ? bigMoves(all, spy, ts + 1, nMoves * 3).map(mv => ({...mv, r: reasonFor(mv, ev)})).filter(mv => mv.r).slice(0, nMoves).sort((a, b) => a.t - b.t) : [];
   const at = t => { let j = 0; for (let i = 0; i < s.length; i++) if (s[i][0] <= t + 432e5) j = i; return s[j][1]; };
@@ -111,7 +118,9 @@ function drawChart(co, m, range, bench, sec) {
   relHover(box, lines, X, Y, W, ts, te); tipify(box);
   const sg = v => `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(1)}%</span>`;
   $('#chlg').innerHTML = lines.map(l => `<span class="lk ${l.cls}"><i></i>${esc(l.name)} ${sg(l.pts.at(-1)?.[1] ?? 0)}</span>`).join('')
-    + (lines.length > 1 ? `<span class="lk">vs S&amp;P ${sg((1 + s.at(-1)[1]) / (1 + (lines[1].pts.at(-1)?.[1] ?? 0)) - 1)}</span>` : '<span class="lk mut">loading S&amp;P 500…</span>');
+    + (spy ? `<span class="lk">vs S&amp;P ${sg((1 + s.at(-1)[1]) / (1 + (lines.find(l => l.k === 'SPY').pts.at(-1)?.[1] ?? 0)) - 1)}</span>` : late.length ? '' : '<span class="lk mut">loading S&amp;P 500…</span>')
+    + (isMax && !maxV.has(co.sym) ? '<span class="lk mut">loading the full history…</span>' : isMax && !full ? '<span class="lk mut">no history before five years</span>' : '')
+    + (late.length ? `<span class="lk mut">${esc(late.join('; '))}, so left off</span>` : '');
   // Reasons, folded away: the filing behind each move; a results release shows the quarter it reported
   const L = (n, k) => m?.lines?.[n]?.[k]?.v;
   const mvBox = $('#moves'), wasOpen = mvBox?.querySelector('details')?.open;

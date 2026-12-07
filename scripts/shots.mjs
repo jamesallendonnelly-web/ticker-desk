@@ -39,6 +39,15 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     const hit = page.locator('#trend .hit').last();
     if (await hit.count()) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
       await page.screenshot({path: `shots/${s}-${name}-trend.png`}); } catch (e) { errs.push('trend hover ' + e.message.split('\n')[0]); }
+    // the price chart on Max (desktop only): the full history loads when pressed
+    if (!mobile) try {
+      const mx = page.locator('.rng button[data-r="max"]');
+      if (await mx.count()) { await mx.click({timeout: 5000}); await page.waitForFunction(() => !document.querySelector('#chlg')?.textContent.includes('loading the full history'), null, {timeout: 20000}).catch(() => {});
+        const ch = page.locator('#snap .chart'); await ch.scrollIntoViewIfNeeded().catch(() => {});
+        console.log(`MAX ${s} ${(await page.locator('#chlg').textContent().catch(() => '')).replace(/\s+/g, ' ')} | from ${await page.locator('#chart svg > text').first().textContent().catch(() => '?')}`);
+        console.log(`IMG ${s}-${name}-max ${(await ch.screenshot({type: 'jpeg', quality: 55, scale: 'css', timeout: 10000})).toString('base64')}`);
+        await page.locator('.rng button[data-r="ytd"]').click({timeout: 5000}).catch(() => {}); }
+    } catch (e) { errs.push('max ' + e.message.split('\n')[0]); }
     // the header multiples on each basis (desktop only): fiscal, then calendar where the switch shows
     if (!mobile) try {
       for (const b of ['fy', 'cy']) {

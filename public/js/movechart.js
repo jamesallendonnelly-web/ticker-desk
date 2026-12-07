@@ -2,11 +2,12 @@
 // and a sector ETF, with callouts on the days the stock moved most against the market, each matched to the
 // SEC filing that explains it where one exists. Pure functions; app.js draws.
 
-export const RANGES = ['1m', '3m', 'ytd', '1y', '3y', '5y'];
+export const RANGES = ['1m', '3m', 'ytd', '1y', '3y', '5y', 'max'];
 const DAY = 864e5;
 
 // First day of a range, ending at the latest close (t1, ms).
 export function rangeStart(range, t1) {
+  if (range === 'max') return -Infinity;
   const d = new Date(t1);
   if (range === 'ytd') return Date.UTC(d.getUTCFullYear(), 0, 1);
   const m = {'1m': 1, '3m': 3}[range];

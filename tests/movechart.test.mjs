@@ -17,6 +17,8 @@ test('range starts: YTD from Jan 1, months and years back from the last close', 
   assert.equal(rangeStart('3m', t1), D('2026-09-04'));
   assert.equal(rangeStart('1y', t1), D('2025-12-04'));
   assert.equal(rangeStart('5y', t1), D('2021-12-04'));
+  assert.equal(rangeStart('max', t1), -Infinity);
+  assert.deepEqual(rebase([[D('1999-01-04'), 10], [D('2026-12-04'), 25]], rangeStart('max', t1)).map(x => x[1]), [0, 1.5], 'Max starts at the first close');
 });
 
 test('rebase starts at 0% from the last close on or before the range start (YTD: prior year-end close)', () => {

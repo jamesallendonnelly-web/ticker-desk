@@ -1,5 +1,7 @@
 // GET /api/px?f=chart&s=CVNA   five years of daily closes: Stooq CSV, then Nasdaq's public quote API,
 //                              then Yahoo as the last resort.
+// GET /api/px?f=max&s=CVNA     every daily close there is (the chart's Max range): Stooq's whole history, then
+//                              Nasdaq's (back to 1990), then Yahoo's range=max. Loaded only when Max is pressed.
 // GET /api/px?f=quote&s=CVNA   latest quote: Stooq, then Nasdaq.
 // GET /api/px?f=rf             10-year Treasury yield: Treasury.gov's daily yield curve, then FRED
 //                              (DGS10), then Yahoo's ^TNX.
@@ -60,14 +62,14 @@ function loaders(f, s) {
       ...YAHOO.map(h => () => grab(`${h}/v8/finance/chart/${s}%3DX?range=5d&interval=1d`, BROWSER, isJSON, 'Yahoo'))] : [];
   }
   const L = [];
-  if (f === 'chart') {
-    const d1 = new Date(Date.now() - 5 * 366 * 86400000);
+  if (f === 'chart' || f === 'max') {
+    const d1 = f === 'max' ? new Date(Date.UTC(1990, 0, 1)) : new Date(Date.now() - 5 * 366 * 86400000);
     if (us(s)) {
-      L.push(() => grab(`https://stooq.com/q/d/l/?s=${s.toLowerCase()}.us&i=d&d1=${ymd(d1).replace(/-/g, '')}`, BROWSER, b => head(b, 5) === 'Date,', 'Stooq', 'text/csv'));
+      L.push(() => grab(`https://stooq.com/q/d/l/?s=${s.toLowerCase()}.us&i=d${f === 'max' ? '' : `&d1=${ymd(d1).replace(/-/g, '')}`}`, BROWSER, b => head(b, 5) === 'Date,', 'Stooq', 'text/csv'));
       L.push(() => grab(`https://api.nasdaq.com/api/quote/${encodeURIComponent(s.replace('-', '.'))}/historical?assetclass=stocks&fromdate=${ymd(d1)}&todate=${ymd(new Date())}&limit=9999`,
         NASDAQ, nasdaqOK, 'Nasdaq', 'application/json'));
     }
-    L.push(...YAHOO.map(h => () => grab(`${h}/v8/finance/chart/${encodeURIComponent(yahooSym(s))}?range=5y&interval=1d&includePrePost=false`, BROWSER, isJSON, 'Yahoo')));
+    L.push(...YAHOO.map(h => () => grab(`${h}/v8/finance/chart/${encodeURIComponent(yahooSym(s))}?range=${f === 'max' ? 'max' : '5y'}&interval=1d&includePrePost=false`, BROWSER, isJSON, 'Yahoo')));
   }
   if (f === 'quote' && us(s)) {
     L.push(() => grab(`https://stooq.com/q/l/?s=${s.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, BROWSER,
@@ -80,11 +82,11 @@ function loaders(f, s) {
 export async function onRequestGet(ctx) {
   const p = new URL(ctx.request.url).searchParams, f = p.get('f'), s = (p.get('s') || '').toUpperCase();
   if (f !== 'rf' && !SYM.test(s)) return json({error: 'bad symbol'}, 400);
-  if (!['rf', 'chart', 'quote', 'fx'].includes(f)) return json({error: 'unknown f'}, 400);
+  if (!['rf', 'chart', 'max', 'quote', 'fx'].includes(f)) return json({error: 'unknown f'}, 400);
   const L = loaders(f, s);
   if (!L.length) return json({error: 'no source for this symbol'}, 404);
   if (p.has('debug')) return debug(L);
   const key = f === 'rf' ? 'px:rf' : `px:${f}:${s}`;
   // Prices change all day, so they live in the edge cache, not the KV store with its daily write allowance.
-  return stored(ctx, key, f === 'rf' || f === 'fx' ? 6 * 3600 : f === 'chart' ? 2 * 3600 : 15 * 60, () => first(L), {edge: true});
+  return stored(ctx, key, f === 'rf' || f === 'fx' ? 6 * 3600 : f === 'max' ? 12 * 3600 : f === 'chart' ? 2 * 3600 : 15 * 60, () => first(L), {edge: true});
 }
