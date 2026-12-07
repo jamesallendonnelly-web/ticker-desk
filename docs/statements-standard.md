@@ -237,4 +237,6 @@ note under the tables names any years in another currency.
 - **Revenue without equity earnings and gains** (NRP). Where revenue is read from a filing's own total that adds
   equity-method earnings and gains on asset sales ("Total revenues and other income"), those are taken out, but only
   where the filing's product or service lines add up to what's left, in every period read. NRP's 2024 revenue is
-  $245M (royalties $234M, transport $11M), not $268M, and the segment note's total no longer looks $36M short.
+  $245M (royalties $234M, transport $11M), not $268M; 2025's is $202M. The product lines may also carry the segment
+  axis (NRP tags its one segment on them). The segment note's $232M for 2024 is contract revenue only, so it stays
+  flagged against $245M; 2023 is still on the standard contract-revenue tag ($279M, without $15M of transport).
