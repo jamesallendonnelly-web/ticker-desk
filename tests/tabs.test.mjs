@@ -6,6 +6,8 @@ import {computeCtx} from '../public/js/compute.js';
 
 const fx = n => JSON.parse(readFileSync(new URL(`./fixtures/fc-${n}.json`, import.meta.url), 'utf8'));
 const src = f => readFileSync(new URL(`../public/js/${f}`, import.meta.url), 'utf8');
+// the company page: the router and render in app.js, each tab's sections in its own module (docs/tabs.md)
+const page = () => ['app.js', 'ui.js', 'state.js', 'tab-overview.js', 'tab-financials.js', 'tab-valuation.js', 'tab-industry.js', 'tab-research.js', 'tab-sources.js'].map(src).join('\n');
 
 test('the figures for a page are worked out without a page, and can be handed back from a worker', () => {
   for (const n of ['WRBY', 'JPM', 'PGR', 'ARCC']) {
@@ -53,8 +55,8 @@ test('every module is in the offline shell', () => {
 });
 
 test('the capital structure keeps its explanations behind the labels, not as footnotes', () => {
-  const app = src('app.js');
-  const cs = app.slice(app.indexOf('function capStructSection('), app.indexOf('// ---------- value: fully diluted shares'));
+  const app = src('tab-overview.js');
+  const cs = app.slice(app.indexOf('function capStructSection('), app.indexOf('function keyFinancials('));
   for (const t of ['Treasury stock method', 'operating leases left out', 'matched with EBITDAR', 'company\'s own diluted count'])
     assert.ok(cs.includes(t), t);
   assert.doesNotMatch(cs, /class="formula"/);
@@ -64,7 +66,7 @@ test('the capital structure keeps its explanations behind the labels, not as foo
 });
 
 test('the header carries the multiples by year with a CY/FY switch and the leverage limit', () => {
-  const app = src('app.js');
+  const app = page();
   const h = app.slice(app.indexOf('function headTable('), app.indexOf('function wireHead('));
   assert.match(h, /data-hb/);
   // a December year end shows no switch (calendar and fiscal years are the same), a label in its place

@@ -14,7 +14,8 @@ earnings-call text and no Google account numbers (`ouid=` in Drive links) go in 
   - `model.js` builds LTM, derived lines, ratios, ROIC/ROE and incremental windows.
   - `dcf.js` is a 10-year FCFF DCF (Damodaran style) with reverse-DCF solvers.
   - `app.js` is the router (`#/t/SYM`, `#/t/SYM/<tab>`), search, home page and the company page, drawn one tab at a
-    time (docs/tabs.md). `compute.js` works out everything a page shows and runs in a worker (`worker.js`); keep it
+    time (docs/tabs.md). Each tab's sections live in `tab-<tab>.js`, shared helpers in `ui.js`, and what changes while
+    the page runs (and `redraw`) in `state.js`; a tab module never imports app.js. `compute.js` works out everything a page shows and runs in a worker (`worker.js`); keep it
     free of page, storage and network calls. `fmt.js` holds the number and date formats. `hmult.js` works out the
     header's multiples by year (CY/FY, 53-week years, leverage and its limit from the filings).
 - `functions/api/sec.js` (SEC), `px.js` (Stooq/Nasdaq prices, Treasury/FRED yield, Yahoo chart as the last resort):
@@ -51,7 +52,7 @@ earnings-call text and no Google account numbers (`ouid=` in Drive links) go in 
   source that agrees with them, or left blank. Audit with `node scripts/kpiaudit.mjs CMG,KSS` (needs SEC access).
 
 ## Charts
-- `CHARTS` in public/js/app.js: per layout, an amount as bars with up to two ratios as lines on a % axis (revenue + growth + EBITDA margin, FCF + FCF margin + ROIC; banks NIM, ROTCE, loan and deposit growth; P&C premiums + combined ratio; REIT FFO). Black and white: solid line first, dashed second. Same columns as the tables, last 8.
+- `CHARTS` in public/js/tab-overview.js: per layout, an amount as bars with up to two ratios as lines on a % axis (revenue + growth + EBITDA margin, FCF + FCF margin + ROIC; banks NIM, ROTCE, loan and deposit growth; P&C premiums + combined ratio; REIT FFO). Black and white: solid line first, dashed second. Same columns as the tables, last 8.
 
 ## Market size and share (public/market.json)
 - Built by `node scripts/merge-market.mjs` from research/market-parts/*.json (one file per research batch, schema in research/market-brief.txt).

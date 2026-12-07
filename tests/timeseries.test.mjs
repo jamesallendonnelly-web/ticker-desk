@@ -30,7 +30,8 @@ test('guidance history runs left to right by release date', () => {
 });
 
 test('no table on the site lists periods down its rows', () => {
-  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  // the company page: app.js and its tab modules
+  const app = ['app.js', 'ui.js', 'state.js', 'tab-overview.js', 'tab-financials.js', 'tab-valuation.js', 'tab-industry.js', 'tab-research.js', 'tab-sources.js'].map(f => readFileSync(new URL('../public/js/' + f, import.meta.url), 'utf8')).join('\n');
   // A corner or first column named for a period means periods run down the rows
   for (const w of ['Quarter', 'Issued', 'Year', 'Date', 'Period', 'Fiscal year', 'Month']) {
     const bad = [...app.matchAll(new RegExp(`<th class="corner lft" scope="col">${w}</th>`, 'g'))];

@@ -119,14 +119,14 @@ filing, and a Max range (needs a longer price feed).
 Done Dec 6 2026 on a preview branch (docs/tabs.md): six tabs, bottom bar on the phone and a left column on desktop,
 only the open tab drawn; figures worked out once in a background worker (compute.js) and kept until their inputs
 change; redraws folded together; off-screen sections not laid out. AMZN first open 4.2 s → 1.5 s, longest freeze
-1.4 s → 0.2 s, Overview 5 screens. Left: Financials is still long; split the rest of app.js by tab.
+1.4 s → 0.2 s, Overview 5 screens. app.js split by tab Dec 7 2026 (docs/tabs.md). Left: Financials is still long.
 - Tabs: Overview · Financials · Valuation & DCF · Industry · Research · Sources. Bottom bar on the phone, side
   navigation on desktop. Only the open tab is drawn.
 - Calculate once; a price update changes the price and multiples only. Heavy calculations off the main thread.
 - Targets on a mid-range phone: saved company opens under 1 s, no freeze over 0.1 s, each tab 5–10 screens.
   (Measured Dec 5: about 4 s to open, freezes up to 1.9 s, 1.2–1.5 s on every redraw, page about 65 screens long.)
 - Overview first screen: name, price, the benchmark chart with callouts, insider bars, then key tiles.
-- Self-host fonts: done Dec 7 2026 (public/fonts, latin and latin-ext only, OFL). Split public/js/app.js into one module per section: still to do.
+- Self-host fonts: done Dec 7 2026 (public/fonts, latin and latin-ext only, OFL). Split public/js/app.js by tab: done Dec 7 2026.
 
 ## Phase 3: daily use and change alerts
 - Home = watchlist: price, day move, P/E, next earnings date, verified badge, new filings since last look.

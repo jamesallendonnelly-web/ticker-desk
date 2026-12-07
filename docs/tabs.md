@@ -46,8 +46,12 @@ The page order rule still holds inside the tabs: the price chart first, then the
 | Page length (AMZN) | 52 screens | Overview 5 screens |
 | Redraw / tab switch | 1.0–1.3 s every redraw | 60–230 ms; Financials 0.4–0.6 s the first time |
 
-Still to do: Financials is the longest tab (statement tables); splitting the rest of app.js by tab and loading each
-tab's code when it's first opened.
+Split by tab (Dec 7 2026): app.js keeps the router, search, home, compare and the page's machinery (worker, redraw,
+refresh, the tab bar); each tab's sections are in their own module (tab-overview.js, tab-financials.js,
+tab-valuation.js, tab-industry.js, tab-research.js, tab-sources.js), the helpers two or more of them use in ui.js,
+and what changes while the page runs (market data, commodity prices, the last figures, redraw) in state.js, so no
+tab imports app.js. All load up front: the service worker keeps them offline and they parse in a few ms, so
+loading a tab's code on first open wouldn't be noticed. Still long: Financials (statement tables).
 
 ## Capital structure and the header multiples (Dec 6 2026)
 Overview, desktop: the price chart across the width, then Capital structure on the left and Key financials on the
