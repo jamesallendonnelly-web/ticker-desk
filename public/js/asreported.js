@@ -482,7 +482,14 @@ export function reconcile(stm, asRep) {
   // amortization", the amortization of intangibles row beside it is added, so EBITDA adds back the same as before.
   {
     const t = asRep.cf, rows = (t?.rows || []).filter(x => !x.member && !x.abstract && !/^us-gaap:/.test(x.concept) && /:Depreciation\w*$/i.test(x.concept)
-      && /^depreciation(?:,|\s+and|\s*&)?\s*(?:other\s+|depletion\s+and\s+)?amortization(?:\s+expense)?$/i.test(x.label.trim()));
+      && /^depreciation(?:,|\s+and|\s*&)?\s*(?:other\s+|depletion\s+and\s+)?amortization(?:\s+expense)?(?:\s+from\s+continuing\s+operations)?$/i.test(x.label.trim()))
+      .sort((a, b) => (a.nf ?? 0) - (b.nf ?? 0));   // the newest filing's row first (it carries any recast)
+    // the statement shows no standard D&A row, so a tagged D&A figure came from elsewhere (Rayonier's tag adds the timber
+    // depleted in large land sales: $249.4M for 2023 against $158.2M on the cash flow statement); the statement's row wins
+    // (only where the row is labeled continuing operations, or is the older row the company later split that way,
+    // as Rayonier's is: its standard tag adds depletion from large timberland sales. Entravision's row includes its
+    // discontinued operations and stays out, and elsewhere a standard tag's figure stays)
+    const own = rows.length && !(t?.rows || []).some(x => !x.member && /^us-gaap:Depreciation/.test(x.concept));
     const intang = (t?.rows || []).find(x => !x.member && !x.abstract && /:AmortizationOfIntangibleAssets$/.test(x.concept));
     const filled = [];
     // periods whose income statement a later filing recast (discontinued operations): there the company's own row,
@@ -497,9 +504,10 @@ export function reconcile(stm, asRep) {
       for (const q of stm.quarters || []) if (days > 75 && days < 105 && near(q.end, c.end)) recast.add(q.key);
     }
     for (const r of rows) for (const [k, v0] of Object.entries(t.vals[r.key] || {})) {
-      if (typeof v0 !== 'number' || held.has('da|' + k)) continue;
+      if (typeof v0 !== 'number' || held.has('da|' + k) || filled.includes(k)) continue;
       const was = data.da?.[k]?.v;
-      if (typeof was === 'number' && !(recast.has(k) && !t.derived?.[r.key]?.[k] && v0 !== 0)) continue;
+      const mine = own && (/continuing operations/i.test(r.label) || t.rows.some(x => x.concept === r.concept + 'ContinuingOperations'));
+      if (typeof was === 'number' && !((recast.has(k) || mine) && !t.derived?.[r.key]?.[k] && v0 !== 0)) continue;
       const other = /other\s+amortization/i.test(r.label), add = other ? t.vals[intang?.key]?.[k] : 0;
       if (other && typeof add !== 'number') continue;
       const der = t.derived?.[r.key]?.[k] || (other && t.derived?.[intang.key]?.[k]);
@@ -519,7 +527,7 @@ export function reconcile(stm, asRep) {
     const non0 = face(/^long[- ]term (?:debt|borrowings)(?:, net)?(?:,|\s)*(?:net of|less|excluding|excluding the) (?:the )?current (?:portion|maturities|installments)\b/i, /lease|related part/i);
     // ("notes payable and long-term debt" or plain "long-term debt" below total current liabilities is the noncurrent part)
     const rows = (t?.rows || []).filter(x => !x.member && !x.abstract), tcl = rows.findIndex(x => /:LiabilitiesCurrent$/.test(x.concept));
-    const non = non0 || (tcl >= 0 && rows.slice(tcl + 1).find(x => x.kind === 'm' && /^(?:notes payable and )?long[- ]term (?:debt|borrowings)(?:, net)?$/i.test(x.label.trim())
+    const non = non0 || (tcl >= 0 && rows.slice(tcl + 1).find(x => x.kind === 'm' && /^(?:notes payable and )?long[- ]term (?:debt|borrowings)(?:, net)?$/i.test(x.label.replace(/\s*\((?:note|notes)\s[\w ,and]+\)\s*$/i, '').trim())
       && /:(LongTermDebtNoncurrent|LongTermNotesPayable|LongTermDebtAndCapitalLeaseObligations)$/.test(x.concept)));
     const fixed = new Set(Object.keys(non ? t.vals[non.key] || {} : {}).filter(k => typeof t.vals[non.key][k] === 'number' && t.vals[non.key][k] !== 0));
     for (const [r, line] of [[cur, 'debtCurrent'], [non, 'debtNoncurrent']]) if (r) for (const [k, v] of Object.entries(t.vals[r.key] || {})) {

@@ -136,3 +136,19 @@ test('reconcile: D&A under the company\'s own tag, and capex split by continuing
   assert.equal(s2.data.capexPPE.FY2024.v, 80e6);             // the feed's figure stays
   assert.ok(Math.abs(s2.data.capexPPE.FY2025.v - 57.1e6) < 1);   // the two parts added, not a zero
 });
+
+test('reconcile: D&A from continuing operations, and the row the company later split that way', async () => {
+  const {reconcile} = await import('../public/js/asreported.js');
+  const stm = {annual: [{key: 'FY2022', label: 'FY22'}, {key: 'FY2024', label: 'FY24'}], quarters: [],
+    data: {da: {FY2022: {v: 155.7e6}, FY2024: {v: 140.2e6}}}};
+  const row = (concept, label) => ({key: concept, concept, label, member: null});
+  // Rayonier: its own row excludes depletion from large timberland sales; from 2023 it is split by operations
+  const asRep = {cf: {rows: [row('ryn:DepreciationDepletionAndAmortizationExcludingLargeDispositions', 'Depreciation, depletion and amortization'),
+    row('ryn:DepreciationDepletionAndAmortizationExcludingLargeDispositionsContinuingOperations', 'Depreciation, depletion and amortization from continuing operations'),
+    row('ryn:DepreciationDepletionAndAmortizationExcludingLargeDispositionsDiscontinuedOperations', 'Depreciation, depletion and amortization from discontinued operations')],
+  vals: {'ryn:DepreciationDepletionAndAmortizationExcludingLargeDispositions': {FY2022: 147.3e6}, 'ryn:DepreciationDepletionAndAmortizationExcludingLargeDispositionsContinuingOperations': {FY2024: 113.9e6},
+    'ryn:DepreciationDepletionAndAmortizationExcludingLargeDispositionsDiscontinuedOperations': {FY2024: 26.4e6}}, derived: {}}};
+  const {stm: s2} = reconcile(stm, asRep);
+  assert.ok(Math.abs(s2.data.da.FY2022.v - 147.3e6) < 1);
+  assert.ok(Math.abs(s2.data.da.FY2024.v - 113.9e6) < 1);
+});

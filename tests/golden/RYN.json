@@ -1,0 +1,186 @@
+{
+  "ticker": "RYN",
+  "verified": "2026-12-07",
+  "fixture": "tests/fixtures/sec-RYN.json.gz",
+  "units": "USD millions, except per-share (USD) and shares (millions)",
+  "tolerance": {
+    "amount": 0.5,
+    "perShare": 0.005,
+    "shares": 0.05
+  },
+  "notes": [
+    "Basis: the FY2025 10-K shows New Zealand (sold in 2025) as discontinued operations and recasts 2023 and 2024. Income statement lines and D&A are continuing operations; net income and EPS are totals attributable to Rayonier. FY2022 and earlier are as first reported, New Zealand included.",
+    "D&A is the cash flow statement's 'depreciation, depletion and amortization from continuing operations' (2023 on) and Rayonier's own row before the split. The standard tag adds depletion from large timberland sales (2023: $249.4M), which the site had shown.",
+    "Capex is all capital expenditures, continuing and discontinued, to match operating cash flow, which is for the whole company. Timberland purchases ($22.8M in 2024, $14.1M in 2023) are not capex; the site had added them.",
+    "Debt is the balance sheet's carrying value: current maturities plus long-term debt net of issuance costs. The note's principal ($1,050M) is not the record.",
+    "Q1-2026 includes the PotlatchDeltic merger (assets about $7.7B, about 256M shares); not checked here."
+  ],
+  "sources": {
+    "K25": "10-K FY2025 (0000052827-26-000036)",
+    "K24": "10-K FY2024: capital expenditures 79.780 (2024), 81.447 (2023); K25 splits them continuing 62.094 + discontinued 17.686 and 64.784 + 16.663"
+  },
+  "figures": {
+    "revenue": {
+      "FY2025": [
+        484.485,
+        "K25"
+      ],
+      "FY2024": [
+        987.929,
+        "K25"
+      ],
+      "FY2023": [
+        788.373,
+        "K25"
+      ]
+    },
+    "opIncome": {
+      "FY2025": [
+        83.336,
+        "K25"
+      ],
+      "FY2024": [
+        364.107,
+        "K25"
+      ],
+      "FY2023": [
+        184.696,
+        "K25"
+      ]
+    },
+    "pretax": {
+      "FY2025": [
+        74.594,
+        "K25"
+      ],
+      "FY2024": [
+        339.838,
+        "K25"
+      ],
+      "FY2023": [
+        159.607,
+        "K25"
+      ]
+    },
+    "netIncome": {
+      "FY2025": [
+        474.38,
+        "K25"
+      ],
+      "FY2024": [
+        359.147,
+        "K25"
+      ],
+      "FY2023": [
+        173.493,
+        "K25"
+      ]
+    },
+    "epsDiluted": {
+      "FY2025": [
+        3.03,
+        "K25"
+      ],
+      "FY2024": [
+        2.39,
+        "K25"
+      ],
+      "FY2023": [
+        1.17,
+        "K25"
+      ]
+    },
+    "cfo": {
+      "FY2025": [
+        256.661,
+        "K25"
+      ],
+      "FY2024": [
+        261.592,
+        "K25"
+      ],
+      "FY2023": [
+        298.375,
+        "K25"
+      ]
+    },
+    "da": {
+      "FY2025": [
+        106.454,
+        "K25"
+      ],
+      "FY2024": [
+        113.854,
+        "K25"
+      ],
+      "FY2023": [
+        136.565,
+        "K25"
+      ]
+    },
+    "capexPPE": {
+      "FY2025": [
+        57.147,
+        "K25"
+      ],
+      "FY2024": [
+        79.78,
+        "K24"
+      ],
+      "FY2023": [
+        81.447,
+        "K24"
+      ]
+    },
+    "cash": {
+      "FY2025": [
+        842.944,
+        "K25"
+      ],
+      "FY2024": [
+        303.065,
+        "K25"
+      ]
+    },
+    "assets": {
+      "FY2025": [
+        3404.653,
+        "K25"
+      ],
+      "FY2024": [
+        3474.419,
+        "K25"
+      ]
+    },
+    "equity": {
+      "FY2025": [
+        2209.735,
+        "K25"
+      ],
+      "FY2024": [
+        1769.312,
+        "K25"
+      ]
+    },
+    "equityTotal": {
+      "FY2025": [
+        2209.735,
+        "K25"
+      ],
+      "FY2024": [
+        1780.533,
+        "K25"
+      ]
+    },
+    "debtTotal": {
+      "FY2025": [
+        1045.317,
+        "K25"
+      ],
+      "FY2024": [
+        1044.41,
+        "K25"
+      ]
+    }
+  }
+}

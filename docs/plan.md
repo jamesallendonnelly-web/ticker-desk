@@ -48,6 +48,11 @@ is the continuing-operations basis the FY2024 10-K recast to, FY2021 as first re
 equity net of the non-controlling interest (it had been the total since 3Q24), cash from the balance sheet's face
 (not the cash flow figure with cash held for sale), debt from a single "notes payable and long-term debt" row, and
 D&A on the recast basis.
+**RYN** (Dec 7 2026; 37 figures, FY2023-FY2025, against the FY2025 and FY2024 10-Ks; continuing operations
+without New Zealand, as the FY2025 10-K recast). Fixed on the way: capex without timberland purchases, D&A from
+continuing operations without depletion from large timberland sales, and debt at carrying value. Open: Q4-2024
+revenue ($650.5M) may mix the recast year with first-reported quarters; quarters and Q1-2026 (PotlatchDeltic
+merger) not checked yet.
 How to verify the next company: `node scripts/golden-fixture.mjs TICKER`, read the statements of each 10-K and
 10-Q, write tests/golden/TICKER.json (MLM and CVNA show the format; per-share and share figures on today's split
 basis), fix what fails with a test, then `node scripts/verified.mjs` so the page shows the date.

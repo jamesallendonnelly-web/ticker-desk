@@ -162,6 +162,16 @@ note under the tables names any years in another currency.
   converted (Carvana's Class B, the LLC units), which the company leaves out of diluted EPS. When taking them out
   brings the build within 10% of the company's diluted count, the check passes and says so; any other gap of
   more than 10% still flags (public/js/fdso.js, check 10 in checks.js).
+- **Capex is capital expenditures, not every asset purchase.** PaymentsToAcquireOtherPropertyPlantAndEquipment comes
+  before PaymentsToAcquireProductiveAssets, which can add land or other assets bought (Rayonier's timberland
+  purchases: capex had read $102.5M for 2024, where the filing's capital expenditures are $79.8M). Capex is the whole
+  company's, continuing and discontinued, to match operating cash flow.
+- **D&A from continuing operations where the company splits it.** A company's own D&A row labeled continuing
+  operations, or the older row the company later split that way, replaces a standard tag's figure (Rayonier's
+  standard tag adds depletion from large timberland sales: $249.4M for 2023, against $136.6M). A row that includes
+  discontinued operations (Entravision's) still stays out.
+- **Debt at carrying value.** A long-term debt row with a note reference in its label ("Long-term debt, net (Note 8)")
+  is still the balance sheet's row (Rayonier's: $1,044.4M for 2024, where the site had shown the $1,050M principal).
 - **Splits reach the statements as filed.** Share counts and per-share figures read from a statement filed before
   a split go on the post-split basis, as the standardized lines do (Carvana's 5-for-1 of May 2026).
 - **Pretax by its label.** A "net income before income taxes" row tagged with an unusual concept (Carvana's

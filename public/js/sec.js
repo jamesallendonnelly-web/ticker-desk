@@ -75,9 +75,11 @@ export const LINES = {
     'DepreciationAndAmortization', 'Depreciation']},
   sbc: {flow: true, tags: ['ShareBasedCompensation', 'AllocatedShareBasedCompensationExpense']},
   cfo: {flow: true, tags: ['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations']},
-  capexPPE: {flow: true, tags: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets',
+  // "other" PP&E before "productive assets": the second can include purchases of land and other assets beside
+  // capital expenditures (Rayonier's timberland purchases, $458.5M in 2022)
+  capexPPE: {flow: true, tags: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireOtherPropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets',
     'PaymentsForCapitalImprovements', 'PaymentsToAcquireOilAndGasPropertyAndEquipment', 'PaymentsToExploreAndDevelopOilAndGasProperties',
-    'PaymentsToAcquireMiningAssets', 'PaymentsToAcquireOtherPropertyPlantAndEquipment']},
+    'PaymentsToAcquireMiningAssets']},
   capexSoftware: {flow: true, tags: ['PaymentsToDevelopSoftware', 'PaymentsForSoftware']},
   acquisitions: {flow: true, tags: ['PaymentsToAcquireBusinessesNetOfCashAcquired', 'PaymentsToAcquireBusinessesGross',
     'PaymentsToAcquireBusinessesNetOfCashAcquiredAndPurchasesOfIntangibleAndOtherAssets']},
