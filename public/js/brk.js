@@ -1,0 +1,58 @@
+// Berkshire Hathaway, the way its shareholder letters value it (docs/berkshire.md). Pure functions: readers for the
+// figures Berkshire states only in its 10-K and 10-Q text (after-tax earnings by business, float), run at build time,
+// and the yardsticks the letters use, worked out on the page.
+const num = v => typeof v === 'number' && Number.isFinite(v);
+const MONTHS = {january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12};
+const iso = s => { const m = String(s).match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/); if (!m || !MONTHS[m[1].toLowerCase()]) return null; return `${m[3]}-${String(MONTHS[m[1].toLowerCase()]).padStart(2, '0')}-${m[2].padStart(2, '0')}`; };
+
+// The MD&A table "Net earnings attributable to Berkshire shareholders … disaggregated in the table that follows",
+// after tax and after noncontrolling interests, in millions. The 10-K gives three years; a 10-Q gives the quarter and
+// the year to date, each with the year before. Returns {cols: [{kind: 'FY'|'Q'|'YTD', year, q}], rows: {key: [v…]}}.
+const ROWS = [
+  ['uw', /Insurance\s*[–-]\s*underwriting/i],
+  ['inv', /Insurance\s*[–-]\s*investment income/i],
+  ['bnsf', /\bBNSF\b/],
+  ['bhe', /Berkshire Hathaway Energy|\bBHE\b/],
+  ['msr', /Manufacturing, service and retailing/i],
+  ['gains', /Investment (?:and derivative (?:contract )?)?gains(?: \(losses\))?/i],
+  ['impair', /Other-than-temporary impairments? of [^0-9(–]*/i],
+  ['other', /\bOther\b(?!-than)/],
+  ['ni', /Net earnings attributable to Berkshire shareholders/i],
+];
+export const AT_LABELS = {uw: 'Insurance underwriting', inv: 'Insurance investment income', bnsf: 'BNSF', bhe: 'BHE', msr: 'Manufacturing, service and retailing',
+  gains: 'Investment gains', impair: 'Impairments of investments', other: 'Other', ni: 'Net earnings'};
+export function afterTaxFromText(t) {
+  const s0 = String(t || ''), at = s0.search(/disaggregated in the table that follows/i);
+  if (at < 0) return null;
+  const s = s0.slice(at, at + 4000).replace(/[|$/]/g, ' ').replace(/\s+/g, ' ');
+  const head = s.slice(0, s.search(ROWS[0][1]));
+  if (!head) return null;
+  const qm = head.match(/(First|Second|Third|Fourth) Quarter/i), years = (head.match(/\b(?:19|20)\d\d\b/g) || []).map(Number);
+  let cols;
+  if (qm) { const q = {first: 1, second: 2, third: 3, fourth: 4}[qm[1].toLowerCase()]; const ys = years.slice(0, 2);
+    cols = [...ys.map(year => ({kind: 'Q', year, q})), ...(q > 1 && /Months/i.test(head) ? years.slice(2, 4).map(year => ({kind: 'YTD', year, q})) : [])]; }
+  else cols = years.map(year => ({kind: 'FY', year}));
+  if (!cols.length) return null;
+  // each row's figures sit between its label and the next row's label
+  let pos = 0; const found = [];
+  for (const [k, re] of ROWS) { const m = s.slice(pos).match(re); if (!m) continue; const i = pos + m.index; found.push({k, i, j: i + m[0].length}); pos = i + m[0].length; if (k === 'ni') break; }
+  const rows = {};
+  found.forEach((f, n) => {
+    const body = s.slice(f.j, n + 1 < found.length ? found[n + 1].i : f.j + 200);
+    const vals = (body.match(/\(\s*[\d,]+\s*\)|[\d,]*\d|–/g) || []).slice(0, cols.length).map(x => x === '–' ? 0 : (/\(/.test(x) ? -1 : 1) * +x.replace(/[(),\s]/g, ''));
+    if (vals.length === cols.length) rows[f.k] = vals.map(v => v * 1e6);
+  });
+  return rows.ni && rows.uw ? {cols, rows} : null;
+}
+
+// Float as the filing states it ("Float was approximately $176 billion at December 31, 2025, $171 billion at …"),
+// newest first, in dollars.
+export function floatFromText(t) {
+  const s = String(t || '').replace(/\s+/g, ' '), out = new Map();
+  for (const m of s.matchAll(/Float was approximately ((?:,? (?:and )?\$[\d.]+ billion at [A-Z][a-z]+ \d{1,2}, \d{4})+|\$[\d.]+ billion at [A-Z][a-z]+ \d{1,2}, \d{4}(?:(?:,| and|, and) \$[\d.]+ billion at [A-Z][a-z]+ \d{1,2}, \d{4})*)/g))
+    for (const x of m[1].matchAll(/\$([\d.]+) billion at ([A-Z][a-z]+ \d{1,2}, \d{4})/g)) { const d = iso(x[2]); if (d && !out.has(d)) out.set(d, +x[1] * 1e9); }
+  for (const m of s.matchAll(/float has increased from approximately \$([\d.]+) billion at the end of (\d{4}) to approximately \$([\d.]+) billion at the end of (\d{4})/gi)) {
+    for (const [v, y] of [[m[1], m[2]], [m[3], m[4]]]) { const d = `${y}-12-31`; if (!out.has(d)) out.set(d, +v * 1e9); }
+  }
+  return [...out].map(([end, v]) => ({end, v})).sort((a, b) => b.end.localeCompare(a.end));
+}

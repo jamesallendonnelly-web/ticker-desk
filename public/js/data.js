@@ -8,11 +8,12 @@ import {parseInstance, parseLabels, instanceName, labelsName, pickSegmentFilings
 import {parseDebtInstance, buildDebt, pickDebtFilings, mergeDebt} from './debt.js';
 import {OPS_TAGS, breakdowns, employeesFrom, propertiesFrom, capitalFrom, capitalHeadline, cet1FromText, reservesFrom, loansFrom, proxyPay, covenantsFromText, capitalReqFromText, bdcCoverageFromText, premiumLimitFromText, creditAgreementLinks} from './ops.js';
 import {companyType} from './layouts.js';
+import {afterTaxFromText, floatFromText} from './brk.js';
 import {extractRetailKpis, storesFromFacts} from './retail.js';
 import {naicFor, tokens} from './naic.js';
 import {rng} from './quality.js';
 // Bump when parsing changes, so copies saved on a device are re-read from the (fast) server store.
-export const PARSER = 68;
+export const PARSER = 69;
 import {parseChart} from './yahoo.js';
 import {parseStooq, parseNasdaq, parseTreasury, parseFred, parseFx, parseFilingIndex, pickExhibits, materialKind} from './sources.js';
 
@@ -197,6 +198,12 @@ async function loadFilingFacts(cik, recent, factsBody, stm, sym, fresh) {
         terms.cov = {...c, none: undefined, unstated: undefined, form: 'Credit agreement', date: x.date, url: x.url, desc: x.desc}; break;
       }
     }
+  }
+  // Berkshire states its after-tax earnings by business and its float only in the text (brk.js, docs/berkshire.md)
+  const atK = kPlain ? afterTaxFromText(kPlain) : null;
+  if (atK) {
+    const qT = hq && iq !== ik ? htmlToText(hq) : '', atQ = qT ? afterTaxFromText(qT) : null;
+    out.brk = {k: {...atK, ...ref(ik)}, q: atQ ? {...atQ, ...ref(iq)} : null, float: floatFromText(qT + '\n' + kPlain)};
   }
   out.terms = terms;   // always set once read, so a page built before this reader shows "not read yet", not "none"
   return out;
@@ -636,7 +643,7 @@ export async function loadCompany(sym, {fresh = false} = {}) {
     fiscalYearEnd: subs?.fiscalYearEnd || null, filings, recentForms, periodicForms: factsBody ? periodicFromFacts(factsBody).slice(0, 16) : null,
     annualForms: factsBody ? periodicFromFacts(factsBody).filter(f => /^(10-K|10-KT|20-F|40-F)$/.test(f.form)).slice(0, 12) : null,
     capital: ff?.capital || null, market: ff?.market || null, filledPerShare: ff?.filledPerShare || 0, type,
-    ops: ff?.ops || null, latestQ: ff?.latestQ || null, bankCapital: ff?.bankCapital || null, terms: ff?.terms,
+    ops: ff?.ops || null, latestQ: ff?.latestQ || null, bankCapital: ff?.bankCapital || null, terms: ff?.terms, brk: ff?.brk || null,
     kpiDocs: ff?.kpiDocs || null, storeFacts: factsBody ? storesFromFacts(factsBody) : null,
     research: research?.[sym] || research?.[entry?.t] || null,
     edgar: entry ? `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${entry.cik}&type=&dateb=&owner=include&count=40` : null,
