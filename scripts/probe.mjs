@@ -31,13 +31,16 @@ for (const [sym, date, url] of RELEASES) {
 // Max range and short interest sources: what Stooq's whole history and FINRA's short interest data look like
 const UAB = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'};
 for (const [name, url, opt] of [
-  ['stooq-max', 'https://stooq.com/q/d/l/?s=amzn.us&i=d', {headers: UAB}],
-  ['stooq-5y', 'https://stooq.com/q/d/l/?s=amzn.us&i=d&d1=20211201', {headers: UAB}],
+  ['nasdaq-max', 'https://api.nasdaq.com/api/quote/AMZN/historical?assetclass=stocks&fromdate=1990-01-01&todate=2026-12-07&limit=9999', {headers: {...UAB, Accept: 'application/json', Origin: 'https://www.nasdaq.com', Referer: 'https://www.nasdaq.com/'}}],
   ['finra-si', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'application/json'},
-    body: JSON.stringify({limit: 3, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'AMZN'}], sortFields: ['-settlementDate']})}],
+    body: JSON.stringify({limit: 60, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'AMZN'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2025-11-01', endDate: '2026-12-31'}]})}],
+  ['finra-si-txt', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'text/plain'},
+    body: JSON.stringify({limit: 60, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'BRK.B'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2025-11-01', endDate: '2026-12-31'}]})}],
+  ['finra-si-brkb', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {method: 'POST', headers: {...UAB, 'Content-Type': 'application/json', Accept: 'text/plain'},
+    body: JSON.stringify({limit: 5, compareFilters: [{compareType: 'equal', fieldName: 'symbolCode', fieldValue: 'BRK/B'}], dateRangeFilters: [{fieldName: 'settlementDate', startDate: '2026-10-01', endDate: '2026-12-31'}]})}],
   ['finra-si-csv', 'https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest?limit=2', {headers: {...UAB, Accept: 'text/plain'}}],
 ]) {
   try { const r = await fetch(url, opt); const t = await r.text(); const ls = t.split('\n');
-    console.log('P', name, r.status, r.headers.get('content-type'), ls.length, 'lines |', ls.slice(0, 3).join(' / ').slice(0, 400), '| …', ls.slice(-3).join(' / ').slice(0, 200)); }
+    console.log('P', name, r.status, r.headers.get('content-type'), ls.length, 'lines |', ls.slice(0, 3).join(' / ').slice(0, 500), '| …', ls.slice(-3).join(' / ').slice(-300)); }
   catch (e) { console.log('P', name, 'ERR', e.message); }
 }
