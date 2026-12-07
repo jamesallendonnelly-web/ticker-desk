@@ -50,9 +50,9 @@ equity net of the non-controlling interest (it had been the total since 3Q24), c
 D&A on the recast basis.
 **RYN** (Dec 7 2026; 37 figures, FY2023-FY2025, against the FY2025 and FY2024 10-Ks; continuing operations
 without New Zealand, as the FY2025 10-K recast). Fixed on the way: capex without timberland purchases, D&A from
-continuing operations without depletion from large timberland sales, and debt at carrying value. Open: Q4-2024
-revenue ($650.5M) may mix the recast year with first-reported quarters; quarters and Q1-2026 (PotlatchDeltic
-merger) not checked yet.
+continuing operations without depletion from large timberland sales, and debt at carrying value. Q4-2024 revenue
+($650.5M, with the large Oregon sale) is the recast year less recast quarters, all one basis. Open: quarters and
+Q1-2026 (PotlatchDeltic merger) not checked yet.
 **GFL** (Dec 7 2026; 30 figures, FY2023-FY2025, against its FY2025 and FY2024 40-Fs; IFRS, Canadian dollars,
 no quarterly filings). Every figure matched; nothing to fix. Open: D&A is the whole company's (the cash flow
 statement doesn't split it), and there is no operating income line to read.

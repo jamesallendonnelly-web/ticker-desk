@@ -17,7 +17,7 @@ globalThis.fetch = async (url, o) => {
 const tick = await (await fetch('/tickers.json')).json();
 const cikOf = Object.fromEntries(tick.data.map(r => [r[2], r[0]]));
 for (const sym of syms) {
-  const cik = cikOf[sym]; if (!cik) { console.log(sym, 'no cik'); continue; }
+  const cik = cikOf[sym] || cikOf[sym.replace('.', '-')]; if (!cik) { console.log(sym, 'no cik'); continue; }   // SEC writes BRK.B as BRK-B
   const dir = join(out, sym); mkdirSync(dir, {recursive: true});
   try {
     const subs = await (await fetch('/api/sec?f=subs&cik=' + cik)).json();

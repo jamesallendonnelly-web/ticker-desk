@@ -17,13 +17,25 @@ jobs:
         run: node scripts/public-guard.mjs
       - uses: actions/setup-node@v5
         with: { node-version: "22" }
-      - run: node scripts/segcap.mjs "$RUNNER_TEMP/cap" "${{ inputs.tickers }}"
+      - run: node scripts/segcap.mjs "$RUNNER_TEMP/cap" "$TICKERS"
         env:
+          TICKERS: ${{ inputs.tickers }}
           SEC_UA: TickerDesk personal research chucktheanalyst@gmail.com
       - name: Keep the capture on the seg-capture branch (gzipped)
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", TICKERS: "${{ inputs.tickers }}" }
         run: |
           cd "$RUNNER_TEMP/cap" && find . -type f -exec gzip -9 {} +
-          git init -q && git checkout -q -b seg-capture && git add -A
-          git -c user.name="Ticker Desk capture" -c user.email=noreply@anthropic.com commit -qm "Segment capture"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" seg-capture
+          if [ -z "$(ls -A)" ]; then echo "Nothing captured; the branch is left as it was"; exit 1; fi
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          # replace the captured companies' folders on the branch and keep everyone else's
+          B="$RUNNER_TEMP/branch"
+          if git clone -q --depth 1 -b seg-capture "$URL" "$B"; then
+            for d in *; do rm -rf "$B/$d"; cp -r "$d" "$B/$d"; done
+            cd "$B" && git add -A
+            git -c user.name="Ticker Desk capture" -c user.email=noreply@anthropic.com commit -qm "Segment capture: ${TICKERS:-default list}" || echo "No change"
+            git push -q "$URL" HEAD:seg-capture
+          else
+            git init -q && git checkout -q -b seg-capture && git add -A
+            git -c user.name="Ticker Desk capture" -c user.email=noreply@anthropic.com commit -qm "Segment capture"
+            git push -q "$URL" seg-capture
+          fi

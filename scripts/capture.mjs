@@ -20,7 +20,7 @@ const tick = await get('https://www.sec.gov/files/company_tickers_exchange.json'
 const cikOf = Object.fromEntries(tick.data.map(r => [r[2], r[0]]));
 const IR = JSON.parse(readFileSync(new URL('../public/ir.json', import.meta.url), 'utf8') || '{}');
 for (const sym of syms) {
-  const cik = cikOf[sym] || cikOf[sym.replace(/\..*$/, '')] || IR[sym]?.cik;
+  const cik = cikOf[sym] || cikOf[sym.replace('.', '-')] || cikOf[sym.replace(/\..*$/, '')] || IR[sym]?.cik;   // SEC writes BRK.B as BRK-B
   if (!cik) { console.log(sym, 'no CIK'); continue; }
   const dir = join(out, sym); mkdirSync(join(dir, 'r'), {recursive: true});
   try {
