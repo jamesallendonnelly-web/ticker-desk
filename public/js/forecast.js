@@ -62,6 +62,10 @@ export function forecast(p, m0, cv, opts = {}) {
   const need = {bank: ['nii', 'net interest income'], std: ['opIncome', 'operating income'], ins: ['premiumsEarned', 'premiums earned'], bdc: ['netInvIncome', 'net investment income']}[kind];
   if (!num(H(kind === 'bank' ? 'nii' : 'revenue', trail))) return {why: `The filings don't give ${kind === 'bank' ? 'net interest income' : 'revenue'} for the latest period, so estimates aren't built.`};
   if (!num(H(need[0], trail))) return {why: `The filings don't tag ${need[1]} for the latest period${p.ifrs ? ' (an IFRS filer)' : ''}, so estimates aren't built rather than guessed.`};
+  // a group that is mostly not insurance (Berkshire: premiums are about a quarter of revenue) isn't run off premiums,
+  // which would grow its railroad, utilities and manufacturing with the insurance book and hold its investment gains
+  if (kind === 'ins') { const rv = H('revenue', trail), pe = H('premiumsEarned', trail);
+    if (num(rv) && rv > 0 && pe < rv / 3) return {why: `Premiums earned are ${Math.round(pe / rv * 100)}% of revenue for the latest period, so most of the business isn't insurance: the insurer model, which runs everything off premiums, would misstate it.`}; }
 
   // Periods to estimate
   const fut = cv.future.slice(0, 5);

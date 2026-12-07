@@ -1,0 +1,179 @@
+{
+  "ticker": "BRK.B",
+  "type": "insurer",
+  "cls": "B",
+  "verified": "2026-12-07",
+  "fixture": "tests/fixtures/sec-BRK.B.json.gz",
+  "units": "USD millions, except per-share (USD, per Class B share)",
+  "tolerance": {
+    "amount": 0.5,
+    "perShare": 0.005,
+    "shares": 0.05
+  },
+  "notes": [
+    "Premiums earned, losses and underwriting expenses are the income statement's rows under Insurance and Other, the only group with insurance; Berkshire tags them only with that group, so the site had none.",
+    "Losses are insurance losses and loss adjustment expenses plus life, annuity and health insurance benefits ($57,307M + $4,379M in 2025), so the loss ratio sets all of the benefits against all of the premiums.",
+    "EPS is per Class B share ($31.04 in 2025); the filing shows it per Class A and per Class B, with no total. The site had taken the Class A row ($46,563) wherever the 10-Q's per-class figures didn't reach.",
+    "Pretax is earnings before income taxes, after equity method earnings ($82,459M in 2025, against $92,049M before them). Net income is net earnings attributable to Berkshire shareholders.",
+    "Premiums earned are about a quarter of revenue, so the insurer estimate model, which runs off premiums, isn't used. Berkshire has no reported debt total (notes payable are by group); not checked here."
+  ],
+  "sources": {
+    "K25": "10-K FY2025 (0001193125-26-083899)"
+  },
+  "figures": {
+    "revenue": {
+      "FY2025": [
+        371444,
+        "K25"
+      ],
+      "FY2024": [
+        371433,
+        "K25"
+      ],
+      "FY2023": [
+        364482,
+        "K25"
+      ]
+    },
+    "premiumsEarned": {
+      "FY2025": [
+        88902,
+        "K25"
+      ],
+      "FY2024": [
+        88257,
+        "K25"
+      ],
+      "FY2023": [
+        83403,
+        "K25"
+      ]
+    },
+    "lossesIncurred": {
+      "FY2025": [
+        61686,
+        "K25"
+      ],
+      "FY2024": [
+        60044,
+        "K25"
+      ],
+      "FY2023": [
+        61216,
+        "K25"
+      ]
+    },
+    "otherUwExp": {
+      "FY2025": [
+        17756,
+        "K25"
+      ],
+      "FY2024": [
+        16808,
+        "K25"
+      ],
+      "FY2023": [
+        15270,
+        "K25"
+      ]
+    },
+    "pretax": {
+      "FY2025": [
+        82459,
+        "K25"
+      ],
+      "FY2024": [
+        110376,
+        "K25"
+      ],
+      "FY2023": [
+        120166,
+        "K25"
+      ]
+    },
+    "netIncome": {
+      "FY2025": [
+        66968,
+        "K25"
+      ],
+      "FY2024": [
+        88995,
+        "K25"
+      ],
+      "FY2023": [
+        96223,
+        "K25"
+      ]
+    },
+    "epsBasic": {
+      "FY2025": [
+        31.04,
+        "K25"
+      ],
+      "FY2024": [
+        41.27,
+        "K25"
+      ],
+      "FY2023": [
+        44.27,
+        "K25"
+      ]
+    },
+    "assets": {
+      "FY2025": [
+        1222176,
+        "K25"
+      ],
+      "FY2024": [
+        1153881,
+        "K25"
+      ],
+      "FY2023": [
+        1069978,
+        "K25"
+      ]
+    },
+    "liabilities": {
+      "FY2025": [
+        502473,
+        "K25"
+      ],
+      "FY2024": [
+        502226,
+        "K25"
+      ],
+      "FY2023": [
+        499208,
+        "K25"
+      ]
+    },
+    "equity": {
+      "FY2025": [
+        717419,
+        "K25"
+      ],
+      "FY2024": [
+        649368,
+        "K25"
+      ],
+      "FY2023": [
+        561273,
+        "K25"
+      ]
+    },
+    "equityTotal": {
+      "FY2025": [
+        719703,
+        "K25"
+      ],
+      "FY2024": [
+        651655,
+        "K25"
+      ],
+      "FY2023": [
+        567509,
+        "K25"
+      ]
+    }
+  }
+}

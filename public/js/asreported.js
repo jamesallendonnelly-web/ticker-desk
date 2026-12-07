@@ -382,10 +382,16 @@ const FIX = [
   ['is', /:(EarningsPerShareDiluted|EarningsPerShareBasicAndDiluted|IncomeLossFromContinuingOperationsPerDilutedShare)$/, 'epsDiluted', {fill: true, noDer: true}],
   ['is', /:(EarningsPerShareBasic|EarningsPerShareBasicAndDiluted)$/, 'epsBasic', {fill: true, noDer: true}],
   ['is', /:(WeightedAverageNumberOfDilutedSharesOutstanding|WeightedAverageNumberOfShareOutstandingBasicAndDiluted)$/, 'sharesDiluted', {fill: true, noDer: true}],
+  // insurance lines a company shows only under one of its business groups (Berkshire's "Insurance and Other"): that
+  // group's row, when it is the only one (never one of several segments)
+  ['is', /:(PremiumsEarnedNet|PremiumsEarnedNetPropertyAndCasualty)$/, 'premiumsEarned', {fill: true, lone: true}],
+  ['is', /:(PolicyholderBenefitsAndClaimsIncurredNet|IncurredClaimsPropertyCasualtyAndLiability|LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1)$/, 'lossesIncurred', {fill: true, lone: true}],
+  ['is', /:(OtherUnderwritingExpense|InsuranceUnderwritingExpenses)$/, 'otherUwExp', {fill: true, lone: true}],
 ];
 // A line the company reports in some periods but whose statement for another period has no such row was nil then
 // (no buybacks that quarter, no debt that year): those periods get a reported zero, so every period has the line
-export function reconcile(stm, asRep) {
+// opt.cls: the traded share class's letter (Berkshire's B shares), whose per-share row fills a line shown only by class
+export function reconcile(stm, asRep, opt = {}) {
   if (!stm?.data || !asRep) return {stm, fixes: []};
   const data = {...stm.data}, fixes = [];
   const held = new Set((stm.held || []).filter(h => !h.fixed).map(h => h.line + '|' + h.key));
@@ -435,8 +441,22 @@ export function reconcile(stm, asRep) {
     const ok = x => re.test(x.concept) && (!o.label || o.label.test(x.label));
     const mains = t.rows.filter(x => !x.member && !x.abstract && ok(x));
     if (o.newest) mains.sort((a, b) => (a.nf ?? 0) - (b.nf ?? 0));   // the row of the newest filing first
-    const r = mains[0] || (o.fill ? (t.rows.find(x => x.member && ok(x) && /class a\b/i.test(x.label))
-        || t.rows.find(x => x.member && ok(x) && /common/i.test(x.label) && !/class [b-z]\b/i.test(x.label))) : null);
+    const cls = new RegExp(`class ${/^[A-Z]$/.test(opt.cls || '') ? opt.cls : 'a'}\\b`, 'i');
+    const r = mains[0] || (o.fill ? (t.rows.find(x => x.member && ok(x) && cls.test(x.label))
+        || (!opt.cls || opt.cls === 'A' ? t.rows.find(x => x.member && ok(x) && /common/i.test(x.label) && !/class [b-z]\b/i.test(x.label)) : null)) : null);
+    // a line shown only under one business group: one row per tag (losses beside life and health benefits, added),
+    // in the periods every one of them has a figure
+    let one = null;
+    if (!r && o.lone) {
+      const ls = t.rows.filter(x => x.member && !x.abstract && ok(x)), cs = ls.map(x => x.concept);
+      if (ls.length && new Set(cs).size === cs.length) {
+        one = {label: ls[0].label, vals: {}, der: {}};
+        for (const k of new Set(ls.flatMap(x => Object.keys(t.vals[x.key] || {})))) {
+          const vs = ls.map(x => t.vals[x.key]?.[k]); if (!vs.every(v => typeof v === 'number')) continue;
+          one.vals[k] = vs.reduce((a, b) => a + b, 0); if (ls.some(x => t.derived?.[x.key]?.[k])) one.der[k] = true;
+        }
+      }
+    }
     // no total row in a period: the parts it is split into there (continuing and discontinued operations), added
     if (o.parts) {
       const ps = t.rows.filter(x => x.member && !x.abstract && ok(x) && o.parts.test(x.label.split(':').pop().trim()));
@@ -455,12 +475,12 @@ export function reconcile(stm, asRep) {
         data[line] = {...(data[line] || {}), [k]: {v: 0, r: true, z: true}};
         fixes.push({line, key: k, label: lab(k), was: null, now: 0, name: 'not in that period\'s statement'});
       } }
-    if (!r) continue;
+    if (!r && !one) continue;
     // a filling line also takes the common holders' breakdown row where the total isn't shown (older filings
     // that split distributions between common and preferred holders)
-    const vals = {...(t.vals[r.key] || {})}, der = {...(t.derived?.[r.key] || {})};
+    const vals = one ? {...one.vals} : {...(t.vals[r.key] || {})}, der = one ? {...one.der} : {...(t.derived?.[r.key] || {})};
     for (const b of mains.slice(1)) for (const [k, v] of Object.entries(t.vals[b.key] || {})) if (vals[k] == null) { vals[k] = v; if (t.derived?.[b.key]?.[k]) der[k] = true; }
-    if (o.fill) for (const b of t.rows.filter(x => x.member && x.concept === r.concept && /common/i.test(x.label) && !/class [b-z]\b/i.test(x.label)))
+    if (o.fill && r) for (const b of t.rows.filter(x => x.member && x.concept === r.concept && /common/i.test(x.label) && !/class [b-z]\b/i.test(x.label)))
       for (const [k, v] of Object.entries(t.vals[b.key] || {})) if (vals[k] == null) { vals[k] = v; if (t.derived?.[b.key]?.[k]) der[k] = true; }
     let row = null;
     for (let [k, v] of Object.entries(vals)) {
@@ -474,7 +494,7 @@ export function reconcile(stm, asRep) {
       if (typeof cur === 'number' && Math.abs(cur - v) <= Math.max(0.005 * Math.abs(v), 5e5)) continue;
       row ||= (data[line] = {...(data[line] || {})});
       row[k] = der[k] ? {v, r: true, d: true} : {v, r: true};
-      fixes.push({line, key: k, label: lab(k), was: typeof cur === 'number' ? cur : null, now: v, name: r.label});
+      fixes.push({line, key: k, label: lab(k), was: typeof cur === 'number' ? cur : null, now: v, name: (r || one).label});
     }
   }
   // D&A the company tags with its own concept (Carvana; Turning Point Brands from 2024): the cash flow statement's

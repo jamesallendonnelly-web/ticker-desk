@@ -28,7 +28,9 @@ export function computeCtx(co0, o = {}) {
   const tr = [...(co.research?.transcripts || []), ...(o.calls || [])];
   const deep = tr.length ? {...(co.deep || {}), outlooks: withTranscripts(co.deep?.outlooks, tr)} : (co.deep || {});
   // The company's own statement tables correct or fill the standardized totals
-  const rec = reconcile(withDerived(co.stm, co.type), deep.asRep);
+  // (per-share rows shown only by class: the traded class's, Berkshire's B shares on BRK.B)
+  const cls = (String(co.capital?.traded || '').match(/Class([A-Z])(?:Member)?$/) || [])[1];
+  const rec = reconcile(withDerived(co.stm, co.type), deep.asRep, cls ? {cls} : {});
   const p = rec.stm, px = co.price, cur = p?.currency || px?.currency || 'USD';
   const type = co.type || 'standard';
   const fd = co.capital && px ? buildFdso(co.capital, px.last) : null;

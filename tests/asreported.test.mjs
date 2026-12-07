@@ -152,3 +152,26 @@ test('reconcile: D&A from continuing operations, and the row the company later s
   assert.ok(Math.abs(s2.data.da.FY2022.v - 147.3e6) < 1);
   assert.ok(Math.abs(s2.data.da.FY2024.v - 113.9e6) < 1);
 });
+
+test('reconcile: insurance lines shown under one business group, and per-share rows of the traded class', async () => {
+  const {reconcile} = await import('../public/js/asreported.js');
+  const stm = {annual: [{key: 'FY2025', label: 'FY25'}], quarters: [], data: {}};
+  const row = (concept, label, member) => ({key: concept + '|' + member, concept, label, member});
+  // Berkshire: premiums, losses and life benefits only under Insurance and Other; EPS only per Class A and Class B
+  const asRep = {is: {rows: [row('us-gaap:PremiumsEarnedNet', 'Insurance premiums earned: Insurance and Other', 'ins'),
+    row('us-gaap:LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1', 'Insurance losses and loss adjustment expenses: Insurance and Other', 'ins'),
+    row('us-gaap:PolicyholderBenefitsAndClaimsIncurredNet', 'Life, annuity and health insurance benefits: Insurance and Other', 'ins'),
+    row('us-gaap:EarningsPerShareBasic', 'Net earnings per average equivalent: Equivalent Class A', 'a'),
+    row('us-gaap:EarningsPerShareBasic', 'Net earnings per average equivalent: Equivalent Class B', 'b')],
+  vals: {'us-gaap:PremiumsEarnedNet|ins': {FY2025: 88902e6}, 'us-gaap:LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1|ins': {FY2025: 57307e6},
+    'us-gaap:PolicyholderBenefitsAndClaimsIncurredNet|ins': {FY2025: 4379e6}, 'us-gaap:EarningsPerShareBasic|a': {FY2025: 46563}, 'us-gaap:EarningsPerShareBasic|b': {FY2025: 31.04}}, derived: {}}};
+  const {stm: s2} = reconcile(stm, asRep, {cls: 'B'});
+  assert.equal(s2.data.premiumsEarned.FY2025.v, 88902e6);
+  assert.equal(s2.data.lossesIncurred.FY2025.v, 61686e6);     // losses and life benefits added
+  assert.equal(s2.data.epsBasic.FY2025.v, 31.04);             // Class B, not Class A
+  assert.equal(reconcile(stm, asRep).stm.data.epsBasic.FY2025.v, 46563);   // no traded class given: Class A, as before
+  // one of several segments is never taken for the total
+  const seg = {is: {rows: [row('us-gaap:PremiumsEarnedNet', 'Premiums earned: Personal Lines', 'p'), row('us-gaap:PremiumsEarnedNet', 'Premiums earned: Commercial Lines', 'c')],
+    vals: {'us-gaap:PremiumsEarnedNet|p': {FY2025: 60e9}, 'us-gaap:PremiumsEarnedNet|c': {FY2025: 10e9}}, derived: {}}};
+  assert.equal(reconcile(stm, seg).stm.data.premiumsEarned, undefined);
+});

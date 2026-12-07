@@ -59,6 +59,10 @@ statement doesn't split it), and there is no operating income line to read.
 **JPM** (Dec 7 2026; 49 figures, FY2023-FY2025, against the FY2025 10-K). Fixed on the way: preferred stock, which
 JPMorgan tags with its paid-in capital (it had been missing, so tangible common equity kept $20B of preferred).
 Loans are the credit note's retained loans, not the balance sheet's total with loans at fair value.
+**BRK.B** (Dec 7 2026; 33 figures, FY2023-FY2025, against the FY2025 10-K). Fixed on the way: premiums, losses
+(with life, annuity and health benefits) and underwriting expenses, which Berkshire tags only under Insurance and Other,
+and EPS per Class B share in every year (the site had taken the Class A row where the 10-Q's figures didn't reach).
+Premiums are a quarter of revenue, so the insurer estimate model isn't used; estimates need a model of the groups.
 How to verify the next company: `node scripts/golden-fixture.mjs TICKER`, read the statements of each 10-K and
 10-Q, write tests/golden/TICKER.json (MLM and CVNA show the format; per-share and share figures on today's split
 basis), fix what fails with a test, then `node scripts/verified.mjs` so the page shows the date.

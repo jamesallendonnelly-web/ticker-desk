@@ -21,7 +21,7 @@ const parse = g => parsed[g.ticker] ||= (() => {
   if (!fx.filings) return p;
   const later = laterQuarters(p, fx.filings);
   const asRep = {...buildAsReported(fx.filings, {annual: p.annual, quarters: [...p.quarters, ...later], splits: p.splits || []}), ...(later.length ? {laterQuarters: later} : {})};
-  return reconcile(withDerived(p, g.type || 'standard'), asRep).stm;
+  return reconcile(withDerived(p, g.type || 'standard'), asRep, g.cls ? {cls: g.cls} : {}).stm;
 })();
 
 for (const g of goldens) {

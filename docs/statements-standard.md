@@ -191,6 +191,10 @@ note under the tables names any years in another currency.
 - **Cash as the balance sheet shows it** (TPB). The cash tag for a date can be the cash flow statement's, which
   counts cash held for sale ($48.9M at the end of 2024 against $46.2M on the face). The balance sheet's cash row wins;
   the newest filing's row first, so a recast balance sheet's figure replaces the original (2023: $116.7M, not $117.9M).
+- **A line shown only under one business group** (BRK.B). Where the income statement has no total row and one
+  group's row per tag (Berkshire's premiums, losses and benefits under Insurance and Other), that row fills the line,
+  rows of different tags added; one of several segments is never taken. Per-share rows shown only by class fill from
+  the traded class (Class B on BRK.B), never another class's.
 - **One long-term debt row on the face** (TPB). "Notes payable and long-term debt" (or plain "long-term debt") below
   total current liabilities is the noncurrent debt, and where no current portion is on the face or tagged for the
   date, the total is that row: $293.6M at the end of 2025, not the 2032 notes' $300M principal.
