@@ -53,6 +53,19 @@ test('a later report that mislabels its cash flow columns does not overwrite the
   assert.deepEqual([cfo['Q2-2026'], cfo['Q3-2026']], [-7.015, -5.112]);
 });
 
+test('a blank is nil only in a column that shows most of the statement (Cronos)', () => {
+  const periods = {annual: [], quarters: [1, 2].map(q => ({key: `Q${q}-2023`, fy: 2023, q, end: ['2023-03-31', '2023-06-30'][q - 1]}))};
+  // a second-quarter report with a column of its own for the first quarter's net loss and opening cash, blank elsewhere
+  const rows = [['Net loss', 'us-gaap:NetIncomeLoss', [-19, -30]], ['Depreciation', 'us-gaap:DA', [null, 9]], ['CFO', 'us-gaap:CFO', [null, -59]],
+    ['Capex', 'us-gaap:Capex', [null, -4]], ['Buybacks', 'us-gaap:Buy', [null, -2]], ['Leases', 'us-gaap:Lease', [null, -1]], ['Other', 'us-gaap:Oth', [null, 3]],
+    ['Cash at beginning', 'us-gaap:CashBeg', [764, 764]]];
+  const q2 = {form: '10-Q', period: '2023-06-30', st: {cf: page([{end: '2023-03-31', months: 3}, {end: '2023-06-30', months: 6}], rows)}};
+  const cf = buildAsReported([q2], periods).cf;
+  assert.equal(cf.vals['us-gaap:CFO']?.['Q1-2023'], undefined);
+  assert.equal(cf.vals['us-gaap:CFO']?.['Q2-2023'], undefined);   // no first quarter, so no second quarter from the half year
+  assert.equal(cf.vals['us-gaap:NetIncomeLoss']['Q1-2023'], -19);
+});
+
 test('quarters the data feed lags on are filled from the filings, sign included', () => {
   const stm = {ok: true, fyEndMonth: 12, annual: [{key: 'FY2025', fy: 2025, start: '2025-01-01', end: '2025-12-31'}],
     quarters: [{key: 'Q4-2025', fy: 2025, q: 4, end: '2025-12-31'}, {key: 'Q1-2026', fy: 2026, q: 1, end: '2026-03-31', yStart: '2026-01-01', prevEnd: null, first: true}],

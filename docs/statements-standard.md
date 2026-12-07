@@ -220,3 +220,8 @@ note under the tables names any years in another currency.
 - **Mineral rights as PP&E where no PP&E is tagged** (NRP). A company that tags no PP&E but carries mineral rights
   (Natural Resource Partners: $367M at the end of 2025, depleted as it mines) gets them as its PP&E line, so
   depreciation and depletion estimates run on them instead of falling to zero. A PP&E tag always comes first.
+- **A blank is nil only in a column that shows most of the statement** (CRON). Cronos's 2024 10-Qs give the first
+  quarter's net loss and opening cash a column of their own, blank on every other line; those blanks were read as
+  nil, so 2023's first-quarter cash from operations showed $0 (it was −$47.7M) and the second quarter took the whole
+  half year. A column now counts only where it fills at least a third as many lines as the fullest one. The same fix
+  corrects a quarter's cash from operations at CLPT, GBDC and OBDC, and TPB's 2023 first and fourth quarter pretax.

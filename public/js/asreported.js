@@ -141,11 +141,11 @@ export function buildAsReported(filings, periods) {
   };
   for (const sk of ['is', 'bs', 'cf']) {
     let order = [];
-    const meta = {}, vals = {}, ytd = {}, derived = {}, zv = {}, zy = {}, cover = []; const ownSeen = new Set();
+    const meta = {}, vals = {}, ytd = {}, derived = {}, zv = {}, zy = {}, cover = [], dense = []; const ownSeen = new Set();
     let title = '';
     // where a cell goes: a balance at a date, a full year, a quarter, or year to date
     const place = (r, f, c, v, V, Y, strict, fi) => {
-      if (strict) { const cv = (cover[fi] ||= new Map()); cv.set(c.end + '|' + c.months, c); }
+      if (strict && dense[fi]?.has(c)) { const cv = (cover[fi] ||= new Map()); cv.set(c.end + '|' + c.months, c); }
       if (sk === 'bs' || c.months == null) { const p = quarterAt(c.end) || annualAt(c.end); if (p) set(V, r.key, p.key, v); const a = annualAt(c.end); if (a) set(V, r.key, a.key, v); return; }
       if (c.months >= 11) { const a = annualAt(c.end); if (a) set(V, r.key, a.key, v); const q4 = quarterAt(c.end); if (q4) set(Y, r.key, q4.fy + '|12', v); return; }
       const q = quarterAt(c.end); if (!q) return;
@@ -160,6 +160,10 @@ export function buildAsReported(filings, periods) {
       const t = f.st?.[sk]; if (!t?.rows?.length) return;
       title ||= t.title;
       const rows = keyRows(t.rows);
+      // a column that shows most of the statement's lines: only there is a blank a nil. Cronos's 2024 10-Qs put
+      // the first quarter's net loss and opening cash in columns of their own, blank everywhere else
+      const filled = t.cols.map((c, i) => t.rows.filter(r => !r.abstract && r.vals?.[i] != null).length), most = Math.max(0, ...filled);
+      dense[fi] = new Set(t.cols.filter((c, i) => filled[i] * 3 >= most));
       // order: the newest filing's order; a row only older filings have goes after the row before it there
       let prev = null, sec = '';
       for (const r of rows) {
@@ -172,14 +176,14 @@ export function buildAsReported(filings, periods) {
         if (!r.member) prev = r.key;
         // a line shown with no figures at all in this filing (not a header): nil in each of its columns
         const blank = r.abstract && !r.member && r.kind === 'm' && !/Abstract$|CommitmentsAndContingencies/.test(r.concept);
-        if (blank) t.cols.forEach(c => { if (c.end) place(r, f, c, 0, zv, zy, false); });
+        if (blank) t.cols.forEach(c => { if (c.end && dense[fi].has(c)) place(r, f, c, 0, zv, zy, false); });
         if (r.abstract) continue;
         meta[r.key].abstract = false;
         const shown = !r.member && r.kind === 'm' && r.vals.some(v => v != null);
         t.cols.forEach((c, i) => {
           if (!c.end) return; const v = r.vals[i];
           if (v != null) place(r, f, c, splitAdj(r, f, c, v), vals, ytd, true, fi);
-          else if (shown) place(r, f, c, 0, zv, zy, false);   // a blank in a line the filing shows is nil
+          else if (shown && dense[fi].has(c)) place(r, f, c, 0, zv, zy, false);   // a blank in a line the filing shows is nil
         });
       }
     });
