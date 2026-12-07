@@ -43,22 +43,22 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     if (!mobile) try {
       for (const b of ['fy', 'cy']) {
         const btn = page.locator(`#hm button[data-hb="${b}"]`); if (await btn.count()) { await btn.first().click({timeout: 5000}); await page.waitForTimeout(400); } else if (b === 'cy') break;
-        const hm = await page.$('#hm'); if (hm) { await hm.scrollIntoViewIfNeeded().catch(() => {}); console.log(`IMG ${s}-${name}-hm-${b} ${(await hm.screenshot({type: 'jpeg', quality: 60, scale: 'css'})).toString('base64')}`); }
+        const hm = page.locator('#hm'); if (await hm.count()) { await hm.scrollIntoViewIfNeeded().catch(() => {}); console.log(`IMG ${s}-${name}-hm-${b} ${(await hm.screenshot({type: 'jpeg', quality: 60, scale: 'css', timeout: 10000})).toString('base64')}`); }
       }
     } catch (e) { errs.push('hm ' + e.message.split('\n')[0]); }
     // the Financials tab's P&L table (desktop only), for checking the statements' cell marks
     if (!mobile) try {
       await page.goto(`${site}/#/t/${encodeURIComponent(s)}/financials`, {waitUntil: 'domcontentloaded', timeout: 90000});
       await page.waitForSelector('#pl table', {timeout: 60000}); await page.waitForTimeout(1500);
-      const pl = await page.$('#pl');
-      if (pl) console.log(`IMG ${s}-${name}-pl ${(await pl.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
+      const pl = page.locator('#pl');
+      if (await pl.count()) console.log(`IMG ${s}-${name}-pl ${(await pl.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
     } catch (e) { errs.push('pl ' + e.message.split('\n')[0]); }
     // Berkshire's Value review on the Valuation tab
     if (/^BRK/.test(s)) try {
       await page.goto(`${site}/#/t/${encodeURIComponent(s)}/valuation`, {waitUntil: 'domcontentloaded', timeout: 90000});
       await page.waitForSelector('#brk', {timeout: 60000}); await page.waitForTimeout(1500);
-      const b = await page.$('#brk');
-      if (b) console.log(`IMG ${s}-${name}-brk ${(await b.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
+      const b = page.locator('#brk');
+      if (await b.count()) console.log(`IMG ${s}-${name}-brk ${(await b.screenshot({type: 'jpeg', quality: 55, scale: 'css'})).toString('base64')}`);
     } catch (e) { errs.push('brk ' + e.message.split('\n')[0]); }
     // every tab draws (desktop only): its sections, the statement figures that open their filing, any page errors
     if (!mobile) for (const t of ['overview', 'financials', 'valuation', 'industry', 'research', 'sources']) try {
