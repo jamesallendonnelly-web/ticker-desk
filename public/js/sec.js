@@ -719,10 +719,12 @@ export function parseCompanyFacts(json) {
           const pb = prevQ.q === 1 ? (row[prevQ.key]?.b || 0) : basisOf(groups, prevE.since);
           // last reported: the earlier of the two figures' latest filings (repairStale reads it)
           const pSeen = prevQ.q === 1 ? sinceRow[prevQ.key] : prevE.filed, older = (a, b) => (a || '') < (b || '') ? a : b;
-          if (!groups?.length || cumE.adj) return {cum, prevCum, b: pb, since: older(cumE.filed, pSeen)};
+          // the tags of both figures, so a quarter can tell whether they're the line's own (see below)
+          const tag = tagOf(cumE), ptag = prevQ.q === 1 ? tagRow[prevQ.key] : tagOf(prevE);
+          if (!groups?.length || cumE.adj) return {cum, prevCum, b: pb, since: older(cumE.filed, pSeen), tag, ptag};
           const on = onBasis(cumE, pb, groups);
           if (!on) return null;
-          return {cum: on.val, prevCum, b: pb, since: on.val === cumE.val ? older(cumE.filed, pSeen) : older(on.since, pSeen)};
+          return {cum: on.val, prevCum, b: pb, since: on.val === cumE.val ? older(cumE.filed, pSeen) : older(on.since, pSeen), tag, ptag};
         };
         const putD = (y) => { const c = {v: y.cum - y.prevCum, d: true}; if (y.b) c.b = y.b; row[q.key] = c; sinceRow[q.key] = y.since; };
         // the year less its three reported quarters, when all four are on one basis (see below)
@@ -742,6 +744,10 @@ export function parseCompanyFacts(json) {
           // a three-month fact that repeats the year-to-date total is a mislabeled context: use the difference
           const y = q.q > 1 ? ytdDiff() : null;
           if (y && Math.abs(de.val - y.cum) <= 0.005 * Math.abs(y.cum) && Math.abs(y.prevCum) > 0.01 * Math.abs(y.cum)) { putD(y); continue; }
+          // a three-month fact under a lower-priority tag than the year to date's, which gives another figure: the
+          // difference on the line's own tag (Cronos tags only the income statement's part of depreciation by quarter,
+          // the cash flow statement's whole D&A year to date: 2025's second quarter was $0.9M against $4.2M)
+          if (y && q.q < 4 && y.ptag === y.tag && tagOf(de) > y.tag && Math.abs(de.val - (y.cum - y.prevCum)) > 0.005 * Math.max(Math.abs(y.cum), Math.abs(de.val))) { putD(y); continue; }
           put(q.key, de); continue;
         }
         let y = ytdDiff();

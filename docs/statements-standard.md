@@ -225,3 +225,9 @@ note under the tables names any years in another currency.
   nil, so 2023's first-quarter cash from operations showed $0 (it was −$47.7M) and the second quarter took the whole
   half year. A column now counts only where it fills at least a third as many lines as the fullest one. The same fix
   corrects a quarter's cash from operations at CLPT, GBDC and OBDC, and TPB's 2023 first and fourth quarter pretax.
+- **A second or third quarter on the line's own tag** (CRON). When a quarter's three-month figure sits under a lower
+  tag than the year-to-date figures and disagrees with their difference, the difference wins, so the quarters add up
+  to the year on one definition. Cronos tags only the income statement's part of depreciation by quarter (2025's
+  second quarter: $0.9M) and the cash flow statement's whole D&A year to date ($4.2M); its 2026 D&A estimate had
+  fallen to half of 2025's. The same rule moves quarters of stock pay at EVC, CVNA, HTGC, CLPT, NRP and Clear (YOU.L),
+  QURE's D&A, and RYN's third-quarter 2024 capex onto its capital expenditures line ($16.2M, not $24.0M).

@@ -64,3 +64,11 @@ test('mineral rights fill PP&E where a company tags no PP&E (NRP), and never rep
   const both = parseCompanyFacts({facts: {'us-gaap': {...base, PropertyPlantAndEquipmentNet: {units: {USD: [bal(900e6, 'k2025', 2025)]}}}}});
   assert.equal(both.data.ppe?.FY2025?.v, 900e6);
 });
+
+test("a quarter under a lower tag than its year to date's is the difference on the line's own tag (Cronos D&A)", () => {
+  const f = (start, end, val, fp) => ({start, end, val, form: '10-Q', fy: 2025, fp, filed: '2025-11-06', accn: 'q' + fp});
+  const dda = [f('2025-01-01', '2025-03-31', 2.84e6, 'Q1'), f('2025-01-01', '2025-06-30', 7.04e6, 'Q2'), f('2025-01-01', '2025-09-30', 10.57e6, 'Q3')];
+  const part = [f('2025-04-01', '2025-06-30', 0.87e6, 'Q2'), f('2025-07-01', '2025-09-30', 0.35e6, 'Q3')];
+  const p = parseCompanyFacts({facts: {'us-gaap': {...facts['us-gaap'], DepreciationDepletionAndAmortization: {units: {USD: dda}}, DepreciationAndAmortization: {units: {USD: part}}}}});
+  assert.deepEqual(['Q1-2025', 'Q2-2025', 'Q3-2025'].map(k => Math.round(p.data.da?.[k]?.v / 1e4) / 100), [2.84, 4.2, 3.53]);
+});
