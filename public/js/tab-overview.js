@@ -3,7 +3,7 @@ import {loadBench} from './data.js';
 import {claimsOf} from './model.js';
 import {insiderBuckets} from './text.js';
 import {RANGES, rangeStart, rebase, bigMoves, filingEvents, reasonFor, quarterFor, sectorEtf} from './movechart.js';
-import {guidanceHistory, guideMatrix, spotOf} from './guidance.js';
+import {guidanceHistory, guideMatrix, spotOf, spotKpi} from './guidance.js';
 import {periodTable} from './ptable.js';
 import {compsLookup} from './retail.js';
 import {MINUS, f0, f1, short, fmt, dateFmt} from './fmt.js';
@@ -316,7 +316,7 @@ function guideHistory(deep, m, kpis, fv) {
     ${table(open, 'Guidance history')}
     ${older.length ? `<details class="more"><summary>Older guidance (${older.length} figures)</summary>${table(older, 'Older guidance')}</details>` : ''}`;
 }
-export function retailSection({co, type, kpis, cur}) {
+export function retailSection({co, type, kpis, cur, spot}) {
   if (!showKpis({type, kpis})) return '';
   const deep = co.deep || {};
   const unit = (kpis.find(r => r.stores)?.stores.what || (type === 'restaurant' ? 'restaurants' : 'stores'));
@@ -325,12 +325,14 @@ export function retailSection({co, type, kpis, cur}) {
   const rows = kpis.slice(0, 24);
   if (!rows.length) return `<section id="kpi"><h2>${type === 'restaurant' ? 'Restaurant' : 'Retail'} KPIs</h2><p class="note">${deep.outlooks ? `No comparable sales, ${unit} counts or AUV found in the ${Object.keys(deep.outlooks).length} earnings releases read, the latest 10-Q and 10-K, or the company's tagged filings.` : 'Reading the earnings releases…'}</p></section>`;
   const money = v => fmt.cm(v, cur);
+  let nChk = 0;
+  const ck = (r, f) => spotKpi(spot, r.label, f, r[f]) ? (nChk++, ' <span class="vchk" title="Checked against the source">✓</span>') : '';
   const tag = x => x?.src ? srcTag(x.src.kind, x.src.url, x.src.date) : '';
   const cols = rows.map(r => ({key: r.label, sort: r.end || r.date, label: esc(r.label), r}));
   const has = f => rows.some(f);
   const def = [
-    has(r => r.comps) && {label: 'Comparable sales', cell: c => c.r.comps ? {html: fmt.pct1(c.r.comps.v) + tag(c.r.comps), cls: c.r.comps.v < 0 ? 'neg' : ''} : null},
-    has(r => r.stores) && {label: `${esc(Unit)} at quarter end`, cell: c => c.r.stores ? c.r.stores.n.toLocaleString('en-US') + tag(c.r.stores) : null},
+    has(r => r.comps) && {label: 'Comparable sales', cell: c => c.r.comps ? {html: fmt.pct1(c.r.comps.v) + ck(c.r, 'comps') + tag(c.r.comps), cls: c.r.comps.v < 0 ? 'neg' : ''} : null},
+    has(r => r.stores) && {label: `${esc(Unit)} at quarter end`, cell: c => c.r.stores ? c.r.stores.n.toLocaleString('en-US') + ck(c.r, 'stores') + tag(c.r.stores) : null},
     has(r => r.opened) && {label: 'Openings in the quarter', cell: c => !c.r.opened ? null : c.r.opened.computed
       ? {html: c.r.opened.n.toLocaleString('en-US'), cls: 'calc'} : c.r.opened.n.toLocaleString('en-US') + tag(c.r.opened)},
     has(r => r.netNew) && {label: `Net new ${esc(unit)} in the quarter`, cell: c => !c.r.netNew ? null : c.r.netNew.computed
@@ -349,7 +351,7 @@ export function retailSection({co, type, kpis, cur}) {
   return `<section id="kpi"><h2>${type === 'restaurant' ? 'Restaurant' : 'Retail'} KPIs</h2>
     ${chart ? `<div class="combos">${chart}</div>` : ''}
     ${periodTable({corner: 'Quarter', cols, rows: def, caption: `${type === 'restaurant' ? 'Restaurant' : 'Retail'} KPIs`})}
-    <p class="note">Comps, ${unit} at the quarter end, openings, net new ${unit} and AUV are as the company states them (a fourth quarter's openings stated for the whole year are cut to the quarter, shaded), read from every earnings release, the supplements and decks filed with them, the earnings calls, each 10-Q and 10-K, and the counts it tags in its filings. ${srcKey(kinds)} Net unit growth is worked out here (${unit} at the quarter end ÷ a year earlier − 1), and so is net new where the company doesn't state it (shaded: the change from the quarter before). AUV stays on the basis the company gives; ${ctag} sales per ${unit === 'restaurants' ? 'restaurant' : 'unit'} is Claude's figure on its own row: the last four quarters' revenue ÷ the average of this and last year's ${unit} counts, so it includes online and other revenue.</p></section>`;
+    <p class="note">Comps, ${unit} at the quarter end, openings, net new ${unit} and AUV are as the company states them (a fourth quarter's openings stated for the whole year are cut to the quarter, shaded), read from every earnings release, the supplements and decks filed with them, the earnings calls, each 10-Q and 10-K, and the counts it tags in its filings. ${srcKey(kinds)} Net unit growth is worked out here (${unit} at the quarter end ÷ a year earlier − 1), and so is net new where the company doesn't state it (shaded: the change from the quarter before). AUV stays on the basis the company gives; ${ctag} sales per ${unit === 'restaurants' ? 'restaurant' : 'unit'} is Claude's figure on its own row: the last four quarters' revenue ÷ the average of this and last year's ${unit} counts, so it includes online and other revenue.${nChk ? ` ✓ marks a figure checked by reading its source (${dateFmt(spot.on)}).` : ''}</p></section>`;
 }
 
 // ---------- trend charts: an amount as bars, with up to two ratios as lines on a % axis ----------

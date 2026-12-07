@@ -22,3 +22,7 @@ reads), compare line by line, fix any misread with a test, then add the confirme
   the whole range.
 - Not yet: retail KPIs (comps, store counts) and the Guidance history columns. Price-move callouts aren't read
   from text: each is tied to the results date or 8-K filed that week and links to it.
+
+## Retail KPIs
+
+`kpis` entries mark comparable sales and store counts the same way: the quarter label, the field (`comps` or `stores`), the value and the date of the source it was read from. A cell gets the ✓ only while the page reads the same value from that same source. Checked on 2026-12-07: Kohl's 3Q26 comparable sales +1.2% (release of 2026-11-24, "comparable sales increased 1.2%") and Warby Parker's 364 stores at the end of 3Q26 (release of 2026-11-05, "ending Q3 with 364 stores"). Kohl's 1,149 stores come from its 10-Q and stay unchecked until that line is read.

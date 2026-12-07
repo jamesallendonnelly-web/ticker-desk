@@ -1,5 +1,5 @@
 {
- "_about": "Guidance figures read automatically from earnings releases, checked by reading the release on SEC EDGAR (docs/spotcheck.md). Each entry is a figure as the release gives it; the page marks a figure checked only while what it reads still matches.",
+ "_about": "Guidance figures read automatically from earnings releases, checked by reading the release on SEC EDGAR (docs/spotcheck.md). Each entry is a figure as the release gives it; retail KPIs (comparable sales, store counts) the same way. The page marks a figure checked only while what it reads still matches.",
  "AMZN": {"on": "2026-12-07", "guidance": [
   {"date": "2026-10-29", "metric": "revenue", "period": "Q4 2026", "low": 240000000000, "high": 247000000000},
   {"date": "2026-10-29", "metric": "opIncome", "period": "Q4 2026", "low": 28500000000, "high": 33500000000},
@@ -7,14 +7,16 @@
  "WRBY": {"on": "2026-12-07", "guidance": [
   {"date": "2026-11-05", "metric": "revenue", "period": "FY2026", "low": 966000000, "high": 976000000},
   {"date": "2026-11-05", "metric": "adjEbitda", "period": "FY2026", "low": 117000000, "high": 119000000},
-  {"date": "2026-11-05", "metric": "openings", "period": "FY2026", "low": 50, "high": 50}]},
+  {"date": "2026-11-05", "metric": "openings", "period": "FY2026", "low": 50, "high": 50}],
+  "kpis": [{"label": "3Q26", "field": "stores", "v": 364, "date": "2026-11-05"}]},
  "KSS": {"on": "2026-12-07", "guidance": [
   {"date": "2026-11-24", "metric": "comps", "period": "FY2026", "low": 0, "high": 0.005},
   {"date": "2026-11-24", "metric": "revenueGrowth", "period": "FY2026", "low": 0, "high": 0.005},
   {"date": "2026-11-24", "metric": "opIncomeMargin", "period": "FY2026", "low": 0.047, "high": 0.049},
   {"date": "2026-11-24", "metric": "comps", "period": "Q4 2026", "low": 0, "high": 0.02},
   {"date": "2026-11-24", "metric": "revenueGrowth", "period": "Q4 2026", "low": 0, "high": 0.02},
-  {"date": "2026-11-24", "metric": "opIncomeMargin", "period": "Q4 2026", "low": 0.04, "high": 0.044}]},
+  {"date": "2026-11-24", "metric": "opIncomeMargin", "period": "Q4 2026", "low": 0.04, "high": 0.044}],
+  "kpis": [{"label": "3Q26", "field": "comps", "v": 0.012, "date": "2026-11-24"}]},
  "CVNA": {"on": "2026-12-07", "guidance": [
   {"date": "2026-10-28", "metric": "adjEbitda", "period": "FY2026", "low": 2700000000, "high": 3000000000}]}
 }
