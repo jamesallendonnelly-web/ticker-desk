@@ -484,6 +484,17 @@ async function loadFdic(co, fresh) {
 export async function loadBench(sym, fresh = false) { return (await loadPrice(sym, fresh)).px; }
 // The price alone (the home page's watchlist)
 export const quote = sym => loadPrice(sym, false).then(r => r.px).catch(() => null);
+// Short interest: FINRA's twice-monthly reports for the last 13 months, oldest first
+export function parseShort(rows) {
+  if (!Array.isArray(rows)) return null;
+  const out = rows.filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r?.settlementDate) && Number.isFinite(+r.currentShortPositionQuantity))
+    .map(r => ({date: r.settlementDate, short: +r.currentShortPositionQuantity, adv: Number.isFinite(+r.averageDailyVolumeQuantity) ? +r.averageDailyVolumeQuantity : null,
+      days: Number.isFinite(+r.daysToCoverQuantity) ? +r.daysToCoverQuantity : null}))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const d = out.filter((r, i) => i === out.length - 1 || r.date !== out[i + 1].date);   // a revised report: the later row
+  return d.length ? d : null;
+}
+export const loadShort = sym => getSaved(`/api/px?f=si&s=${encodeURIComponent(sym)}`, {}).then(r => parseShort(r.body)).catch(() => null);
 // Every daily close there is, for the chart's Max range (loaded only when Max is pressed)
 const maxCache = new Map();
 export function loadMax(sym) {

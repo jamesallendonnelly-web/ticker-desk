@@ -8,7 +8,7 @@ import {MINUS, f2, fmt, setCoUnit, dateFmt} from './fmt.js';
 import {stmPrice, computeCtx} from './compute.js';
 import {asRepSection, capSection, roeSection, roicSection, statements, typeSection} from './tab-financials.js';
 import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection} from './tab-industry.js';
-import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, wireHead} from './tab-overview.js';
+import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, shortLine, wireHead} from './tab-overview.js';
 import {eventsSection, paySection, researchSection} from './tab-research.js';
 import {checksSection, filingsSection, materialsSection, notesSection, tagMapSection} from './tab-sources.js';
 import {bridgeOf, bridgeSection, brkSection, ctxB, dcfUI, modelSection, valueSection, wireModel} from './tab-valuation.js';
@@ -400,6 +400,7 @@ function render(co) {
   wireTables();
   wireModel(co);
   if (px && $('#chart')) firstChart(co, ctx.mv || m, store.get('range2', 'ytd'));
+  if (px && $('#si')) shortLine(co, ctx.shares?.value);
   if ($('#dcfbox') && m && !co.financial && ctx.dc) dcfUI(co, ctx.mv, val, cur, ctx.dc);
   tipify($('#app'));
   wireHead(ctx);

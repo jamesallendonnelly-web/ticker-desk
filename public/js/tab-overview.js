@@ -1,5 +1,5 @@
 // The Overview tab: price chart, capital structure, key financials, the header's multiples, guidance, KPIs and charts.
-import {loadBench, loadMax} from './data.js';
+import {loadBench, loadMax, loadShort} from './data.js';
 import {claimsOf} from './model.js';
 import {insiderBuckets} from './text.js';
 import {RANGES, rangeStart, rebase, bigMoves, filingEvents, reasonFor, quarterFor, sectorEtf} from './movechart.js';
@@ -11,10 +11,10 @@ import {stmPrice, latestOutlook} from './compute.js';
 import {$, esc, etTime, niceStep, num, showKpis, store, tipify} from './ui.js';
 
 // The price chart comes first on the page
-export function priceSection({co}) {
+export function priceSection({co}) {  // the short interest line under it is filled by shortLine
   const px = co.price;
   const rng = px && num(px.hi52) ? `<p class="note">52-week range ${fmt.price(px.lo52, px.currency)} to ${fmt.price(px.hi52, px.currency)}; <span class="${px.last >= px.hi52 ? 'up' : 'dn'}">${fmt.pct(px.last / px.hi52 - 1)}</span> from the high.</p>` : '';
-  return `<section id="snap"><h2>Price</h2>${px ? `<div class="chart"><div class="rng" role="group" aria-label="Chart range">${RANGES.map(r => `<button type="button" data-r="${r}">${r.toUpperCase()}</button>`).join('')}</div><div id="chlg" class="chlg"></div><div id="chart"></div><div id="moves" class="moves"></div><div id="insl" class="insl"></div><div id="insch"></div><div id="instop" class="instop"></div></div>${rng}` : '<p class="note">No price.</p>'}</section>`;
+  return `<section id="snap"><h2>Price</h2>${px ? `<div class="chart"><div class="rng" role="group" aria-label="Chart range">${RANGES.map(r => `<button type="button" data-r="${r}">${r.toUpperCase()}</button>`).join('')}</div><div id="chlg" class="chlg"></div><div id="chart"></div><div id="moves" class="moves"></div><div id="insl" class="insl"></div><div id="insch"></div><div id="instop" class="instop"></div></div>${rng}<p id="si" class="note" hidden></p>` : '<p class="note">No price.</p>'}</section>`;
 }
 
 // Hover or touch on the relative chart: a line at the nearest day, with the date and each line's change
@@ -414,4 +414,25 @@ export function chartsSection({m, co, type, cur}) {
   const figs = set.map(s => comboSvg(m, s, cur)).filter(Boolean);
   return figs.length ? `<section id="trend"><h2>Charts</h2><div class="combos">${figs.join('')}</div>
     <p class="note">Bars are amounts, lines are ratios on the right-hand % axis. Same years as the tables below (the last column is the latest twelve months); the key shows the latest value.</p></section>` : '';
+}
+
+// Short interest under the price chart: FINRA's latest twice-monthly report, against the shares outstanding and a year
+// earlier (US listings; loaded after the page draws)
+const siCache = new Map();
+export function shortLine(co, shares) {
+  // SEC filers only (a London or Stockholm listing has no FINRA report); BRK.B asked for as BRK-B
+  const el = $('#si'); if (!el || !co?.sym || !co.entry?.cik) return;
+  if (!siCache.has(co.sym)) siCache.set(co.sym, loadShort(co.sym.replace('.', '-')));
+  siCache.get(co.sym).then(rows => {
+    const box = $('#si'); if (!box || !rows?.length) return;
+    box.innerHTML = shortText(rows, shares); box.hidden = false;
+  });
+}
+export function shortText(rows, shares) {
+  const L = rows.at(-1), P = rows.at(-2), Y = [...rows].reverse().find(r => Date.parse(L.date) - Date.parse(r.date) >= 330 * 864e5);
+  const mm = v => v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v / 1e3) + 'K';
+  const ch = (a, b) => { const c = a / b - 1; return `<span class="${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? '+' : '−'}${(Math.abs(c) * 100).toFixed(0)}%</span>`; };
+  const d = new Date(L.date + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
+  return `Short interest ${mm(L.short)} shares on ${esc(d)}${num(shares) && shares > 0 ? `, ${(L.short / shares * 100).toFixed(1)}% of shares outstanding` : ''}${num(L.days) ? `, ${L.days.toFixed(1)} days to cover` : ''}`
+    + `${P ? `; ${ch(L.short, P.short)} on the report before` : ''}${Y ? ` and ${ch(L.short, Y.short)} on a year earlier (${mm(Y.short)})` : ''}. <a href="https://www.finra.org/finra-data/browse-catalog/equity-short-interest" target="_blank" rel="noopener">FINRA</a>, twice a month.`;
 }

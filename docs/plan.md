@@ -153,7 +153,11 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
   turned into transcripts with Cloudflare Workers AI's free speech-to-text where no transcript exists.
 - **Callout reasons**: earnings dates and 8-K items mark the date automatically; Claude writes the one-line
   reason from the release or filing, with a source link, labelled "Claude" until checked.
-- Later: Form 4/13D/13F hub, FINRA short interest, alerts (web push or Telegram), screens, comps.
+- **Short interest**: done Dec 7 2026. Under the price chart, FINRA's latest twice-monthly report (its public API,
+  no key): shares short, % of shares outstanding, days to cover, change on the report before and on a year earlier.
+- **Max range** on the price chart: done Dec 7 2026, loaded only when pressed. Stooq refuses the build and probe
+  runners, so it is usually Nasdaq's ten years; Yahoo's full history only where both fail.
+- Later: Form 4/13D/13F hub, alerts (web push or Telegram), screens, comps.
 - **Yahoo dropped** (Dec 5 2026; its terms forbid this use): statements only from EDGAR, search only from SEC's
   ticker list; /api/yf removed. Yahoo's chart stays as the last-resort price after Stooq and Nasdaq (James's call), and as the last-resort FX rate
   after FRED, which Workers can't reach (James, Dec 6 2026);

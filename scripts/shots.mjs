@@ -39,6 +39,7 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     const hit = page.locator('#trend .hit').last();
     if (await hit.count()) try { await hit.scrollIntoViewIfNeeded({timeout: 5000}); await hit.hover({timeout: 5000}); await page.waitForTimeout(300);
       await page.screenshot({path: `shots/${s}-${name}-trend.png`}); } catch (e) { errs.push('trend hover ' + e.message.split('\n')[0]); }
+    console.log(`SI ${s} ${(await page.locator('#si').textContent({timeout: 3000}).catch(() => '(none)')).replace(/\s+/g, ' ')}`);
     // the price chart on Max (desktop only): the full history loads when pressed
     if (!mobile) try {
       const mx = page.locator('.rng button[data-r="max"]');
