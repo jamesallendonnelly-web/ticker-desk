@@ -74,8 +74,8 @@ function loaders(f, s) {
     L.push(...YAHOO.map(h => () => grab(`${h}/v8/finance/chart/${encodeURIComponent(yahooSym(s))}?range=${f === 'max' ? 'max' : '5y'}&interval=1d&includePrePost=false`, BROWSER, isJSON, 'Yahoo')));
   }
   if (f === 'si') {
-    // the symbol as FINRA writes it: CVNA; a share class tried as BRK.B, BRK/B, BRK B
-    const syms = [...new Set([s, s.replace(/[.-]/, '.'), s.replace(/[.-]/, '/'), s.replace(/[.-]/, ' ')])];
+    // the symbol as FINRA writes it: CVNA; a share class as BRKB (FINRA's form for Berkshire's B shares), then BRK-B, BRK.B
+    const syms = [...new Set([s.replace(/[.-]/, ''), s, s.replace(/[.-]/, '.')])];
     const from = ymd(new Date(Date.now() - 400 * 86400000)), to = ymd(new Date(Date.now() + 86400000));
     for (const x of syms) L.push(() => grab('https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest',
       {'User-Agent': UA, 'Content-Type': 'application/json', Accept: 'application/json'}, b => head(b, 2).startsWith('[{'), 'FINRA', 'application/json',
