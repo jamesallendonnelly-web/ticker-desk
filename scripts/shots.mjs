@@ -87,6 +87,16 @@ for (const [name, viewport, dpr, mobile] of sizes) {
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     console.log(`${s} ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;
   }
+  // the screen: every built company, once today's quotes are in
+  try {
+    await page.goto(`${site}/#/s`, {waitUntil: 'domcontentloaded', timeout: 90000});
+    await page.waitForSelector('table.scr', {timeout: 60000});
+    await page.waitForFunction(() => /at today's prices\./.test(document.querySelector('#app .sub')?.textContent || ''), null, {timeout: 60000}).catch(() => {});
+    console.log(`SCREEN ${name} ${await page.locator('table.scr tbody tr').count()} rows | ${(await page.locator('#app p.sub').first().textContent()).replace(/\s+/g, ' ').slice(0, 120)}`);
+    console.log(`IMG screen-${name} ${(await page.screenshot({type: 'jpeg', quality: 50, scale: 'css'})).toString('base64')}`);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+    console.log(`screen ${name}: ${wide ? 'SIDEWAYS SCROLL' : 'fits'}${errs.length ? ' errors: ' + errs.join(' | ') : ''}`); errs.length = 0;
+  } catch (e) { console.log(`screen ${name}: failed ${e.message.split('\n')[0]}`); }
   await ctx.close();
 }
 await browser.close();
