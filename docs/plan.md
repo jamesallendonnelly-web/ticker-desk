@@ -167,7 +167,9 @@ change; redraws folded together; off-screen sections not laid out. AMZN first op
 - **Holders (13D/13G)**: done Dec 7 2026. On the Research tab, each holder of 5% or more from its latest structured
   Schedule 13D or 13G (EDGAR XML since December 2024): stake, shares, form and kind, change on its previous filing,
   exits under 5%, and the stakes the company itself has reported in others. Older text filings are counted, not read.
-- Later: Form 4 and 13F hub, alerts (web push or Telegram), filters on the screen.
+- **Screen filters**: done Dec 7 2026. Name or ticker, SIC division, and limits on P/E, EV/EBITDA or P/TBV, ROIC or
+  ROE, revenue growth and leverage, saved on the device; a limit leaves out a company without that figure.
+- Later: Form 4 and 13F hub, alerts (web push or Telegram).
 - **Yahoo dropped** (Dec 5 2026; its terms forbid this use): statements only from EDGAR, search only from SEC's
   ticker list; /api/yf removed. Yahoo's chart stays as the last-resort price after Stooq and Nasdaq (James's call), and as the last-resort FX rate
   after FRED, which Workers can't reach (James, Dec 6 2026);

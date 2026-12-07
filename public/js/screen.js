@@ -2,7 +2,7 @@
 // financials), on calendar years, from the figures the build saves (index.json "pr", peers.js), re-priced with
 // today's quotes as they arrive. Like the peer table, every row is the model on filed figures: no research numbers.
 import {builtIndex, quote} from './data.js';
-import {atYear, median, PEER_V, repriced} from './peers.js';
+import {atYear, divOf, median, PEER_V, repriced} from './peers.js';
 import {fmt} from './fmt.js';
 import {$, esc, num, store} from './ui.js';
 
@@ -20,12 +20,27 @@ function columns(k, y1, y2, levL, levU) {
   return [...pe, ['tbv', `${k === 'bdc' ? 'P / NAV' : 'P / TBV'} ${cy(y1)}`, s => atYear(s, s.m.tbv, y1), X], ['dy', `Dividend yield ${cy(y1)}`, s => atYear(s, s.m.dy, y1), P], ...tail];
 }
 
+// The filters: a name or ticker, the SIC division, and limits on the figures every kind shares (P/E, the main
+// multiple, the return, revenue growth, the leverage measure). A limit leaves out a row without that figure.
+const FILT = [['pe', 'P / E this year, at most', 'x'], ['mm', 'EV / EBITDA or P / TBV this year, at most', 'x'], ['ret', 'ROIC or ROE, at least', '%'], ['g', 'Revenue growth, at least', '%'], ['lev', 'Leverage this year, at most', 'x']];
+const fnum = v => { const x = parseFloat(String(v ?? '').replace(/[%x,\s]/gi, '')); return isFinite(x) ? x : null; };
+export function passes(r, f, y1) {
+  const s = r.s;
+  if (f.q) { const q = f.q.trim().toLowerCase(); if (q && !r.t.toLowerCase().includes(q) && !r.name.toLowerCase().includes(q)) return false; }
+  if (f.div && (divOf(s.sic)?.[2] || 'other') !== f.div) return false;
+  const lim = (id, v, ok) => { const L = fnum(f[id]); return L == null || (num(v) && ok(v, L)); };
+  const mm = s.k === 'std' ? atYear(s, s.m.ev, y1) : atYear(s, s.m.tbv, y1), pe = atYear(s, s.m.pe, y1), lev = atYear(s, s.lev?.vals, y1);
+  return lim('pe', pe, (v, L) => v > 0 && v <= L) && lim('mm', mm, (v, L) => v > 0 && v <= L) && lim('ret', s.ret, (v, L) => v * 100 >= L) &&
+    lim('g', s.g, (v, L) => v * 100 >= L) && lim('lev', s.lev?.unit === 'p' ? null : lev, (v, L) => v <= L);
+}
+
 function draw(idx) {
   const y1 = new Date().getUTCFullYear(), y2 = y1 + 1;
   const all = Object.entries(idx).filter(([, v]) => v?.pr?.v === PEER_V).map(([t, v]) => ({t, name: nameOf(v.name || t), s: px.get(t)?.last ? repriced(v.pr, px.get(t).last) : v.pr, at: v.at}));
-  const sort = store.get('screenSort', {});
+  const sort = store.get('screenSort', {}), f = store.get('screenFilter', {});
+  const shown = all.filter(r => passes(r, f, y1));
   const tables = KINDS.map(([k, title]) => {
-    const rows = all.filter(r => r.s.k === k);
+    const rows = shown.filter(r => r.s.k === k);
     if (!rows.length) return '';
     // the most common leverage measure for the kind (CET1 for banks, debt ÷ equity for BDCs)
     const levs = rows.map(r => r.s.lev?.label).filter(Boolean), levL = levs.sort((a, b) => levs.filter(x => x === b).length - levs.filter(x => x === a).length)[0] || 'Leverage';
@@ -42,17 +57,37 @@ function draw(idx) {
   }).join('');
   const nLive = all.filter(r => px.get(r.t)?.last).length;
   const priced = nLive === all.length ? 'today\'s prices' : nLive ? `today's prices for ${nLive} of ${all.length} so far, the rest at the price when their page was built` : 'the price when each page was built, while today\'s quotes load';
-  return `<div class="wrap"><p class="eyebrow" style="margin-top:1rem"><a href="#/">Ticker Desk</a></p><h1>Screen</h1>
-    <p class="sub">Every company built here, on calendar years so different fiscal years line up, at ${priced}. Tap a column to sort.</p>${tables || '<p>No companies are built yet.</p>'}
-    <p class="note">Every row is the model on the company's filed figures and guidance; your own numbers aren't used here, so the rows compare like with like. Enterprise value and net debt leave operating leases out. A dash is a loss, a negative figure or a year the company's model doesn't reach. Market caps are in each company's statement currency.</p></div>`;
+  const nf = Object.values(f).filter(v => String(v ?? '').trim()).length;
+  return `<p class="sub">${nf ? `${shown.length} of ${all.length} companies pass the filters` : `All ${all.length} companies built here`}, on calendar years so different fiscal years line up, at ${priced}. Tap a column to sort.</p>${tables || (all.length ? '<p>No company passes these filters.</p>' : '<p>No companies are built yet.</p>')}
+    <p class="note">Every row is the model on the company's filed figures and guidance; your own numbers aren't used here, so the rows compare like with like. Enterprise value and net debt leave operating leases out. A dash is a loss, a negative figure or a year the company's model doesn't reach. Market caps are in each company's statement currency. A limit leaves out a company without that figure; leverage limits apply to multiples of EBITDA or equity, not to capital ratios.</p>`;
+}
+
+function form(idx) {
+  const f = store.get('screenFilter', {});
+  const divs = [...new Set(Object.values(idx).filter(v => v?.pr?.v === PEER_V).map(v => divOf(v.pr.sic)?.[2] || 'other'))].sort();
+  const opt = d => `<option value="${esc(d)}"${f.div === d ? ' selected' : ''}>${esc(d[0].toUpperCase() + d.slice(1))}</option>`;
+  return `<form class="inputs scrf" role="search" aria-label="Filter the screen">
+    <label>Name or ticker<input name="q" type="search" autocomplete="off" value="${esc(f.q || '')}"></label>
+    <label>Industry division<select name="div"><option value="">All</option>${divs.map(opt).join('')}</select></label>
+    ${FILT.map(([id, l, u]) => `<label>${esc(l)}<input name="${id}" inputmode="decimal" placeholder="${u === '%' ? 'e.g. 15%' : 'e.g. 12x'}" value="${esc(f[id] || '')}"></label>`).join('')}
+    <button type="reset" class="clr">Clear filters</button></form>`;
 }
 
 export async function showScreen() {
   document.title = 'Screen · Ticker Desk'; window.scrollTo(0, 0);
   const idx = await builtIndex().catch(() => ({}));
   if (!/^#\/s\b/.test(location.hash)) return;
-  const paint = () => { if (!/^#\/s\b/.test(location.hash)) return; $('#app').innerHTML = draw(idx); wire(); };
-  const wire = () => document.querySelectorAll('#app button.srt').forEach(b => b.addEventListener('click', () => {
+  // the filter form is drawn once (typing keeps its focus); the tables under it redraw
+  $('#app').innerHTML = `<div class="wrap"><p class="eyebrow" style="margin-top:1rem"><a href="#/">Ticker Desk</a></p><h1>Screen</h1>${form(idx)}<div id="scrt"></div></div>`;
+  const paint = () => { if (!/^#\/s\b/.test(location.hash) || !$('#scrt')) return; $('#scrt').innerHTML = draw(idx); wire(); };
+  const fm = $('form.scrf');
+  let tm;
+  const save = () => { const o = {}; for (const [k, v] of new FormData(fm)) if (String(v).trim()) o[k] = String(v).trim(); store.set('screenFilter', o); paint(); };
+  fm.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(save, 200); });
+  fm.addEventListener('change', save);
+  fm.addEventListener('submit', e => e.preventDefault());
+  fm.addEventListener('reset', () => setTimeout(save, 0));
+  const wire = () => document.querySelectorAll('#scrt button.srt').forEach(b => b.addEventListener('click', () => {
     const s = store.get('screenSort', {}), cur = s[b.dataset.k];
     s[b.dataset.k] = {id: b.dataset.id, dir: cur?.id === b.dataset.id ? -cur.dir : b.dataset.id === 't' ? 1 : -1};
     store.set('screenSort', s); paint();

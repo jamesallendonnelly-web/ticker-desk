@@ -45,7 +45,7 @@ export const atYear = (s, vals, y) => { const i = (s?.yrs || []).indexOf(y); ret
 const DIVS = [[100, 999, 'agriculture'], [1000, 1499, 'mining'], [1500, 1799, 'construction'], [2000, 3999, 'manufacturing'],
   [4000, 4999, 'transportation and utilities'], [5000, 5199, 'wholesale trade'], [5200, 5999, 'retail trade'], [6000, 6799, 'finance'],
   [7000, 8999, 'services'], [9100, 9999, 'public administration']];
-const divOf = s => DIVS.find(([a, b]) => s >= a && s <= b) || null;
+export const divOf = s => DIVS.find(([a, b]) => s >= a && s <= b) || null;
 
 // SIC divisions coherent enough to compare across (a department store and an online retailer, a bank and a card
 // issuer); manufacturing, mining or transportation as a whole would put a biotech next to a tobacco company

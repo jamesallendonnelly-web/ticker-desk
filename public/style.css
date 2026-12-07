@@ -430,5 +430,7 @@ main[data-tab]>section,main[data-tab]>.lead{content-visibility:auto;contain-intr
 .cite{color:var(--mut);font-size:.85em;white-space:nowrap}.cite::before{content:'· '}
 .vchk{color:var(--up);font-size:.8em;font-weight:600}
 /* the screen's sortable headers: plain header text that takes a tap */
+.scrf{margin:.6rem 0 .2rem}.scrf select{font:inherit;font-size:16px;padding:.35rem .5rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.scrf .clr{all:unset;cursor:pointer;align-self:end;font-size:.8rem;color:var(--mut);text-decoration:underline;padding:.4rem 0}.scrf .clr:focus-visible{outline:2px solid var(--acc)}
 .gtab button.srt{all:unset;cursor:pointer;font:inherit;color:inherit}.gtab button.srt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 ul.plain{list-style:none;padding:0;margin:.4rem 0}ul.plain li{padding:.2rem 0;font-size:.88rem}
