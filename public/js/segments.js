@@ -437,7 +437,9 @@ export function tieGaps(block) {
   for (const rs of Object.values(byC)) {
     const total = rs.find(r => r.role === 'total'); if (!total) continue;
     if (!/revenue|profit/.test(rs[0].kind)) continue;
-    const parts = rs.filter(r => /^(seg|other|recon|interTotal)$/.test(r.role));
+    // A member outside the block's segments (Berkshire's "Insurance, corporate and other", which overlaps its
+    // insurance segment) is not a part
+    const parts = rs.filter(r => /^(seg|other|recon|interTotal)$/.test(r.role) && !(r.role === 'seg' && block.keys && !block.keys.includes(r.m)));
     const inter = rs.filter(r => r.role === 'inter');
     for (const per of ['A', 'Q']) for (const [e, T] of Object.entries(total[per])) {
       const segs = parts.filter(r => r.role === 'seg' && num(r[per][e]));

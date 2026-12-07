@@ -194,3 +194,10 @@ test('a prior period tagged only as an operating segment, with no intersegment t
   assert.equal(main.rows.find(r => r.role === 'gross' && r.m === 'timber').Q['2026-09-30'], 107);
   assert.deepEqual([...tieGaps(main)], []);
 });
+
+test('a member outside the block\'s segments is not added into the tie (Berkshire)', () => {
+  const row = (role, m, v) => ({c: 'Revenues', u: 'USD', role, m, kind: 'revenue', label: 'Revenues', A: {}, Q: {'2026-09-30': v}, I: {}});
+  const block = {keys: ['rail', 'ins'], rows: [row('total', null, 105), row('seg', 'rail', 7), row('seg', 'ins', 98), row('seg', 'inscorpother', 99)]};
+  assert.deepEqual([...tieGaps(block)], []);
+  assert.equal(tieGaps({...block, keys: undefined}).length, 1);
+});
