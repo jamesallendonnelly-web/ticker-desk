@@ -1,8 +1,8 @@
 {
  "_meta": {
   "syncedAt": "2026-12-06T23:24:52.102Z",
-  "tickers": 32,
-  "driveCheckedAt": "2026-12-07T03:40:22.120Z"
+  "tickers": 51,
+  "driveCheckedAt": "2026-12-08T00:29:17.517Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -2602,6 +2602,11 @@
   },
   "newDocs": [
    {
+    "title": "ALLY - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1h1wHIJ8jRUOosbTFPNetdpwnoeR7lWscMLcSLmPHUtQ/edit?usp=drivesdk",
+    "date": "2026-12-08"
+   },
+   {
     "title": "ALLY - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
     "url": "https://drive.google.com/file/d/1T6nSnJjnWNV3ROvDxD9_WXtKh0lNCW9z/view?usp=drivesdk",
     "date": "2026-11-20"
@@ -2624,11 +2629,6 @@
    {
     "title": "ALLY - Q3 financial supplement.pdf",
     "url": "https://drive.google.com/file/d/1UiOofdpM2ES5qTKweG5qGK1V74c5z3s2/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "ALLY - Q3 earnings presentation.pdf",
-    "url": "https://drive.google.com/file/d/14Qt_Uu6w6KGJSLdfVsoJYRVPYF2Isj0L/view?usp=drivesdk",
     "date": "2026-11-20"
    }
   ],
@@ -6030,6 +6030,11 @@
   },
   "newDocs": [
    {
+    "title": "RYN - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1U9U3DJnSjRBDCvDbAAsntKt0nu4yfZydCbAuIyKj6P8/edit?usp=drivesdk",
+    "date": "2026-12-08"
+   },
+   {
     "title": "RYN - Earnings and Financial Data Refresh - 2026-11-19.md",
     "url": "https://docs.google.com/document/d/1aq6ciep2oXpc5Sf8C3K5R_sfffdSJ7ns/edit?usp=drivesdk&rtpof=true&sd=true",
     "date": "2026-11-20"
@@ -8666,6 +8671,222 @@
     "title": "PLBY - Company Research Document - 2026-12-03.md",
     "url": "https://docs.google.com/document/d/1CwY9tDxL1fz28sqwPiZcvbQg8zRZEcbg/edit?usp=drivesdk&rtpof=true&sd=true",
     "date": "2026-12-06"
+   }
+  ]
+ },
+ "RIG": {
+  "name": "RIG",
+  "folder": "https://drive.google.com/drive/folders/1BYBdbOji_No5ElVf0dX6iM6md-JToOMd",
+  "pending": true,
+  "docs": []
+ },
+ "MPB": {
+  "name": "MPB",
+  "folder": "https://drive.google.com/drive/folders/167ah1R-bAV5FxU9o3543cJK_PIwVshu1",
+  "pending": true,
+  "docs": []
+ },
+ "FLNC": {
+  "name": "FLNC",
+  "folder": "https://drive.google.com/drive/folders/1xg9TUWzX96b6Ae1Lda8cf24FaAMrZ0pp",
+  "pending": true,
+  "docs": [
+   {
+    "title": "FLNC - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1c0bvKf-XbhZq8iKeNi4hfTLCdNkH7egDudZN4ATJN2Q/edit?usp=drivesdk",
+    "date": "2026-12-08"
+   }
+  ]
+ },
+ "TDW": {
+  "name": "TDW",
+  "folder": "https://drive.google.com/drive/folders/1JQ9gWe7Wwa8-eWir85O3G6kU5aenLFuj",
+  "pending": true,
+  "docs": [
+   {
+    "title": "TDW - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1V8brf0O6HScVmZ5HSLriyaiowbWyhQCpuxzgJMKZRVc/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "SFM": {
+  "name": "SFM",
+  "folder": "https://drive.google.com/drive/folders/1-Lk2pxvjbSaaPzr1F8OShtYV6JTRHv82",
+  "pending": true,
+  "docs": [
+   {
+    "title": "SFM - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1SozL7Yx7WNU7vBqzg9trbyzxO6kKR4EbRQE6B-UxKpA/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "FPS": {
+  "name": "FPS",
+  "folder": "https://drive.google.com/drive/folders/1_8G7VB1MN-Z7RKcqh8gxGbglFME0bCfx",
+  "pending": true,
+  "docs": [
+   {
+    "title": "FPS - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1KiW-nMHJKlBinFO9_Ey6vlqUyV3goEejmFZVHrH__4s/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "RICK": {
+  "name": "RICK",
+  "folder": "https://drive.google.com/drive/folders/1snnFCM3qYPLyDftoZ1xTKLKrQn8zcFVN",
+  "pending": true,
+  "docs": [
+   {
+    "title": "RICK - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1dPZaRA3diJRctcbBRXp7wqvbNmmwtm-TRkcp6usLTt0/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "CLST": {
+  "name": "CLST",
+  "folder": "https://drive.google.com/drive/folders/1ro456MztGG4TicgW9c0I9Vh8iW0n6Opl",
+  "pending": true,
+  "docs": [
+   {
+    "title": "CLST - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1IobGMF_QD1s71WZDwdKid_q7XK-sJ5wsf2s2CUTejsU/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "VVV": {
+  "name": "VVV",
+  "folder": "https://drive.google.com/drive/folders/10qLN_TM2Mi476JnYtBAxU83s2dN4Ot0-",
+  "pending": true,
+  "docs": [
+   {
+    "title": "VVV - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1NXlbaZMtdRTZnWiprTw_2GM6xzQkx4eE3tuT2Eayw6k/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "LAD": {
+  "name": "LAD",
+  "folder": "https://drive.google.com/drive/folders/1kqT5dRFo24FQpiWixBSqp1zFWkaCcB9n",
+  "pending": true,
+  "docs": [
+   {
+    "title": "LAD - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1TvhKTrP5FMCut3AOLEOFVDQjwpQXgVhwPKKwz7ppzNQ/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "DKNG": {
+  "name": "DKNG",
+  "folder": "https://drive.google.com/drive/folders/1nW076Nnw-8Ch8nUZfRfrwvIBkbh3M0se",
+  "pending": true,
+  "docs": [
+   {
+    "title": "DKNG - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1IH9vBiu5HekaMBo9ZlmwzntXtS2NEWgLsZWGBQd9l5Q/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "AMZN": {
+  "name": "AMZN",
+  "folder": "https://drive.google.com/drive/folders/1IG5ppgbshzCPKgjC0vzwG-dp_ylqZi1S",
+  "pending": true,
+  "docs": [
+   {
+    "title": "AMZN - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1qIvH9mCKT9lBSv9URNjMPi4D_6IKSXAM2ojnC6ByZBM/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "ASO": {
+  "name": "ASO",
+  "folder": "https://drive.google.com/drive/folders/1WjXtO6TGbxjPmV6V_abfJlFZLrJr6jAZ",
+  "pending": true,
+  "docs": [
+   {
+    "title": "ASO - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1V2r9u6DDwNTZNkQwce8z0VjL3lQ_sK92mTlBh8iaUNY/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "RDDT": {
+  "name": "RDDT",
+  "folder": "https://drive.google.com/drive/folders/13_cvV48VFGpe-DONS2F-_8bmWFbsxfSs",
+  "pending": true,
+  "docs": [
+   {
+    "title": "RDDT - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1XgwAoPEYegprgwYmUx9ovA-fXKmDMSmvfH9W-Ub-pNo/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "CLMT": {
+  "name": "CLMT",
+  "folder": "https://drive.google.com/drive/folders/1wvjxdrDfdXS5UhSfrw6O1HjX-hgNvVic",
+  "pending": true,
+  "docs": [
+   {
+    "title": "CLMT - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/117fImEWlFUixwJgnYq9H0gkLbO1v-AVd2xOWZd28m_s/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "FHN": {
+  "name": "FHN",
+  "folder": "https://drive.google.com/drive/folders/1ngzTrmJ_XdPIWLrOGQedpwU4f7hp7x61",
+  "pending": true,
+  "docs": [
+   {
+    "title": "FHN - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1FPSdSg-JPvRfHtFPaDECHlr9t5PTHgAhC8X8bE_U3f0/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "BABA": {
+  "name": "BABA",
+  "folder": "https://drive.google.com/drive/folders/1VTiJAHl9QcL3fI0TQvrWIcPV1YNLd6WU",
+  "pending": true,
+  "docs": [
+   {
+    "title": "BABA - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1Xh8DXgiRqTDaCbKgbASqsoHuHEV7INRIQqMCCmheBIg/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "SPOT": {
+  "name": "SPOT",
+  "folder": "https://drive.google.com/drive/folders/10vmTTIUce_rp1QFTGvKzE_IxCfVqp6CS",
+  "pending": true,
+  "docs": [
+   {
+    "title": "SPOT - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1-KnHdvLkWoUM53IjdoJ3MnTK9TuLsCIErUXKCF4BLxs/edit?usp=drivesdk",
+    "date": "2026-12-07"
+   }
+  ]
+ },
+ "ROKU": {
+  "name": "ROKU",
+  "folder": "https://drive.google.com/drive/folders/1b_4wTY9gkB1ml0l6HAR9V1MA74dFK8Pa",
+  "pending": true,
+  "docs": [
+   {
+    "title": "ROKU - Merger arbitrage review - 2026-12-07",
+    "url": "https://docs.google.com/document/d/13PwJz8dcMHV3_d_0hrKDQ2gOo-5tJE4d0vJp3cjsWmE/edit?usp=drivesdk",
+    "date": "2026-12-07"
    }
   ]
  }
