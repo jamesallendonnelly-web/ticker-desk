@@ -1,8 +1,8 @@
 {
  "_meta": {
   "syncedAt": "2026-12-06T23:24:52.102Z",
-  "tickers": 51,
-  "driveCheckedAt": "2026-12-15T08:35:09.136Z"
+  "tickers": 52,
+  "driveCheckedAt": "2026-12-16T20:15:36.927Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -8892,6 +8892,18 @@
     "title": "ROKU - Merger arbitrage review - 2026-12-07",
     "url": "https://docs.google.com/document/d/13PwJz8dcMHV3_d_0hrKDQ2gOo-5tJE4d0vJp3cjsWmE/edit?usp=drivesdk",
     "date": "2026-12-07"
+   }
+  ]
+ },
+ "FCNCN": {
+  "name": "FCNCN",
+  "folder": "https://drive.google.com/drive/folders/10udyrf0gAhCLgI8nMmACubNbz9NhXxSW",
+  "pending": true,
+  "docs": [
+   {
+    "title": "FCNCN Value review 2026-12-16",
+    "url": "https://docs.google.com/document/d/1oEdRww9FKgtljwHlUSZCw6sYoopLf6wBeyN3XHwbzmc/edit?usp=drivesdk",
+    "date": "2026-12-16"
    }
   ]
  }
