@@ -180,6 +180,15 @@ summaries that remember being opened; JPM's tab went from about 460 table rows t
   after FRED, which Workers can't reach (James, Dec 6 2026);
   Tiingo's free tier could replace it. Tickers with no SEC filings (YOU.L, HAYPP.ST, NTDOY) now show price only.
 
+## Phone alerts ($0, Dec 17 2026)
+- ntfy.sh topic (or a Telegram bot), never Web Push. Where alerts go is only the Cloudflare Pages secret
+  ALERT_ENDPOINT, set by James (`wrangler pages secret put ALERT_ENDPOINT --project-name td-a36557b4`);
+  nothing in the repo or GitHub secrets says where they go.
+- lib/alert.js sends; /api/alert takes posts from the GitHub jobs' service token; scripts/alert.mjs is the
+  jobs' sender and never fails a job. At most 10 a day (KV counter), one per key a day.
+- Raised by: a scheduled job failing, a job missing its run window, a golden-file data check failing on
+  deploy, and a special-situations deadline within 14 days.
+
 ## Portfolio Risk in the cloud: security first
 - Holdings never go in the repo, public/, built pages or logs.
 - Stored in Cloudflare D1 (free) and served only through functions that check the Access sign-in for James's
