@@ -142,6 +142,7 @@ jobs:
           check "/api/fdic?f=h8"
           check "/data/naic.json"
           check "/data/h8.csv"
+          echo "alerts -> $(command curl -s "${AH[@]}" "$B/api/alert?status=1") (set up = ALERT_ENDPOINT secret present; soft check)"
           echo "rates.json -> $(command curl -s "${AH[@]}" -o /dev/null -w "%{http_code}" "$B/data/rates.json") (soft check)"
           check "/data/commodities.json"
           echo "JPMorgan proxy pay-versus-performance tags:"
