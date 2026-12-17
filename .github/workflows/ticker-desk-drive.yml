@@ -75,3 +75,17 @@ jobs:
           git push origin HEAD:main
           # A push made with this token doesn't start workflows, so start the deploy directly
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/ticker-desk.yml/dispatches" -f ref=main
+      - name: Phone alert if this run failed (main branch only; at most one a day per workflow)
+        if: failure() && github.ref_name == 'main'
+        env:
+          TD_ACCESS_ID: ${{ secrets.TD_ACCESS_ID }}
+          TD_ACCESS_SECRET: ${{ secrets.TD_ACCESS_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WF: ${{ github.workflow }}
+          EV: ${{ github.event_name }}
+        run: |
+          # where alerts go is the site's ALERT_ENDPOINT secret; this only asks the site to send one
+          jq -n --arg wf "$WF" --arg ev "$EV" --arg url "$RUN_URL" \
+            '{kind:"job", key:("fail:"+$wf), title:($wf+" failed"), text:("Its "+$ev+" run failed. Open the run to see which step."), url:$url}' |
+          curl -s -m 20 -X POST -H "content-type: application/json" -H "cf-access-client-id: $TD_ACCESS_ID" \
+            -H "cf-access-client-secret: $TD_ACCESS_SECRET" --data @- https://td-a36557b4.pages.dev/api/alert || true
