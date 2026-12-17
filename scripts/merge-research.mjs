@@ -65,7 +65,7 @@ export function cleanEntry(e) {
   let out = clean({name: txt(e.name, 120), folder: DRIVE.test(e.folder || '') ? e.folder : undefined, asOf: day(e.asOf), summary: txt(e.summary, 900),
     value: v && (v.base ?? v.bull ?? v.bear) !== undefined ? v : undefined, ntm: ntm && Object.keys(ntm).length ? ntm : undefined,
     ntmBasis: ntm && Object.keys(ntm).length ? txt(e.ntmBasis, 160) : undefined,
-    ntmCurrency: ntm && Object.keys(ntm).length ? ntmCurrency(e.ntmBasis, e.value?.currency) : undefined, tam: txt(e.tam, 400), guidance: txt(e.guidance, 400),
+    ntmCurrency: ntm && Object.keys(ntm).length ? ntmCurrency(e.ntmBasis, e.value?.currency) : undefined, tam: txt(e.tam, 400), guidance: txt(e.guidance, 400), cashConv: txt(e.cashConv, 400), dilution: txt(e.dilution, 400),
     events, docs: docs?.length ? docs : undefined,
     view: txt(e.view, 220), thesis: list(e.thesis, 6, 220), risks: list(e.risks, 6, 220), watch: list(e.watch, 5, 220),
     valuation: Array.isArray(e.valuation) ? e.valuation.filter(x => x && txt(x.label, 48) && txt(String(x.value ?? ''), 48)).slice(0, 10).map(x => ({label: txt(x.label, 48), value: txt(String(x.value), 48)})) : undefined,

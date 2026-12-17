@@ -289,6 +289,7 @@ export function wcSection(ctx) {
   return `<section id="wc"><h2>Working capital and cash conversion</h2>${lead.length ? `<p class="lead">${lead.join(' ')}</p>` : ''}${flags.length ? `<ul class="note">${flags.join('')}</ul>` : ''}
     ${viewsBar(m)}${table(m, WC, unit)}
     <p class="formula">DSO = receivables ÷ revenue × days; DIO = inventory ÷ cost of revenue × days; DPO = payables ÷ cost of revenue × days. Years and LTM use the average of the opening and closing balances over 365.25 days; quarters use the closing balance over 91.25 days, so compare a quarter with the same quarter a year earlier. With no inventory line (a service business) the cycle is DSO − DPO. FCF = cash from operations − capex; the 3-year ratios are three years' FCF over three years' net income or EBITDA.</p>
+    ${co.research?.cashConv ? `<p class="note"><b>Your research:</b> ${esc(co.research.cashConv)}</p>` : ''}
     <p class="note">Payables are the company's accounts payable line; where it tags only payables and accrued liabilities together, DPO reads high. Drift is flagged when DSO or DIO is above the same period a year earlier in two or more periods running.</p></section>`;
 }
 
@@ -332,6 +333,7 @@ export function sbcSection(ctx) {
   return `<section id="sbc"><h2>SBC and dilution</h2>${lead.length ? `<p class="lead">${lead.join(' ')}</p>` : ''}
     ${viewsBar(m)}${fin ? '' : table(m, SBC_CASH, unit)}${table(m, SBC_BRIDGE, unit, {noQ: true})}
     <p class="formula">FCF = cash from operations − capex; FCF − SBC takes stock pay out as if it were paid in cash. EV ÷ (FCF − SBC) uses today's EV before operating leases and the latest FCF − SBC. The bridge runs from shares outstanding at the start of each fiscal year to the end: gross issuance = net change + shares bought back, so it includes every share issued, whatever the company tags it as; the lines under it are the ones the company tags in its equity statement, and "other" is what they leave out.</p>
+    ${co.research?.dilution ? `<p class="note"><b>Your research:</b> ${esc(co.research.dilution)}</p>` : ''}
     ${split ? '' : '<p class="note">The company doesn\'t tag the number of shares it bought back, so gross issuance can\'t be split from buybacks here; the net change and the buyback spending are shown.</p>'}</section>`;
 }
 

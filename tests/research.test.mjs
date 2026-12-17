@@ -40,3 +40,9 @@ test('one-company part files are merged after group files, so they win', async (
   const {partOrder} = await import('../scripts/merge-research.mjs');
   assert.deepEqual(['CVNA.json', 'b.json', 'a.json', 'V.json'].sort(partOrder), ['a.json', 'b.json', 'CVNA.json', 'V.json']);
 });
+
+test('House Style V2 notes on cash conversion and dilution come through as short text', () => {
+  const e = cleanEntry({name: 'X', cashConv: '  CCC 98 days, FCF/NI 57% over 3 years. ', dilution: 'x'.repeat(600)});
+  assert.equal(e.cashConv, 'CCC 98 days, FCF/NI 57% over 3 years.');
+  assert.ok(e.dilution.length <= 400);
+});

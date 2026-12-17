@@ -22,6 +22,8 @@ export function researchSection(ctx) {
   if (ntm.length) facts.push(`<b>Your estimates:</b> ${ntm.join(', ')}${r.ntmBasis ? ' (' + esc(r.ntmBasis) + ')' : ''}.`);
   if (r.guidance) facts.push(`<b>Against guidance:</b> ${esc(r.guidance)}`);
   if (r.tam && r.thesis) facts.push(`<b>Market:</b> ${esc(r.tam)}`);
+  if (r.cashConv) facts.push(`<b>Cash conversion:</b> ${esc(r.cashConv)}`);
+  if (r.dilution) facts.push(`<b>Stock pay and dilution:</b> ${esc(r.dilution)}`);
   const docs = (r.docs || []).filter(d => driveUrl(d.url)).slice(0, 8);
   const newer = (r.newDocs || []).filter(d => driveUrl(d.url)).slice(0, 6);
   const folder = driveUrl(r.folder);
