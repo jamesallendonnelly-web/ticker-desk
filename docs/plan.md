@@ -180,6 +180,14 @@ summaries that remember being opened; JPM's tab went from about 460 table rows t
   after FRED, which Workers can't reach (James, Dec 6 2026);
   Tiingo's free tier could replace it. Tickers with no SEC filings (YOU.L, HAYPP.ST, NTDOY) now show price only.
 
+## House Style V2 (James, Dec 17 2026)
+
+His "Analytical House Style & Methodological Standards V2" (Drive) applies to the Financials tab, the dossier extraction brief and every recurring job.
+
+- [x] Working capital and cash conversion (V2 3.1): Financials → Cash conversion. DSO, DIO, DPO and the cycle for every year and quarter, left to right; FCF ÷ net income and FCF ÷ EBITDA for each year and over three years (sums over sums, only when all three denominators are positive). Flags DSO or DIO above the same period a year earlier two periods running, and a 3-year FCF ÷ net income under 80% with what drove it. Skipped for banks and insurers.
+- [ ] SBC and dilution bridge (V2 3.2): FCF − SBC, EV ÷ (FCF − SBC) with EV before leases, and a 3 to 5 year share bridge splitting gross issuance from buybacks.
+- [ ] research/extract-brief.txt asks the 3 AM refresh for the same blocks.
+
 ## Phone alerts ($0, Dec 17 2026)
 - ntfy.sh topic (or a Telegram bot), never Web Push. Where alerts go is only the Cloudflare Pages secret
   ALERT_ENDPOINT, set by James (`wrangler pages secret put ALERT_ENDPOINT --project-name td-a36557b4`);

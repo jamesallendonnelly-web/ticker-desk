@@ -240,7 +240,55 @@ export function statements(ctx) {
   <section id="bs"><h2>Balance sheet and invested capital</h2>${viewsBar(m)}${table(m, BS, unit)}${curNote(m, ['assets', 'liabilities', 'equity'])}
     <p class="formula">Invested capital = debt + total equity − cash − short-term investments (operating leases left out; the lease-adjusted line adds the lease liabilities).<br>Net debt = debt − cash − short-term investments, before operating leases.</p>
     <p class="note">The LTM column is the latest quarter-end balance.</p></section>
+  ${wcSection(ctx)}
   ${debtSection(ctx)}`;
+}
+
+// ---------- working capital and cash conversion (House Style V2, 3.1) ----------
+const WC = [
+  ['Receivables', 'receivables', 'm'], ['Inventory', 'inventory', 'm'], ['Accounts payable', 'payables', 'm'],
+  ['#Days', null], ['Days sales outstanding (DSO)', 'dso', 'int', 'ratio', 'lowGood'], ['Days inventory outstanding (DIO)', 'dio', 'int', 'ratio', 'lowGood'],
+  ['Days payable outstanding (DPO)', 'dpo', 'int', 'ratio', 'level'], ['Cash conversion cycle (DSO + DIO − DPO)', 'ccc', 'int', 'total', 'lowGood'],
+  ['#Cash conversion', null], ['Net income to common', 'netIncome', 'm'], ['EBITDA (EBIT + D&A)', 'ebitda', 'm'], ['Free cash flow', 'fcf', 'm'],
+  ['FCF ÷ net income', 'fcfToNI', 'pct', 'ratio', 'level'], ['FCF ÷ net income, 3 years', 'fcfToNI3y', 'pct', 'ratio', 'level'],
+  ['FCF ÷ EBITDA', 'fcfToEbitda', 'pct', 'ratio', 'level'], ['FCF ÷ EBITDA, 3 years', 'fcfToEbitda3y', 'pct', 'ratio', 'level'],
+];
+// Days that rose against the same period a year earlier in each of the latest quarters (or years): the drift
+// House Style V2 asks to flag. Returns how many periods in a row, counting back from the latest.
+export function driftRun(m, line, {min = 1} = {}) {
+  const v = k => m.lines[line]?.[k]?.v;
+  const run = keys => { let n = 0; for (let i = keys.length - 1; i >= 0; i--) { const pk = m.prevOf?.[keys[i]], a = v(keys[i]), b = pk ? v(pk) : null;
+    if (num(a) && num(b) && a - b >= min) n++; else break; } return n; };
+  return {q: run(m.quarters.filter(q => !q.est).map(q => q.key)), y: run((m.allAnnual || m.annual).filter(a => !a.est).map(a => a.key))};
+}
+export function wcSection(ctx) {
+  const {co, m} = ctx;
+  if (!m || co.financial) return '';
+  const has = n => Object.keys(m.lines[n] || {}).length > 0;
+  if (!has('dso') && !has('dpo') && !has('fcfToNI')) return '';
+  const unit = co.stm.currency || 'USD', act = (m.allAnnual || m.annual).filter(a => !a.est), last = act.at(-1)?.key;
+  const L = (n, k = last) => { const x = m.lines[n]?.[k]?.v; return num(x) ? x : null; }, d0 = v => Math.round(v) + ' days';
+  const lead = [], flags = [];
+  if (num(L('ccc'))) lead.push(`In ${esc(act.at(-1).label)} the cash conversion cycle was <b>${d0(L('ccc'))}</b>${num(L('dso')) ? `: ${Math.round(L('dso'))} days to collect` : ''}${num(L('dio')) ? `, ${Math.round(L('dio'))} days of inventory` : ''}${num(L('dpo')) ? `, less ${Math.round(L('dpo'))} days to pay suppliers` : ''}.`);
+  const c3 = L('fcfToNI3y'), e3 = L('fcfToEbitda3y');
+  if (num(c3)) lead.push(`Over the last three years free cash flow was <b>${fmt.pct(c3)}</b> of net income${num(e3) ? ` and <b>${fmt.pct(e3)}</b> of EBITDA` : ''}.`);
+  for (const [line, name] of [['dso', 'DSO'], ['dio', 'DIO']]) {
+    const r = driftRun(m, line);
+    if (r.q >= 2) flags.push(`<li><b>${name} drifting up:</b> above the same quarter a year earlier in each of the last ${r.q} quarters (now ${d0(m.lines[line][m.quarters.filter(q => !q.est).at(-1).key].v)}). Rising ${line === 'dso' ? 'receivables can mean looser terms or revenue booked ahead of cash' : 'inventory can mean slowing sell-through or stock building ahead of markdowns'}.</li>`);
+    else if (r.y >= 2) flags.push(`<li><b>${name} drifting up:</b> higher than the year before in each of the last ${r.y} years.</li>`);
+  }
+  if (num(c3) && c3 < 0.8 && num(L('netIncome')) && L('netIncome') > 0) {
+    const ks = [last, m.prevOf[last], m.prevOf[m.prevOf[last]]].filter(Boolean), sum = n => ks.reduce((s, k) => s + (L(n, k) || 0), 0);
+    const why = [];
+    if (sum('capex') > 0 && sum('da') > 0) why.push(`capex ran ${fmt.x(sum('capex') / sum('da'))} D&amp;A`);
+    if (has('wcOther')) why.push(`working capital and other operating items ${sum('wcOther') < 0 ? 'used' : 'added'} ${fmt.cm(Math.abs(sum('wcOther')), unit)}`);
+    if (sum('sbc') > 0) why.push(`stock pay of ${fmt.cm(sum('sbc'), unit)} was added back`);
+    flags.push(`<li><b>FCF below 80% of net income</b> over three years (${fmt.pct(c3)}). For a mature business that gap needs explaining: ${why.length ? why.join('; ') + ' over the same three years' : 'see capex and working capital in the cash flow statement'}.</li>`);
+  }
+  return `<section id="wc"><h2>Working capital and cash conversion</h2>${lead.length ? `<p class="lead">${lead.join(' ')}</p>` : ''}${flags.length ? `<ul class="note">${flags.join('')}</ul>` : ''}
+    ${viewsBar(m)}${table(m, WC, unit)}
+    <p class="formula">DSO = receivables ÷ revenue × days; DIO = inventory ÷ cost of revenue × days; DPO = payables ÷ cost of revenue × days. Years and LTM use the average of the opening and closing balances over 365.25 days; quarters use the closing balance over 91.25 days, so compare a quarter with the same quarter a year earlier. With no inventory line (a service business) the cycle is DSO − DPO. FCF = cash from operations − capex; the 3-year ratios are three years' FCF over three years' net income or EBITDA.</p>
+    <p class="note">Payables are the company's accounts payable line; where it tags only payables and accrued liabilities together, DPO reads high. Drift is flagged when DSO or DIO is above the same period a year earlier in two or more periods running.</p></section>`;
 }
 
 // Debt and leverage: the ratios over time from the model, then what the debt is made of (from the latest

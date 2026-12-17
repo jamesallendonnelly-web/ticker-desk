@@ -282,6 +282,30 @@ export function buildModel(p, opts = {}) {
   for (const n of ['netDebtToEbitda', 'netDebtLeaseAdjToEbitdar', 'grossDebtToEbitda', 'interestCover', 'ebitdaInterestCover', 'impliedRate']) for (const k of Object.keys(lines[n] || {})) if (isQ(k)) delete lines[n][k];
   ratio('capexToDA', 'capex', 'da');
 
+  // ---------- working capital and cash conversion (House Style V2, 3.1) ----------
+  // Days on the average of the opening and closing balances for years and LTM; quarters use the closing balance
+  // (the balance a year earlier is no opening balance), so quarters compare with quarters. Not for financials.
+  if (!opts.financial) {
+    const DAYS = per => isQ(per.key) ? 91.25 : 365.25;
+    const avgBal = (n, per) => { const a = L(n, per.key); if (!num(a)) return null; if (isQ(per.key)) return a;
+      const pk = prevBalKey(per.key), b = pk ? L(n, pk) : null; return num(b) ? (a + b) / 2 : a; };
+    const daysOn = (name, bal, flow) => def(name, per => { const b = avgBal(bal, per), f = L(flow, per.key); return num(b) && num(f) && f > 0 ? C(b / f * DAYS(per)) : null; });
+    daysOn('dso', 'receivables', 'revenue'); daysOn('dio', 'inventory', 'cogs'); daysOn('dpo', 'payables', 'cogs');
+    const hasInv = Object.keys(lines.inventory || {}).length > 0;
+    // no inventory line at all (a service business): DIO counts as zero; a gap in a company that has one leaves CCC blank
+    def('ccc', per => { const s = L('dso', per.key), i = L('dio', per.key), d = L('dpo', per.key);
+      return num(s) && num(d) && (num(i) || !hasInv) ? C(s + (num(i) ? i : 0) - d) : null; });
+  }
+  ratio('fcfToEbitda', 'fcf', 'ebitda');
+  // Trailing three fiscal years: the three years' FCF over the three years' net income (or EBITDA), so one odd year
+  // moves it less than an average of three ratios would
+  const three = (name, a, b) => def(name, per => { if (per.est || per.qs || isQ(per.key)) return null;
+    const k1 = prevOf[per.key], k2 = k1 ? prevOf[k1] : null; if (!k2) return null;
+    const xs = [per.key, k1, k2].map(k => L(a, k)), ys = [per.key, k1, k2].map(k => L(b, k));
+    if (!xs.every(num) || !ys.every(num) || ys.some(v => v <= 0)) return null; const y = ys.reduce((s, v) => s + v, 0);
+    return y > 0 ? C(xs.reduce((s, v) => s + v, 0) / y) : null; });
+  three('fcfToNI3y', 'fcf', 'netIncome'); three('fcfToEbitda3y', 'fcf', 'ebitda');
+
   // Incremental ROIC windows (or incremental ROE for financials)
   const fin = !!opts.financial;
   const incr = [];
