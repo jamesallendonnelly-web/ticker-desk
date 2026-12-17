@@ -2,7 +2,7 @@
  "_meta": {
   "syncedAt": "2026-12-17T08:14:04.941Z",
   "tickers": 52,
-  "driveCheckedAt": "2026-12-17T02:13:11.474Z"
+  "driveCheckedAt": "2026-12-17T17:12:14.498Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -237,7 +237,14 @@
     "Adjusted EBITDA is EBIT plus D&A and stock comp, plus the other add-backs at FY2025's share of revenue, calibrated to the reported $95.2M.",
     "Your notes put the US optical market at about $69.5B, so 2026E revenue is about 1.4% of it."
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "WRBY - Sweep & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1fFIV6ONiCT_ITbCrGiAF2PtuO2e1fWdgsyX6ndB4XfI/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "CVNA": {
   "name": "Carvana Co.",
@@ -1338,6 +1345,13 @@
     ],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "MIAX - Initiation research - 2026-12-16",
+    "url": "https://docs.google.com/document/d/10VDgL17IOJ43jpE9tG7r9Nm40WYIwvE2t4dr119hNFU/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
   ]
  },
  "NRP": {
@@ -1948,38 +1962,6 @@
     "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
    ]
   },
-  "newDocs": [
-   {
-    "title": "bench-health-patterns.md",
-    "url": "https://docs.google.com/document/d/1fcVhmSdI9rukBOTUdnYFtcWtKpB1B8yo/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "bench-next-tier.md",
-    "url": "https://docs.google.com/document/d/108EWbQfbRhgh3be8mLdpaPnRzBJM6M93/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "bench-ceo-candidates.md",
-    "url": "https://docs.google.com/document/d/1F-ddMU_XCvsvNabhc_TJzU-Ut7lHT0wj/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "PGR-Bench-Analysis-2026-11-21.md",
-    "url": "https://docs.google.com/document/d/1Rrq6nfKdWdIn36SfjiFZJtZHeMUHfnx-/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "PGR-Management-Deep-Dive-2026-11-20.md",
-    "url": "https://docs.google.com/document/d/12nr593JS0AUlOxMNXUahvEZVz7XmK-YM/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "board-governance.md",
-    "url": "https://docs.google.com/document/d/1f-TdFI_NR56JiGlk6S8vsxjKNdKSVsNe/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-21"
-   }
-  ],
   "transcripts": [
    {
     "title": "PGR - Q3 2026 full earnings call transcript.md",
@@ -2168,38 +2150,6 @@
     "Capital One now includes Discover, so year-over-year growth in 2025 and 2026 is inflated by the deal; the model starts from the combined run rate."
    ]
   },
-  "newDocs": [
-   {
-    "title": "COF - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/1P6e5QiFFIMPTv1uWWcUCmJenNxJaRRHy/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "COF - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1DTc8z2zgvRcz9PicE898pHFiNT4t9EeH/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "COF - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "COF - October monthly charge-off and delinquency tables.html",
-    "url": "https://drive.google.com/file/d/1YwJ01y7DizV72AsEg9mk9b6yTSkKM2Cz/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "COF - Q3 financial supplement.html",
-    "url": "https://drive.google.com/file/d/12eTBhNvT_Oji7aSrYpu5TuMkuBS2oSbP/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "COF - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/1YOpqWGaTWeT13G6TOb93WZ2o42F-V7tr/view?usp=drivesdk",
-    "date": "2026-11-20"
-   }
-  ],
   "transcripts": [
    {
     "title": "COF - Q3 2026 full earnings call transcript.md",
@@ -2484,31 +2434,6 @@
     "title": "ALLY - Initiation research - 2026-12-07",
     "url": "https://docs.google.com/document/d/1h1wHIJ8jRUOosbTFPNetdpwnoeR7lWscMLcSLmPHUtQ/edit?usp=drivesdk",
     "date": "2026-12-08"
-   },
-   {
-    "title": "ALLY - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/1T6nSnJjnWNV3ROvDxD9_WXtKh0lNCW9z/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "ALLY - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1jrtk__d9gGVnuHLwBjYt4_LiXGzenh3m/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "ALLY - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1uowEYO8I6skEr0lzhhBtSi-rhfwdAeoJ/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "ALLY - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/1oRWc1AzvIdRrKOxPmuNgKDDKPvN-9z9u/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "ALLY - Q3 financial supplement.pdf",
-    "url": "https://drive.google.com/file/d/1UiOofdpM2ES5qTKweG5qGK1V74c5z3s2/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
   "transcripts": [
@@ -3347,21 +3272,6 @@
     "title": "V - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
     "url": "https://drive.google.com/file/d/1EjhwSL1liGwKRqfwx0jsZL-f6JKnjibp/view?usp=drivesdk",
     "date": "2026-11-21"
-   },
-   {
-    "title": "AXP - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/1HjyHBTfjmlRf4_4wQTKyRQhosxnKHPgV/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "MA - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/1L5fj7LHu6zSAndMKRspWJjIzmWkGVJ71/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "V - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1CCBpOGMjXVUtJHe5U8N2xiBTUQC0mTo9/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
    }
   ]
  },
@@ -5288,31 +5198,6 @@
     "title": "GFL - Deep Research Report - 2026-12-12",
     "url": "https://docs.google.com/document/d/1QNqeIG0PniMV-LLyZeNf6FmfMtb4o1G6zCukSbYeiE4/edit?usp=drivesdk",
     "date": "2026-12-13"
-   },
-   {
-    "title": "GFL - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1gFbcClDXNnIcVZnJN1FIW-oYul0heBHB/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "GFL - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1wDXbr0nIrx5iaUXvLo5pcbXV9iOamHy0/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "GFL - Q3 MD&A.pdf",
-    "url": "https://drive.google.com/file/d/1ZT5z1UNTL_QPhQipTpkuTmvnKd4oz4wt/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "GFL - Q3 interim financial statements.pdf",
-    "url": "https://drive.google.com/file/d/1ENJ4Ff5S7LJ1LRPBGNDb8QU4kHZ84CLB/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "GFL - Q3 earnings release.pdf",
-    "url": "https://drive.google.com/file/d/1a_Ot9If_eh8MHWvGhkISIThnAc0NvRqz/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
   "transcripts": [
@@ -5560,31 +5445,6 @@
     "title": "RYN - Initiation research - 2026-12-07",
     "url": "https://docs.google.com/document/d/1U9U3DJnSjRBDCvDbAAsntKt0nu4yfZydCbAuIyKj6P8/edit?usp=drivesdk",
     "date": "2026-12-08"
-   },
-   {
-    "title": "RYN - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1aq6ciep2oXpc5Sf8C3K5R_sfffdSJ7ns/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "RYN - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "RYN - Q3 supplemental information.pdf",
-    "url": "https://drive.google.com/file/d/1ZwltQ9eRYXBQ52IyWXT3uTpEZkdpVqt8/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "RYN - Q3 earnings release.pdf",
-    "url": "https://drive.google.com/file/d/1ejJMzUmLdBgdX878gdn3bxGBhm5joQGz/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "RYN - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/1MaLqzYFhgCoDio_nuA-GCZJ9hSGpMVa5/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
   "transcripts": [
@@ -5805,33 +5665,6 @@
     "The 2026 guide includes the Lhoist operations and the aggregates received in the Quikrete exchange, so part of that year's growth is acquired."
    ]
   },
-  "newDocs": [
-   {
-    "title": "MLM - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/16Ikcnaykk5DLD5ujixXTsxa0YUNYM-KG/view?usp=drivesdk",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "MLM - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/14TnY3zd1wlNAWR9A8d5ccDqQFKCAvNaL/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "MLM - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/16_WahQ9b82LKZ_tahk3JyGUYh0AET3Vo/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "MLM - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/1mjFcSGMqfJcBrynmuY8T8wXiasifPJ-H/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "MLM - Q3 earnings release.html",
-    "url": "https://drive.google.com/file/d/1sijwAdlIv1gUn70obnR_Q8uU5zJVG7Ex/view?usp=drivesdk",
-    "date": "2026-11-20"
-   }
-  ],
   "transcripts": [
    {
     "title": "MLM - Q3 2026 full earnings call transcript.md",
@@ -6039,38 +5872,6 @@
     "Vulcan's cash gross profit per ton is the unit measure management steers by; the model works at the EBITDA level."
    ]
   },
-  "newDocs": [
-   {
-    "title": "VMC - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/1qLye2ITZBnD6h10oQKFBeiRP5pcH_KGx/view?usp=drivesdk",
-    "date": "2026-11-21"
-   },
-   {
-    "title": "VMC - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1ReAoKPIitdZjhP_OfpsIZ-6KVDRsRKTv/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "VMC - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1vJ5Dh0WtCqST_09OtV1cGYAvZpeeYPG6/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "VMC - Q3 supplemental information.pdf",
-    "url": "https://drive.google.com/file/d/1v_W9FWBROrJV6TA-zAORLYQ29baY3afw/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "VMC - Q3 earnings release.html",
-    "url": "https://drive.google.com/file/d/1zIk5ZiWtGehE4imQDq-Qhbb2T735R4uo/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "VMC - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/18GE5kZX-qEv6WoO9uaXKAD0-2DgGcoW4/view?usp=drivesdk",
-    "date": "2026-11-20"
-   }
-  ],
   "transcripts": [
    {
     "title": "VMC - Q3 2026 full earnings call transcript.md",
@@ -6261,6 +6062,11 @@
   },
   "newDocs": [
    {
+    "title": "NTDOY - Crossroads Capital View - 2026-10-09.md",
+    "url": "https://docs.google.com/document/d/1R9JNCym9AqfbQZzWAUaBXU4_H85lLFN5/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-17"
+   },
+   {
     "title": "NTDOY - Financial Model Summary - 2026-12-05.md",
     "url": "https://docs.google.com/document/d/1xAvjaOJXZ8penLAyUbBCx2EYp6Zn7SsX/edit?usp=drivesdk&rtpof=true&sd=true",
     "date": "2026-12-06"
@@ -6269,26 +6075,6 @@
     "title": "NTDOY - Company Research Document - 2026-12-02.md",
     "url": "https://docs.google.com/document/d/1Kp7JUStBIStJX4uN73jGLXdhrSt8_HqL/edit?usp=drivesdk&rtpof=true&sd=true",
     "date": "2026-12-06"
-   },
-   {
-    "title": "NTDOY - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1DTmHBLnbV4U-LGKX3aZ_MvsZoKNSWvzF/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "NTDOY - H1 FY2027 management briefing presentation.pdf",
-    "url": "https://drive.google.com/file/d/1vz-B0Nvkn42adqNIPNUYs8_pDLAAPdZ7/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "NTDOY - H1 FY2027 issuer English Q&A summary.pdf",
-    "url": "https://drive.google.com/file/d/10Q6ThwMRimsWgoaS0ObrVTEu-dfdD6fw/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "NTDOY - H1 FY2027 dividend notice.pdf",
-    "url": "https://drive.google.com/file/d/1xkrvl2_hAfTxeJP2pbMlVp20CW5HKESU/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ]
  },
@@ -6627,29 +6413,9 @@
   },
   "newDocs": [
    {
-    "title": "HAYPP.ST - Earnings and Financial Data Refresh - 2026-11-19.md",
-    "url": "https://docs.google.com/document/d/1eo8cQLFIXSL6-9MtGYZlY1GFZDSRetld/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "HAYPP.ST - Q3 issuer-posted earnings transcript.pdf",
-    "url": "https://drive.google.com/file/d/1MmphFQUWQpwy0eoOsz4djok2fP1jYO95/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "HAYPP.ST - Q3 selected KPIs and financial statements.xlsx",
-    "url": "https://docs.google.com/spreadsheets/d/1TvH3l8Bkc7S3yy3lrWYjrUT6x9xRCNTo/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "HAYPP.ST - Q3 results presentation.pdf",
-    "url": "https://drive.google.com/file/d/1NPtl83qt3I0pi2izzGUPR0bYzO9-kCQb/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "HAYPP.ST - Q3 interim financial report.pdf",
-    "url": "https://drive.google.com/file/d/15Y5ceC9zAeto4BEGJ1WkSaTgGFeXFNBJ/view?usp=drivesdk",
-    "date": "2026-11-20"
+    "title": "HAYPP.ST - Initiation research - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1tcqljYjVeYqfPFwDKRoCWVayreNvBywI1RMXkUhoGxE/edit?usp=drivesdk",
+    "date": "2026-12-17"
    }
   ]
  },
@@ -6880,9 +6646,9 @@
   },
   "newDocs": [
    {
-    "title": "Event updates – YOU",
-    "url": "https://docs.google.com/document/d/1hbaWPchbaaW98KrmqsYgvtSZvCvPx2MQ5aJWoKO_GHs/edit?usp=drivesdk",
-    "date": "2026-12-04"
+    "title": "YOU.L - Initiation & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1uK3NwhbkQsrMke4qbgjG14LIBCaSlZZRZQvL1Wb4B3M/edit?usp=drivesdk",
+    "date": "2026-12-17"
    }
   ]
  },
@@ -7096,7 +6862,14 @@
    "notes": [
     "ClearPoint reports restricted cash that doesn't fully reconcile in some years; the page shows that gap separately."
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "CLPT - Initiation & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1QGxOD_OCrVuMCVktKJkeKeKip7Z2cKv-YacX-xaJv6k/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "BRK.B": {
   "name": "Berkshire Hathaway (Class B)",
@@ -7573,7 +7346,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "TPB - Sweep & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/12GTOroLxuBztTMYNgui2-SgRTwrjBdsljyH-EQCyYlk/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "LFTO": {
   "name": "Liftoff Mobile, Inc.",
@@ -7774,7 +7554,14 @@
     "Revenue is booked net of publisher payouts, so margins aren't comparable with gross-basis peers.",
     "Adjusted EBITDA excludes all stock comp and contingent consideration revaluation, so the model calibrates to the reported figure."
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "LFTO - Sweep & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1o5YYvG0woyb8RW9ZOV0S0o8j_NCcmIDl6QdOMdCsPgQ/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "PLBY": {
   "name": "Playboy, Inc.",
@@ -8027,19 +7814,9 @@
   },
   "newDocs": [
    {
-    "title": "PLBY - Financial Model Summary - 2026-12-05.md",
-    "url": "https://docs.google.com/document/d/1n1ZolN8Rd0vDXuPXCfDIy_22wesZnV8w/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-12-06"
-   },
-   {
-    "title": "PLBY - Deep Dive - 2026-12-02.md",
-    "url": "https://docs.google.com/document/d/1KymkvDA8COBdz7TtSrfOcx-y1qDpNimc/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-12-06"
-   },
-   {
-    "title": "PLBY - Company Research Document - 2026-12-03.md",
-    "url": "https://docs.google.com/document/d/1CwY9tDxL1fz28sqwPiZcvbQg8zRZEcbg/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-12-06"
+    "title": "PLBY - Sweep & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1CKIFGICTd_8HydFoOhqgdGW50Tur-GhKg-ng0H318Zk/edit?usp=drivesdk",
+    "date": "2026-12-17"
    }
   ]
  },
@@ -8219,7 +7996,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "RIG - Initiation research - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1EV3sxjPh4oKBKkg2w5J8Td-gTzSDqZgOz596KXJtPb8/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "MPB": {
   "name": "Mid Penn Bancorp, Inc.",
@@ -8401,7 +8185,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "MPB - Initiation research - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1K4mcNfq1lhGd-8shMf8jqIJnBCatb-aoVVI3BvaJe68/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "FLNC": {
   "name": "Fluence Energy, Inc.",
@@ -8608,7 +8399,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "FLNC - Initiation research - 2026-12-07",
+    "url": "https://docs.google.com/document/d/1c0bvKf-XbhZq8iKeNi4hfTLCdNkH7egDudZN4ATJN2Q/edit?usp=drivesdk",
+    "date": "2026-12-08"
+   }
+  ]
  },
  "TDW": {
   "name": "Tidewater Inc.",
