@@ -61,7 +61,7 @@ export const showKpis = ({type, kpis}) => type === 'retail' || type === 'restaur
 // Year-over-year change in basis points under each margin and ratio row (not under growth rows).
 // A quarter compares with the same quarter a year earlier, LTM with the LTM a year earlier.
 const LOW_GOOD = /^(sbcPct|efficiency|expenseRatio|combinedRatio|lossRatio|ncoRate|provisionRate|debtToRE|netDebtToEbitda|netDebtLeaseAdjToEbitdar)$/;
-const bpRow = (line, f) => (f === 'pct' || f === '%') && !/YoY$|Growth$|growth|^taxKeep$|^fcfTo(NI|Ebitda)(3y)?$/.test(line);
+const bpRow = (line, f) => (f === 'pct' || f === '%') && !/YoY$|Growth$|growth|^taxKeep$|^fcfTo(NI|Ebitda)(3y)?$|^sh(Net|Issued|Bought)Pct$|^sbcToFcf$/.test(line);
 function bpTr(m, r, line, hm, cols, qs, qOf) {
   const low = hm === 'lowGood' || LOW_GOOD.test(line), heat = hm !== '' || low;
   const all = [...cols.map(c => bpOf(r, c.key, m.prevOf)), ...qs.map(q => bpOf(r, q.key, m.prevOf))].filter(num);

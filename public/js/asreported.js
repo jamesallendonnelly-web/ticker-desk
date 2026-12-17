@@ -673,7 +673,9 @@ export function withDerived(p, type) {
     const ks = Object.keys(so).filter(k => /^FY/.test(k) && num(cell(so, k)) && cell(so, k) > 0 && num(cell(sd, k)));
     const rs = ks.map(k => cell(sd, k) / cell(so, k)), n = rs.length ? Math.round(rs[0]) : 0;
     if (ks.length >= 2 && n >= 2 && rs.every(r => Math.abs(r - n) / n < 0.03))
-      p = {...p, sharesBasis: n, data: {...p.data, sharesOut: Object.fromEntries(Object.entries(so).map(([k, c]) => [k, num(cell(so, k)) ? {v: cell(so, k) * n, c: true} : c]))}}; }
+      { const re = r => Object.fromEntries(Object.entries(r || {}).map(([k, c]) => [k, num(cell(r, k)) ? {v: cell(r, k) * n, c: true} : c]));
+      const sh = ['shRepurchased', 'shIssOptions', 'shIssAwards', 'shIssEspp', 'shIssConvert', 'shIssAcq', 'shIssNew'].filter(l => p.data[l]);
+      p = {...p, sharesBasis: n, data: {...p.data, sharesOut: re(so), ...Object.fromEntries(sh.map(l => [l, re(p.data[l])]))}}; } }
   if (type !== 'bank') return p;
   const has = n => Object.keys(p.data[n] || {}).length > 0;
   // A bank's revenue is net interest income plus noninterest income, as the model forecasts it; a revenue tag that

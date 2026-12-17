@@ -93,6 +93,16 @@ export const LINES = {
   stDebtNet: {flow: true, tags: ['ProceedsFromRepaymentsOfShortTermDebt', 'ProceedsFromRepaymentsOfCommercialPaper']},
   cfi: {flow: true, tags: ['NetCashProvidedByUsedInInvestingActivities', 'NetCashProvidedByUsedInInvestingActivitiesContinuingOperations']},
   buybacks: {flow: true, tags: ['PaymentsForRepurchaseOfCommonStock', 'PaymentsForRepurchaseOfEquity']},
+  // Share counts behind the dilution bridge (House Style V2, 3.2), from the equity statement. Only facts tagged
+  // without a class axis reach companyfacts, so many companies show some of these and not others.
+  shRepurchased: {flow: true, unit: 'shares', tags: ['StockRepurchasedDuringPeriodShares', 'StockRepurchasedAndRetiredDuringPeriodShares', 'TreasuryStockSharesAcquired']},
+  shIssOptions: {flow: true, unit: 'shares', tags: ['StockIssuedDuringPeriodSharesStockOptionsExercised']},
+  shIssAwards: {flow: true, unit: 'shares', tags: ['StockIssuedDuringPeriodSharesRestrictedStockAwardNetOfForfeitures', 'StockIssuedDuringPeriodSharesShareBasedCompensation',
+    'StockIssuedDuringPeriodSharesRestrictedStockAwardGross', 'StockIssuedDuringPeriodSharesVestingOfRestrictedStockUnits']},
+  shIssEspp: {flow: true, unit: 'shares', tags: ['StockIssuedDuringPeriodSharesEmployeeStockPurchasePlans']},
+  shIssConvert: {flow: true, unit: 'shares', tags: ['StockIssuedDuringPeriodSharesConversionOfConvertibleSecurities']},
+  shIssAcq: {flow: true, unit: 'shares', tags: ['StockIssuedDuringPeriodSharesAcquisitions']},
+  shIssNew: {flow: true, unit: 'shares', tags: ['StockIssuedDuringPeriodSharesNewIssues']},
   dividends: {flow: true, tags: ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends', 'PaymentsOfOrdinaryDividends',
     'DistributionMadeToLimitedPartnerCashDistributionsPaid', 'PaymentsOfCapitalDistribution', 'DistributionMadeToLimitedLiabilityCompanyLLCMemberCashDistributionsPaid']},
   debtIssued: {flow: true, tags: ['ProceedsFromIssuanceOfLongTermDebt', 'ProceedsFromIssuanceOfDebt', 'ProceedsFromDebtNetOfIssuanceCosts']},

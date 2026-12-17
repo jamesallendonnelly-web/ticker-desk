@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {parseCompanyFacts} from '../public/js/sec.js';
-import {buildModel} from '../public/js/model.js';
+import {buildModel, valuation} from '../public/js/model.js';
 import {driftRun} from '../public/js/tab-financials.js';
 
 const model = t => buildModel(parseCompanyFacts(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`./fixtures/sec-${t}.json.gz`, import.meta.url))))), {});
@@ -35,4 +35,24 @@ test('drift counts periods running above the same period a year earlier', () => 
   assert.deepEqual(driftRun(m, 'dso'), {q: 0, y: 3});
   lines.dso.C.v = 41;
   assert.deepEqual(driftRun(m, 'dso'), {q: 0, y: 1});
+});
+
+// SBC and the share-count bridge (House Style V2, 3.2)
+test('GFL: the bridge runs year end to year end, and a year with no buyback spending shows none bought', () => {
+  const m = model('GFL');
+  assert.equal(v(m, 'shStart', 'FY2025'), v(m, 'shEnd', 'FY2024'));
+  assert.ok(Math.abs(v(m, 'shNet', 'FY2025') - (v(m, 'shEnd', 'FY2025') - v(m, 'shStart', 'FY2025'))) < 1);
+  assert.equal(v(m, 'shBought', 'FY2024'), 0);
+  assert.equal(v(m, 'shIssued', 'FY2024'), v(m, 'shNet', 'FY2024'));
+  assert.equal(v(m, 'shBought', 'FY2025'), undefined, 'bought back with no share count tagged: not guessed');
+  assert.equal(v(m, 'shStart', 'LTM'), undefined);
+});
+
+test('EV ÷ (FCF − SBC) uses EV before leases and is blank when FCF − SBC is not positive', () => {
+  const m = model('MLM'), val = valuation(m, 400, {value: 60e6}, false), f = v(m, 'fcfAfterSbc', m.latestKey);
+  assert.ok(f > 0);
+  assert.ok(Math.abs(val.evFcfAfterSbc - val.ev / f) < 1e-9);
+  assert.ok(Math.abs(val.fcfAfterSbcYield - f / val.mcap) < 1e-12);
+  m.lines.fcfAfterSbc[m.latestKey] = {v: -5};
+  assert.equal(valuation(m, 400, {value: 60e6}, false).evFcfAfterSbc, null);
 });

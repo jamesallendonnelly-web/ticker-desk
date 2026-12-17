@@ -185,7 +185,7 @@ summaries that remember being opened; JPM's tab went from about 460 table rows t
 His "Analytical House Style & Methodological Standards V2" (Drive) applies to the Financials tab, the dossier extraction brief and every recurring job.
 
 - [x] Working capital and cash conversion (V2 3.1): Financials → Cash conversion. DSO, DIO, DPO and the cycle for every year and quarter, left to right; FCF ÷ net income and FCF ÷ EBITDA for each year and over three years (sums over sums, only when all three denominators are positive). Flags DSO or DIO above the same period a year earlier two periods running, and a 3-year FCF ÷ net income under 80% with what drove it. Skipped for banks and insurers.
-- [ ] SBC and dilution bridge (V2 3.2): FCF − SBC, EV ÷ (FCF − SBC) with EV before leases, and a 3 to 5 year share bridge splitting gross issuance from buybacks.
+- [x] SBC and dilution bridge (V2 3.2): Financials → SBC. FCF − SBC, SBC ÷ FCF and per share by year; EV ÷ (FCF − SBC) on today's EV before leases, to one decimal, and the FCF − SBC yield. Share bridge for each fiscal year: start, gross issuance (net change + shares bought back), the issuance the company tags by kind (options, awards, ESPP, convertibles, acquisitions, offerings) and the rest, buybacks, end, each as % of the start, average price paid; then basic, dilutive and diluted weighted shares. Seven new share-count lines from the equity statement (PARSER 75). Companyfacts only carries the ones tagged without a class axis, so where shares bought back aren't tagged the page says gross issuance can't be split.
 - [ ] research/extract-brief.txt asks the 3 AM refresh for the same blocks.
 
 ## Phone alerts ($0, Dec 17 2026)

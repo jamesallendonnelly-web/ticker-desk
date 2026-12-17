@@ -305,6 +305,26 @@ export function buildModel(p, opts = {}) {
     if (!xs.every(num) || !ys.every(num) || ys.some(v => v <= 0)) return null; const y = ys.reduce((s, v) => s + v, 0);
     return y > 0 ? C(xs.reduce((s, v) => s + v, 0) / y) : null; });
   three('fcfToNI3y', 'fcf', 'netIncome'); three('fcfToEbitda3y', 'fcf', 'ebitda');
+  // ---------- SBC and the share-count bridge (House Style V2, 3.2), fiscal years only ----------
+  ratio('fcfAfterSbcPerShare', 'fcfAfterSbc', 'sharesDiluted'); ratio('sbcToFcf', 'sbc', 'fcf');
+  const fyOnly = per => !(per.est || per.qs || isQ(per.key));
+  def('shStart', per => { if (!fyOnly(per)) return null; const pk = prevOf[per.key], v = pk ? L('sharesOut', pk) : null; return num(v) && v > 0 ? C(v) : null; });
+  def('shEnd', per => { const v = fyOnly(per) ? L('sharesOut', per.key) : null; return num(v) && v > 0 ? C(v) : null; });
+  def('shNet', per => { const a = L('shStart', per.key), b = L('shEnd', per.key); return num(a) && num(b) ? C(b - a) : null; });
+  // Shares bought back: as tagged, or none when the cash flow statement shows no buyback spending that year
+  def('shBought', per => { if (!fyOnly(per)) return null; const t = L('shRepurchased', per.key), d = L('buybacks', per.key);
+    return num(t) ? C(t) : num(L('shStart', per.key)) && num(d) && Math.abs(d) < 5e5 ? C(0) : null; });
+  // Gross issuance = net change + shares bought back; a negative result means the tags don't cover every movement
+  def('shIssued', per => { const n = L('shNet', per.key), b = L('shBought', per.key), s0 = L('shStart', per.key);
+    return num(n) && num(b) && n + b >= -0.002 * s0 ? C(Math.max(0, n + b)) : null; });
+  const ISS = ['shIssOptions', 'shIssAwards', 'shIssEspp', 'shIssConvert', 'shIssAcq', 'shIssNew'];
+  def('shIssOther', per => { const g = L('shIssued', per.key); if (!num(g)) return null; const ts = ISS.map(n => L(n, per.key)).filter(num);
+    if (!ts.length) return null; const r = g - ts.reduce((s, v) => s + v, 0); return r >= -0.002 * L('shStart', per.key) ? C(Math.max(0, r)) : null; });
+  for (const [name, n] of [['shNetPct', 'shNet'], ['shIssuedPct', 'shIssued'], ['shBoughtPct', 'shBought']])
+    def(name, per => { const a = L(n, per.key), s0 = L('shStart', per.key); return num(a) && num(s0) && s0 > 0 ? C(a / s0) : null; });
+  def('avgBuybackPx', per => { const b = L('shBought', per.key), d = L('buybacks', per.key); return num(b) && b > 0 && num(d) && d > 0 ? C(Math.abs(d) / b) : null; });
+  growth('sharesDilutedYoY', 'sharesDiluted');
+  def('dilutiveShares', per => { const d = L('sharesDiluted', per.key), b = L('sharesBasic', per.key); return num(d) && num(b) && d >= b ? C(d - b) : null; });
 
   // Incremental ROIC windows (or incremental ROE for financials)
   const fin = !!opts.financial;
@@ -333,7 +353,7 @@ export function buildModel(p, opts = {}) {
 // Base lines that are flows (summed over quarters); the rest are balances.
 export const FLOWS = new Set(['revenue', 'cogs', 'grossProfit', 'rnd', 'sga', 'opex', 'opIncome', 'otherOpIncome', 'discOps', 'epsContDiluted', 'interestExp', 'pretax', 'tax',
   'netIncomeTotal', 'netIncome', 'epsDiluted', 'epsBasic', 'sharesDiluted', 'sharesBasic', 'da', 'sbc', 'cfo', 'capexPPE', 'capexSoftware',
-  'leaseCost', 'leaseInt', 'acquisitions', 'reAcquisitions', 'reDevelop', 'stockIssued', 'optionsExercised', 'stDebtNet', 'cfi', 'buybacks', 'dividends', 'debtIssued', 'debtRepaid', 'cff', 'fx', 'cashChange',
+  'leaseCost', 'leaseInt', 'acquisitions', 'reAcquisitions', 'reDevelop', 'stockIssued', 'optionsExercised', 'shRepurchased', 'shIssOptions', 'shIssAwards', 'shIssEspp', 'shIssConvert', 'shIssAcq', 'shIssNew', 'stDebtNet', 'cfi', 'buybacks', 'dividends', 'debtIssued', 'debtRepaid', 'cff', 'fx', 'cashChange',
   'interestIncome', 'depIntExp', 'loanIntInc', 'nii', 'provision', 'nonIntIncome', 'nonIntExpense', 'nco', 'premiumsEarned', 'premiumsWritten', 'lossesIncurred',
   'acqCost', 'otherUwExp', 'netInvIncome', 'reImpair', 'reGain', 'reDA', 'explorationExp', 'liftingCost', 'prodTax', 'ogRevenue',
   'ogResults', 'hedgeGain', 'impairOG', 'ogCapex']);
@@ -369,6 +389,9 @@ export function valuation(m, price, shares, financial) {
   out.evEbitdar = num(out.evLeaseAdj) && num(L('ebitdar')) && L('ebitdar') > 0 ? out.evLeaseAdj / L('ebitdar') : null;
   out.evEbitLeaseAdj = num(out.evLeaseAdj) && num(L('ebitLeaseAdj')) && L('ebitLeaseAdj') > 0 ? out.evLeaseAdj / L('ebitLeaseAdj') : null;
   out.fcfYield = num(L('fcf')) ? L('fcf') / out.mcap : null;
+  // FCF after stock pay (House Style V2, 3.2): EV before operating leases, over FCF − SBC when positive
+  out.fcfAfterSbcYield = num(L('fcfAfterSbc')) ? L('fcfAfterSbc') / out.mcap : null;
+  out.evFcfAfterSbc = num(out.ev) && num(L('fcfAfterSbc')) && L('fcfAfterSbc') > 0 ? out.ev / L('fcfAfterSbc') : null;
   out.pb = num(L('equity')) && L('equity') > 0 ? out.mcap / L('equity') : null;
   out.divYield = num(L('dividends')) ? L('dividends') / out.mcap : null;
   return out;

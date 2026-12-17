@@ -241,6 +241,7 @@ export function statements(ctx) {
     <p class="formula">Invested capital = debt + total equity − cash − short-term investments (operating leases left out; the lease-adjusted line adds the lease liabilities).<br>Net debt = debt − cash − short-term investments, before operating leases.</p>
     <p class="note">The LTM column is the latest quarter-end balance.</p></section>
   ${wcSection(ctx)}
+  ${sbcSection(ctx)}
   ${debtSection(ctx)}`;
 }
 
@@ -267,7 +268,7 @@ export function wcSection(ctx) {
   const has = n => Object.keys(m.lines[n] || {}).length > 0;
   if (!has('dso') && !has('dpo') && !has('fcfToNI')) return '';
   const unit = co.stm.currency || 'USD', act = (m.allAnnual || m.annual).filter(a => !a.est), last = act.at(-1)?.key;
-  const L = (n, k = last) => { const x = m.lines[n]?.[k]?.v; return num(x) ? x : null; }, d0 = v => Math.round(v) + ' days';
+  const L = (n, k = last) => { const x = m.lines[n]?.[k]?.v; return num(x) ? x : null; }, d0 = v => (Math.round(v) < 0 ? '−' : '') + Math.abs(Math.round(v)) + ' days';
   const lead = [], flags = [];
   if (num(L('ccc'))) lead.push(`In ${esc(act.at(-1).label)} the cash conversion cycle was <b>${d0(L('ccc'))}</b>${num(L('dso')) ? `: ${Math.round(L('dso'))} days to collect` : ''}${num(L('dio')) ? `, ${Math.round(L('dio'))} days of inventory` : ''}${num(L('dpo')) ? `, less ${Math.round(L('dpo'))} days to pay suppliers` : ''}.`);
   const c3 = L('fcfToNI3y'), e3 = L('fcfToEbitda3y');
@@ -289,6 +290,49 @@ export function wcSection(ctx) {
     ${viewsBar(m)}${table(m, WC, unit)}
     <p class="formula">DSO = receivables ÷ revenue × days; DIO = inventory ÷ cost of revenue × days; DPO = payables ÷ cost of revenue × days. Years and LTM use the average of the opening and closing balances over 365.25 days; quarters use the closing balance over 91.25 days, so compare a quarter with the same quarter a year earlier. With no inventory line (a service business) the cycle is DSO − DPO. FCF = cash from operations − capex; the 3-year ratios are three years' FCF over three years' net income or EBITDA.</p>
     <p class="note">Payables are the company's accounts payable line; where it tags only payables and accrued liabilities together, DPO reads high. Drift is flagged when DSO or DIO is above the same period a year earlier in two or more periods running.</p></section>`;
+}
+
+// ---------- SBC and the share-count bridge (House Style V2, 3.2) ----------
+const SBC_CASH = [
+  ['Free cash flow', 'fcf', 'm'], ['Stock-based compensation', 'sbc', 'neg'], ['FCF − SBC', 'fcfAfterSbc', 'm', 'total'],
+  ['SBC ÷ FCF', 'sbcToFcf', 'pct', 'ratio', 'lowGood'], ['FCF − SBC per diluted share', 'fcfAfterSbcPerShare', 'ps'],
+];
+const SBC_BRIDGE = [
+  ['#Shares outstanding', null], ['Start of year', 'shStart', 'sh'], ['Gross issuance', 'shIssued', 'sh'],
+  ['Options exercised', 'shIssOptions', 'sh'], ['Stock awards vested', 'shIssAwards', 'sh'], ['Employee stock purchase plan', 'shIssEspp', 'sh'],
+  ['Convertibles converted', 'shIssConvert', 'sh'], ['Issued for acquisitions', 'shIssAcq', 'sh'], ['Offerings', 'shIssNew', 'sh'], ['Other or not split out', 'shIssOther', 'sh'],
+  ['Less bought back', 'shBought', 'sh'], ['End of year', 'shEnd', 'sh', 'total'],
+  ['Gross issuance, % of start', 'shIssuedPct', 'pct', 'ratio'], ['Bought back, % of start', 'shBoughtPct', 'pct', 'ratio'], ['Net change, % of start', 'shNetPct', 'pct', 'ratio', 'lowGood'],
+  ['Buyback spending', 'buybacks', 'neg'], ['Average price paid', 'avgBuybackPx', 'ps'],
+  ['#Weighted average shares', null], ['Basic', 'sharesBasic', 'sh'], ['Dilutive securities', 'dilutiveShares', 'sh'], ['Diluted', 'sharesDiluted', 'sh', 'total'],
+  ['Diluted, change on the year', 'sharesDilutedYoY', 'pct', 'ratio', 'lowGood'],
+];
+const x1 = v => v >= 100 ? 'over 100x' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + 'x';
+export function sbcSection(ctx) {
+  const {co, m, val} = ctx;
+  if (!m) return '';
+  const has = n => Object.keys(m.lines[n] || {}).length > 0, fin = !!co.financial;
+  if (!has('sbc') && !has('shNet') && !has('sharesDiluted')) return '';
+  const unit = co.stm.currency || 'USD', k = m.latestKey, L = (n, kk = k) => { const x = m.lines[n]?.[kk]?.v; return num(x) ? x : null; };
+  const lead = [];
+  if (!fin && num(L('fcfAfterSbc'))) {
+    const per = m.cols.find(c => c.key === k)?.label || k;
+    lead.push(`FCF − SBC was <b>${fmt.cm(L('fcfAfterSbc'), unit)}</b> in ${esc(per)}${num(L('sbc')) && num(L('fcf')) && L('fcf') > 0 ? `, stock pay taking ${fmt.pct(L('sbc') / L('fcf'))} of free cash flow` : ''}.`);
+    if (num(val?.evFcfAfterSbc)) lead.push(`At today's price that is <b>${x1(val.evFcfAfterSbc)}</b> EV ÷ (FCF − SBC)${num(val.fcfAfterSbcYield) ? `, a ${fmt.pct(val.fcfAfterSbcYield)} yield on market value` : ''}.`);
+    else if (num(val?.ev) && L('fcfAfterSbc') <= 0) lead.push('With FCF − SBC at or below zero, EV ÷ (FCF − SBC) isn\'t meaningful.');
+  }
+  // Net dilution over up to five fiscal years: from the first start-of-year count to the last end-of-year count
+  const ys = (m.allAnnual || m.annual).filter(a => !a.est && num(L('shEnd', a.key)) && num(L('shStart', a.key))).slice(-5);
+  if (ys.length >= 2) {
+    const a = L('shStart', ys[0].key), b = L('shEnd', ys.at(-1).key), n = ys.length, cagr = Math.pow(b / a, 1 / n) - 1;
+    const gi = ys.map(y => L('shIssuedPct', y.key)), bb = ys.map(y => L('shBoughtPct', y.key)), avg = xs => xs.every(num) ? xs.reduce((s, v) => s + v, 0) / xs.length : null;
+    lead.push(`Over ${n} years the share count went from ${fmt.sh(a)} to ${fmt.sh(b)}, <b>${cagr >= 0 ? 'up' : 'down'} ${fmt.pct(Math.abs(cagr))} a year</b>${num(avg(gi)) && num(avg(bb)) ? `: gross issuance of ${fmt.pct(avg(gi))} a year against buybacks of ${fmt.pct(avg(bb))}` : ''}.`);
+  }
+  const split = ys.some(y => num(L('shIssued', y.key)));
+  return `<section id="sbc"><h2>SBC and dilution</h2>${lead.length ? `<p class="lead">${lead.join(' ')}</p>` : ''}
+    ${viewsBar(m)}${fin ? '' : table(m, SBC_CASH, unit)}${table(m, SBC_BRIDGE, unit, {noQ: true})}
+    <p class="formula">FCF = cash from operations − capex; FCF − SBC takes stock pay out as if it were paid in cash. EV ÷ (FCF − SBC) uses today's EV before operating leases and the latest FCF − SBC. The bridge runs from shares outstanding at the start of each fiscal year to the end: gross issuance = net change + shares bought back, so it includes every share issued, whatever the company tags it as; the lines under it are the ones the company tags in its equity statement, and "other" is what they leave out.</p>
+    ${split ? '' : '<p class="note">The company doesn\'t tag the number of shares it bought back, so gross issuance can\'t be split from buybacks here; the net change and the buyback spending are shown.</p>'}</section>`;
 }
 
 // Debt and leverage: the ratios over time from the model, then what the debt is made of (from the latest
