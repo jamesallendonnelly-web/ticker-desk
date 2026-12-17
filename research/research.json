@@ -2,7 +2,7 @@
  "_meta": {
   "syncedAt": "2026-12-06T23:24:52.102Z",
   "tickers": 52,
-  "driveCheckedAt": "2026-12-16T20:15:36.927Z"
+  "driveCheckedAt": "2026-12-17T02:13:11.474Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -8896,13 +8896,18 @@
   ]
  },
  "FCNCN": {
-  "name": "FCNCN",
+  "name": "FCNCA",
   "folder": "https://drive.google.com/drive/folders/10udyrf0gAhCLgI8nMmACubNbz9NhXxSW",
   "pending": true,
   "docs": [
    {
-    "title": "FCNCN Value review 2026-12-16",
+    "title": "FCNCN Value review 2026-12-16 (replaced by FCNCA Value review, same folder)",
     "url": "https://docs.google.com/document/d/1oEdRww9FKgtljwHlUSZCw6sYoopLf6wBeyN3XHwbzmc/edit?usp=drivesdk",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "FCNCA Value review 2026-12-16 (common + FCNCN preferred)",
+    "url": "https://docs.google.com/document/d/1heY-A8okakhKgKlyZsbSlQs3ChQ9-NsMxQrFPOtZ4yo/edit?usp=drivesdk",
     "date": "2026-12-16"
    }
   ]
