@@ -41,6 +41,16 @@ jobs:
         run: |
           set -o pipefail
           npm test 2>&1 | tee "$RUNNER_TEMP/tests.log"
+      - name: Phone alert when the tests fail (golden-file data checks; nothing was deployed)
+        if: failure() && steps.tests.outcome == 'failure' && github.ref_name == 'main'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          fails=$(grep -E '^\s*not ok' "$RUNNER_TEMP/tests.log" | grep -v '\.mjs$' | sed -E 's/^\s*not ok [0-9]+ - //')
+          n=$(printf '%s\n' "$fails" | grep -c . || true)
+          gold=$(printf '%s\n' "$fails" | grep -cE '^(BRK\.B|CVNA|GFL|JPM|MLM|RYN|TPB|public/verified)' || true)
+          node scripts/alert.mjs datacheck "tests" "Ticker Desk deploy stopped: $n check(s) failed" \
+            "$gold of them golden-file data checks. The live site keeps the last good version.\n$(printf '%s\n' "$fails" | head -5 | cut -c1-120)" "$RUN_URL"
       - name: Install wrangler
         run: npm install -g wrangler@3 && wrangler --version
       - name: Save SEC's ticker list with the site
