@@ -187,7 +187,9 @@ summaries that remember being opened; JPM's tab went from about 460 table rows t
 - lib/alert.js sends; /api/alert takes posts from the GitHub jobs' service token; scripts/alert.mjs is the
   jobs' sender and never fails a job. At most 10 a day (KV counter), one per key a day.
 - Raised by: a scheduled job failing, a job missing its run window, a golden-file data check failing on
-  deploy, and a special-situations deadline within 14 days.
+  deploy, and a special-situations deadline within 14 days (ticker-desk-catalysts.yml, Saturdays after the 6 AM
+  run, reading the tracker sheet's Calendar tab and Tracker catalyst dates; also flags a sheet not refreshed
+  in 8 days).
 
 ## Portfolio Risk in the cloud: security first
 - Holdings never go in the repo, public/, built pages or logs.

@@ -12,6 +12,7 @@ export const WATCH = {
   'ticker-desk.yml':        {name: 'Site deploy (daily)', hours: 28},
   'ticker-desk-health.yml': {name: 'Health check (daily)', hours: 28},
   'ticker-desk-drive.yml':  {name: 'Drive check (weekdays)', hours: 80},
+  'ticker-desk-catalysts.yml': {name: 'Special situations deadlines (Saturdays)', hours: 8 * 24 + 6},
 };
 
 // What is wrong with one workflow, or null: {state} from the workflow, {last} = time of its last success
