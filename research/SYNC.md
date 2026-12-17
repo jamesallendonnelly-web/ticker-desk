@@ -15,6 +15,22 @@ Refresh Ticker Desk's research file from the Stock Research Drive folder (folder
 5. Post one line: which companies changed, or that nothing did. Don't post anything from the documents.
 If nothing changed, skip steps 3 and 4.
 
+## Daily 3 AM research refresh (Claude Code routine "Ticker Desk research refresh")
+Runs at 3:00 AM ET every day. Until Dec 17, 2026 its prompt still cloned the old private repository
+(factor-heatmap, now Oracle) at its stale `ticker-desk` branch. That clone found nothing newer than the
+copy's own syncedAt, so every run reported "nothing to refresh" and finished green. From Dec 17 it works
+on this repository's `main`, and a preflight comes first:
+1. Clone https://github.com/jamesallendonnelly-web/ticker-desk at `main` (attached with push access).
+2. Preflight (mandatory): the clone's origin must be jamesallendonnelly-web/ticker-desk and the branch
+   `main`. The routine checks this with an inline shell test and then runs `node scripts/preflight.mjs
+   <dir> --branch main`, which also checks that the research files are there. On any mismatch the run stops
+   before reading Drive. It changes nothing, sends a push notification, and ends with
+   "Your Ticker Desk research: FAILED preflight – …", never a green "nothing to refresh".
+3. Then the steps of the routine prompt above: changed companies → research/parts → merge → `npm test` →
+   `bash scripts/deploy.sh` → `ticker-desk-build.yml` on `main` for the changed tickers.
+`scripts/deploy.sh` runs the same preflight on its own source folder when that folder is a git checkout.
+That way a copy of the old repository can never be copied over `main`.
+
 ## Privacy
 research.json is served only through /api/research, which answers with your notes only for a
 person signed in through Cloudflare Access (env ACCESS_TEAM, plus ACCESS_AUD; repository variables
