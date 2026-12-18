@@ -327,7 +327,7 @@ function guideHistory(deep, m, kpis, fv) {
     ${older.length ? `<details class="more"><summary>Older guidance (${older.length} figures)</summary>${table(older, 'Older guidance')}</details>` : ''}`;
 }
 export function retailSection({co, type, kpis, cur, spot}) {
-  if (!showKpis({type, kpis})) return '';
+  if (!showKpis({type, kpis, co})) return '';
   const deep = co.deep || {};
   const unit = (kpis.find(r => r.stores)?.stores.what || (type === 'restaurant' ? 'restaurants' : 'stores'));
   const Unit = unit[0].toUpperCase() + unit.slice(1);

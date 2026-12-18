@@ -5,6 +5,7 @@ import {segmentView, segModel, shortName, revenueConcept, cleanLabel} from './se
 import {signed, f0, f1, short, fmt} from './fmt.js';
 import {segsOf} from './compute.js';
 import {SRC as SRC_NAME} from './forecast.js';
+import {retailKpisApply} from './retail.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -56,7 +57,11 @@ export function tipify(root) {
 export function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x || 1))); const n = x / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
 
 // ---------- retail and restaurant KPIs ----------
-export const showKpis = ({type, kpis}) => type === 'retail' || type === 'restaurant' || (kpis || []).filter(r => r.stores || r.comps).length >= 2;
+// A company typed 'standard' shows them only when its own reports give them quarter after quarter: comparable sales
+// twice, or a store count read from its releases or filings four times. A tag alone isn't enough (Turning Point
+// Brands tags the 220,000 shops that sell its products as NumberOfStores), nor are two old mentions (Amazon Fresh).
+export const showKpis = ({type, kpis, co}) => retailKpisApply(type, co) && (type === 'retail' || type === 'restaurant'
+  || (kpis || []).filter(r => r.comps).length >= 2 || (kpis || []).filter(r => r.stores && r.stores.src?.kind !== 'Tag').length >= 4);
 
 // Year-over-year change in basis points under each margin and ratio row (not under growth rows).
 // A quarter compares with the same quarter a year earlier, LTM with the LTM a year earlier.

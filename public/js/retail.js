@@ -33,6 +33,12 @@ function respectively(s) {
 }
 
 // One release (as text): the quarter it reports, and the KPIs it states.
+// Store counts and comparable sales are KPIs only for a retailer or restaurant chain, or for a company typed
+// 'standard' that reports them (a store-based business its SIC code doesn't name). A bank's branches (First
+// Citizens tags them as NumberOfStores), an insurer's "comparable quarter" or a REIT's same-store NOI are not.
+const RETAIL_KPI_TYPES = new Set(['retail', 'restaurant', 'standard']);
+export const retailKpisApply = (type, co = {}) => RETAIL_KPI_TYPES.has(type || 'standard') && !co?.financial && !co?.bdc;
+
 export function extractRetailKpis(text, {doc = false} = {}) {
   const t = String(text || '').replace(/\s*\|\s*/g, ' ').replace(/[ \t]+/g, ' ');
   const flat = t.replace(/\n+/g, ' ');
@@ -54,7 +60,8 @@ export function extractRetailKpis(text, {doc = false} = {}) {
 
   // Comparable sales: "comparable sales increased 1.2%", "a 3.2% increase in comparable restaurant sales",
   // "same-store sales were flat", "comps of (2.1)%"
-  const CMP = /\b(comparable|comp|same[- ](?:store|restaurant|club))\s+(?:(store|restaurant|club|brand|owned|digital|sales)\s+)?(?:sales|sales growth|revenue|transactions)?/i;
+  // The measure has to be named: "comparable quarter", "comparable period" or a REIT's "same-store NOI" are not comps
+  const CMP = /^(?:(?:comparable|comp|same[- ](?:store|restaurant|club))\s+(?:(?:store|restaurant|club|brand|owned|digital)\s+)?(?:sales|revenues?|transactions)\b|comps\b(?!\s+(?:quarter|period|year)))/i;
   // A sentence can report the quarter and the year ("…comparable sales decreased 6.7%; fiscal year 2024 …"),
   // so each clause is read alone, without asides like ", which compare the 13-week period …,"
   let headComps = null;

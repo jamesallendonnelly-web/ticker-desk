@@ -8,7 +8,7 @@ import {appendFileSync, writeFileSync} from 'node:fs';
 await import('./secshim.mjs');
 const {loadCompany, loadDeep, getCalls, callsFor} = await import('../public/js/data.js');
 const {buildModel} = await import('../public/js/model.js');
-const {retailSeries, kpiSources} = await import('../public/js/retail.js');
+const {retailSeries, kpiSources, retailKpisApply} = await import('../public/js/retail.js');
 const {guidanceHistory, withTranscripts} = await import('../public/js/guidance.js');
 const {runChecks} = await import('../public/js/checks.js');
 const {modelIssues} = await import('../public/js/quality.js');
@@ -34,7 +34,7 @@ for (const sym of TICKERS) {
     for (const x of clash) list.push('Calls: ' + x);
     const m = buildModel(co.stm, {years: 10, financial: co.financial});
     for (const x of modelIssues(m, runChecks(m, {sym, financial: co.financial, splits: co.stm.splits}))) list.push('Statements: ' + x);
-    const kpis = retailSeries({releases: kpiSources(deep, co), facts: co.storeFacts || [], m, cik: co.entry?.cik});
+    const kpis = retailKpisApply(co.type, co) ? retailSeries({releases: kpiSources(deep, co), facts: co.storeFacts || [], m, cik: co.entry?.cik}) : [];
     for (const x of kpis.issues || []) list.push('KPIs: ' + x);
     const g = [];
     guidanceHistory(deep.outlooks, m, {issues: g});

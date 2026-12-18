@@ -9,7 +9,7 @@ import {runChecks} from './checks.js';
 import {reconcile, withDerived} from './asreported.js';
 import {applyLayout, typeValuation, employeeLines} from './layouts.js';
 import {withTranscripts} from './guidance.js';
-import {retailSeries, kpiSources} from './retail.js';
+import {retailSeries, kpiSources, retailKpisApply} from './retail.js';
 import {conventions, periodLines} from './periods.js';
 import {tieGaps, segModel, isTie, revenueConcept, flatSegments} from './segments.js';
 import {forecast, extend, guideTargets, kpiSeries, oneOffSeries, groupInputs} from './forecast.js';
@@ -70,7 +70,7 @@ export function computeCtx(co0, o = {}) {
     dcf: dcfRes, dcfNetCash: dc?.ctx.netCash, dcfShares: dc?.ctx.shares, asRep: deep.asRep, asFixes: rec.fixes}) : [];
   if (m && segsOf(deep)) checks.push(...segChecks(co, m, segsOf(deep)));
   // Retail KPIs from the releases read so far, the latest 10-Q and 10-K, and the tagged store counts
-  const kpis = retailSeries({releases: kpiSources(deep, co), facts: co.storeFacts || [], m, cik: co.entry?.cik});
+  const kpis = retailKpisApply(type, co) ? retailSeries({releases: kpiSources(deep, co), facts: co.storeFacts || [], m, cik: co.entry?.cik}) : [];
   // Multiples by year for the header, on fiscal and calendar years (the page switches between them without a recount)
   const hk = type === 'bank' ? 'bank' : type === 'insurer' ? 'ins' : co.bdc ? 'bdc' : co.financial ? 'cap' : 'std';
   const ho = {price: pxSameCur(co, p) ? px?.last : null, ev: val.ev, mcap: val.mcap, kind: hk, terms: co.terms, listedOn, cet1Now: hk === 'bank' ? latestCet1(co, o.adj) : null, cet1Fy: hk === 'bank' ? co.bankCapital?.fy || null : null, cet1Min: co.bankCapital?.head?.cet1Min?.v};
