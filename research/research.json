@@ -2,7 +2,7 @@
  "_meta": {
   "syncedAt": "2026-12-18T08:12:25.985Z",
   "tickers": 54,
-  "driveCheckedAt": "2026-12-17T17:12:14.498Z"
+  "driveCheckedAt": "2026-12-18T16:44:59.040Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -792,6 +792,13 @@
     "items": [],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "CRON - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1mrOPWIGOXp-A2c5tNAvuTRiE3LdpAmmH7ZBGVyQ5mno/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
   ]
  },
  "EVC": {
@@ -1115,6 +1122,13 @@
     "modified": "2026-11-19T01:45:30.601Z",
     "items": [],
     "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "EVC - Initiation research - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1k4bPedafcuuEDCmbGvCRsMGZBP60BiX-xcBzP5v20YI/edit?usp=drivesdk",
+    "date": "2026-12-18"
    }
   ]
  },
@@ -1555,6 +1569,13 @@
     "items": [],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "NRP - Initiation research - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1hucvteRw0tC074vCE_OJO8l3UtgIQs1sIDFym5UrpJc/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
   ]
  },
  "QURE": {
@@ -1777,6 +1798,13 @@
     "modified": "2026-11-20T04:00:34.368Z",
     "items": [],
     "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "QURE - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1DWA7LSwhkIhGSnFnr20rcRDiob5ItIuwgE0VZZlbhOQ/edit?usp=drivesdk",
+    "date": "2026-12-18"
    }
   ]
  },
@@ -3581,6 +3609,13 @@
     "items": [],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "HTGC - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1wavTa9wJslahsi6lISyLtr_C-LLUtcPPLr_y_quvluY/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
   ]
  },
  "GBDC": {
@@ -3872,6 +3907,13 @@
     "items": [],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "GBDC - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1-3knrEfroEchn3C8dm2O-oFk2LNptxjwWTQMaSY088w/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
   ]
  },
  "OBDC": {
@@ -4093,6 +4135,13 @@
     "modified": "2026-11-20T19:09:22.098Z",
     "items": [],
     "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "OBDC - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1d3hCxWv13GaX0wT_AcPXddCoDpvS9ow8UilXSp2skzs/edit?usp=drivesdk",
+    "date": "2026-12-18"
    }
   ]
  },
@@ -4365,6 +4414,13 @@
     "items": [],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "BXSL - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1w2CjaANJQC8QGXCygKheVZxWrDYBOxeLAev0u6AU4fE/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
   ]
  },
  "ARCC": {
@@ -4632,6 +4688,13 @@
     "items": [],
     "kpi": null
    }
+  ],
+  "newDocs": [
+   {
+    "title": "ARCC - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1OSlrirrlbrEw7JhyTvBGvIF1tSw6ep2DNY0FIrH0vig/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
   ]
  },
  "TSLX": {
@@ -4866,6 +4929,13 @@
     "modified": "2026-11-20T14:03:20.403Z",
     "items": [],
     "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "TSLX - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1ieHVoikLZ0FbbQ-dtQK-BNpFNA4flEcjNb6Ei_uuGBU/edit?usp=drivesdk",
+    "date": "2026-12-18"
    }
   ]
  },
@@ -11716,6 +11786,38 @@
     "label": "Net debt / EBITDA FY25 (ex-leases)",
     "value": "2.2x"
    }
+  ],
+  "newDocs": [
+   {
+    "title": "HomeDepot_Charts_2026-12-17.zip",
+    "url": "https://drive.google.com/file/d/1oqeuxzEI5RpfYhpj0R2Wh9Ko_JBC91kB/view?usp=drivesdk",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "HD_Model_and_Valuation_build_files.zip",
+    "url": "https://drive.google.com/file/d/1nCLv-sHb_06GvedhrhJ6lKaD_53xnXUQ/view?usp=drivesdk",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "HomeDepot_Valuation_Analysis_2026-12-17.md",
+    "url": "https://docs.google.com/document/d/17UkBx9X6pyWG-6q3VP8tFDKyLqajfIfY/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "HD Initiation – Task 3 Valuation Analysis (2026-12-17)",
+    "url": "https://docs.google.com/document/d/1Dyyt39PfV8U_qBb9ugGPuLWatoJAlDaekSoIr2mrW7M/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "HomeDepot_Financial_Model_2026-12-17.xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/19JqD3Vym1x-IGimrXz3GT7yMZF5__GR3/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "HomeDepot_Financial_Model_2026-12-17 (Task 2 version, superseded).xlsx",
+    "url": "https://docs.google.com/spreadsheets/d/1s-iNWO2eEDCyR_UTO76eqf7-wPKKpR0m/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-12-18"
+   }
   ]
  },
  "PBT": {
@@ -11864,6 +11966,13 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "PBT - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/19ysYKbwPXmYwSHAsjcfpxnNnGrZ57MfjIoxj1OvBS5A/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ]
  }
 }
