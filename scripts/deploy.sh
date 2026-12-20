@@ -7,6 +7,12 @@ MSG="${1:-Update Ticker Desk}"
 W="${TD_WORKTREE:-${TMPDIR:-/tmp}/td-branch}"
 REPO=https://github.com/jamesallendonnelly-web/ticker-desk
 BR=main
+# A source folder that is a git checkout must be ticker-desk itself: a checkout of the old private repository's
+# ticker-desk branch would otherwise be copied over main and undo everything done here since (Dec 2026).
+if [ -e "$SRC/.git" ] && ! node "$SRC/scripts/preflight.mjs" "$SRC" >/dev/null 2>&1; then
+  node "$SRC/scripts/preflight.mjs" "$SRC" || true
+  echo "deploy stopped: $SRC is not a ticker-desk checkout. Clone $REPO and run it from there."; exit 1
+fi
 if [ ! -e "$W/.git" ]; then git clone -q --single-branch --branch $BR "$REPO" "$W"; fi
 G() { git -C "$W" -c safe.directory="$W" "$@"; }
 case "$(G remote get-url origin)" in */jamesallendonnelly-web/ticker-desk|*/jamesallendonnelly-web/ticker-desk.git) ;; *) echo "$W is a checkout of another repository; set TD_WORKTREE to a new folder"; exit 1;; esac
