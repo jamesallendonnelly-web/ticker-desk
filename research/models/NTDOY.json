@@ -1,27 +1,27 @@
 {
  "NTDOY": {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-05",
   "targets": [
    {
     "metric": "revenue",
     "fy": 2027,
     "v": 2050000000000.0,
     "s": "G",
-    "note": "Nintendo's \u00a52,050bn sales guide for the year to March 2027, reaffirmed in November"
+    "note": "Nintendo's ¥2,050bn sales guide for the year to March 2027, reaffirmed in November"
    },
    {
     "metric": "opIncome",
     "fy": 2027,
     "v": 370000000000.0,
     "s": "G",
-    "note": "Nintendo's \u00a5370bn operating profit guide for the year to March 2027"
+    "note": "Nintendo's ¥370bn operating profit guide for the year to March 2027"
    },
    {
     "metric": "revenue",
     "fy": 2028,
-    "v": 2150000000000.0,
+    "v": 2110000000000.0,
     "s": "Y",
-    "note": "your estimate for the year to March 2028, in yen"
+    "note": "your base case for the year to March 2028, in yen (Dec 5 model)"
    }
   ],
   "notes": [

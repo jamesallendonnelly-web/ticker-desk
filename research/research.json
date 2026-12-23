@@ -1,8 +1,7 @@
 {
  "_meta": {
-  "syncedAt": "2026-12-18T08:12:25.985Z",
-  "tickers": 54,
-  "driveCheckedAt": "2026-12-18T16:44:59.040Z"
+  "syncedAt": "2026-12-23T05:15:27.074Z",
+  "tickers": 54
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -753,6 +752,25 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "CRON - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/19yG_3Z9RvhDM1nMYsvi9_-IakAZA81Ci/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:32.438Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "CRON - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1mrOPWIGOXp-A2c5tNAvuTRiE3LdpAmmH7ZBGVyQ5mno/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "model": {
    "asOf": "2026-12-06",
    "targets": [
@@ -780,26 +798,7 @@
     "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Cronos's reported figure.",
     "Cronos holds a large net cash pile, so interest income on that cash is a real part of earnings; it moves with the cash balance in the model."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "CRON - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/19yG_3Z9RvhDM1nMYsvi9_-IakAZA81Ci/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:32.438Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
-  "newDocs": [
-   {
-    "title": "CRON - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1mrOPWIGOXp-A2c5tNAvuTRiE3LdpAmmH7ZBGVyQ5mno/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ]
+  }
  },
  "EVC": {
   "name": "Entravision Communications Corporation",
@@ -1022,26 +1021,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "targets": [
-    {
-     "metric": "adjEbitda",
-     "fy": 2027,
-     "v": 129600000,
-     "s": "Y",
-     "note": "your run rate: first-half adjusted EBITDA times two"
-    }
-   ],
-   "adjKpi": "Adjusted EBITDA",
-   "adjEbitdaAdds": [
-    "da",
-    "sbc"
-   ],
-   "notes": [
-    "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Entravision's reported figure."
-   ]
-  },
   "transcripts": [
    {
     "title": "EVC_transcript_2026Q2.md",
@@ -1130,7 +1109,27 @@
     "url": "https://docs.google.com/document/d/1k4bPedafcuuEDCmbGvCRsMGZBP60BiX-xcBzP5v20YI/edit?usp=drivesdk",
     "date": "2026-12-18"
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "targets": [
+    {
+     "metric": "adjEbitda",
+     "fy": 2027,
+     "v": 129600000,
+     "s": "Y",
+     "note": "your run rate: first-half adjusted EBITDA times two"
+    }
+   ],
+   "adjKpi": "Adjusted EBITDA",
+   "adjEbitdaAdds": [
+    "da",
+    "sbc"
+   ],
+   "notes": [
+    "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Entravision's reported figure."
+   ]
+  }
  },
  "MIAX": {
   "name": "Miami International Holdings, Inc.",
@@ -1782,12 +1781,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Nearly all the value rests on the FDA decision for AMT-130 in Huntington's disease (due 1 May 2027), so the forecast matters less here than that outcome."
-   ]
-  },
   "transcripts": [
    {
     "title": "QURE - Q3 2026 full earnings call transcript.md",
@@ -1806,7 +1799,13 @@
     "url": "https://docs.google.com/document/d/1DWA7LSwhkIhGSnFnr20rcRDiob5ItIuwgE0VZZlbhOQ/edit?usp=drivesdk",
     "date": "2026-12-18"
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Nearly all the value rests on the FDA decision for AMT-130 in Huntington's disease (due 1 May 2027), so the forecast matters less here than that outcome."
+   ]
+  }
  },
  "PGR": {
   "name": "Progressive",
@@ -3571,6 +3570,25 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1dE05_rCs_tTAk3sGaQVp1TqzabDoN8Ka/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:10:03.981Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "HTGC - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1wavTa9wJslahsi6lISyLtr_C-LLUtcPPLr_y_quvluY/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -3597,26 +3615,7 @@
    "notes": [
     "Venture lending yields are high but loans repay early; prepayment fees show up in total investment income in lumpy quarters."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1dE05_rCs_tTAk3sGaQVp1TqzabDoN8Ka/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:10:03.981Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
-  "newDocs": [
-   {
-    "title": "HTGC - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1wavTa9wJslahsi6lISyLtr_C-LLUtcPPLr_y_quvluY/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ]
+  }
  },
  "GBDC": {
   "name": "Golub Capital BDC, Inc.",
@@ -3881,21 +3880,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "drivers": {
-    "dps": {
-     "2027": {
-      "v": 1.32,
-      "s": "G",
-      "note": "4 x the $0.33 quarterly distribution (fiscal year to September 2027)"
-     }
-    }
-   },
-   "notes": [
-    "Golub's fiscal year ends in September."
-   ]
-  },
   "transcripts": [
    {
     "title": "transcripts-digest.md",
@@ -3914,7 +3898,22 @@
     "url": "https://docs.google.com/document/d/1-3knrEfroEchn3C8dm2O-oFk2LNptxjwWTQMaSY088w/edit?usp=drivesdk",
     "date": "2026-12-18"
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "drivers": {
+    "dps": {
+     "2027": {
+      "v": 1.32,
+      "s": "G",
+      "note": "4 x the $0.33 quarterly distribution (fiscal year to September 2027)"
+     }
+    }
+   },
+   "notes": [
+    "Golub's fiscal year ends in September."
+   ]
+  }
  },
  "OBDC": {
   "name": "Blue Owl Capital Corporation",
@@ -4110,21 +4109,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "drivers": {
-    "dps": {
-     "2026": {
-      "v": 1.24,
-      "s": "G",
-      "note": "4 x the $0.31 base distribution, before supplementals"
-     }
-    }
-   },
-   "notes": [
-    "Blue Owl Capital Corp. pays supplemental distributions on top of its base when earnings run ahead; the model carries the base only."
-   ]
-  },
   "transcripts": [
    {
     "title": "transcripts-digest.md",
@@ -4143,7 +4127,22 @@
     "url": "https://docs.google.com/document/d/1d3hCxWv13GaX0wT_AcPXddCoDpvS9ow8UilXSp2skzs/edit?usp=drivesdk",
     "date": "2026-12-18"
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "drivers": {
+    "dps": {
+     "2026": {
+      "v": 1.24,
+      "s": "G",
+      "note": "4 x the $0.31 base distribution, before supplementals"
+     }
+    }
+   },
+   "notes": [
+    "Blue Owl Capital Corp. pays supplemental distributions on top of its base when earnings run ahead; the model carries the base only."
+   ]
+  }
  },
  "BXSL": {
   "name": "Blackstone Secured Lending Fund",
@@ -4383,6 +4382,25 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1gIkpL7Ybn85A8cqC4hbnk8-HjSa8bjV3/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:09:02.018Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "BXSL - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1w2CjaANJQC8QGXCygKheVZxWrDYBOxeLAev0u6AU4fE/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -4402,26 +4420,7 @@
    "notes": [
     "Almost all of the portfolio is first-lien senior secured, so realized losses have been small; the gains rate stays near zero."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1gIkpL7Ybn85A8cqC4hbnk8-HjSa8bjV3/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:09:02.018Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
-  "newDocs": [
-   {
-    "title": "BXSL - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1w2CjaANJQC8QGXCygKheVZxWrDYBOxeLAev0u6AU4fE/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ]
+  }
  },
  "ARCC": {
   "name": "Ares Capital Corporation",
@@ -4662,21 +4661,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "drivers": {
-    "dps": {
-     "2026": {
-      "v": 1.92,
-      "s": "G",
-      "note": "4 x the $0.48 quarterly distribution"
-     }
-    }
-   },
-   "notes": [
-    "Management backs the $0.48 dividend with about $1.37 a share of taxable spillover."
-   ]
-  },
   "transcripts": [
    {
     "title": "transcripts-digest.md",
@@ -4695,7 +4679,22 @@
     "url": "https://docs.google.com/document/d/1OSlrirrlbrEw7JhyTvBGvIF1tSw6ep2DNY0FIrH0vig/edit?usp=drivesdk",
     "date": "2026-12-18"
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "drivers": {
+    "dps": {
+     "2026": {
+      "v": 1.92,
+      "s": "G",
+      "note": "4 x the $0.48 quarterly distribution"
+     }
+    }
+   },
+   "notes": [
+    "Management backs the $0.48 dividend with about $1.37 a share of taxable spillover."
+   ]
+  }
  },
  "TSLX": {
   "name": "Sixth Street Specialty Lending, Inc.",
@@ -4895,6 +4894,25 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1bvmpYSDbfeyYbn0wPm7QH0tiEJAd6cHL/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T14:03:20.403Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
+  "newDocs": [
+   {
+    "title": "TSLX - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1ieHVoikLZ0FbbQ-dtQK-BNpFNA4flEcjNb6Ei_uuGBU/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -4918,26 +4936,7 @@
    "notes": [
     "Sixth Street pays supplementals tied to earnings above the base; the model carries the base only."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1bvmpYSDbfeyYbn0wPm7QH0tiEJAd6cHL/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T14:03:20.403Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
-  "newDocs": [
-   {
-    "title": "TSLX - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1ieHVoikLZ0FbbQ-dtQK-BNpFNA4flEcjNb6Ei_uuGBU/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ]
+  }
  },
  "GFL": {
   "name": "GFL Environmental Inc.",
@@ -5837,7 +5836,7 @@
  "NTDOY": {
   "name": "Nintendo Co., Ltd.",
   "folder": "https://drive.google.com/drive/folders/1Gu0GIqqL_iqrFuUELsfT8-9oGfZ4RjJh",
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-17",
   "summary": "The documents see Nintendo as a software and IP business riding the Switch 2 cycle, with a large cash pile, but the December model lowers FY28-29 earnings because it lets the Switch 2 cycle peak at 18M units in FY28. The latest stated value is the November reverse DCF base of ¥7,873 per share against an ¥8,773 price; FY29E EPS runs ¥184 bear to ¥526 bull. Memory-driven hardware margin pressure and second-year Switch 2 demand are the main risks.",
   "value": {
    "base": 7873,
@@ -5937,6 +5936,148 @@
     "value": "¥382bn vs ¥370bn"
    }
   ],
+  "kpis": {
+   "source": "library_summary.md",
+   "currency": "JPY",
+   "periods": [
+    "FY2025Q3",
+    "FY2025Q4",
+    "FY2026Q1",
+    "FY2026Q2",
+    "FY2026Q3",
+    "FY2026Q4",
+    "FY2027Q1",
+    "FY2027Q2"
+   ],
+   "rows": [
+    {
+     "label": "Net sales",
+     "unit": "$",
+     "values": [
+      432919000000,
+      208704000000,
+      572363000000,
+      527202000000,
+      806318000000,
+      407168000000,
+      517813000000,
+      448228000000
+     ]
+    },
+    {
+     "label": "Operating profit",
+     "unit": "$",
+     "values": [
+      126084000000,
+      34956000000,
+      56928000000,
+      88253000000,
+      155212000000,
+      59724000000,
+      142596000000,
+      73904000000
+     ]
+    },
+    {
+     "label": "Operating margin",
+     "unit": "%",
+     "values": [
+      0.291,
+      0.167,
+      0.099,
+      0.167,
+      0.192,
+      0.147,
+      0.275,
+      0.165
+     ]
+    },
+    {
+     "label": "Net income",
+     "unit": "$",
+     "values": [
+      128531000000,
+      41617000000,
+      96032000000,
+      102904000000,
+      159927000000,
+      65193000000,
+      147423000000,
+      73494000000
+     ]
+    },
+    {
+     "label": "Digital sales",
+     "unit": "$",
+     "values": [
+      85900000000,
+      80100000000,
+      69800000000,
+      85600000000,
+      126500000000,
+      125600000000,
+      132700000000,
+      116900000000
+     ]
+    },
+    {
+     "label": "Digital share of platform software",
+     "unit": "%",
+     "values": [
+      0.434,
+      0.629,
+      0.593,
+      0.512,
+      0.461,
+      0.672,
+      0.615,
+      0.598
+     ]
+    },
+    {
+     "label": "Switch 2 hardware units",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      5820000,
+      4540000,
+      7010000,
+      2490000,
+      3820000,
+      2670000
+     ]
+    },
+    {
+     "label": "Switch hardware units",
+     "unit": "n",
+     "values": [
+      4820000,
+      1260000,
+      980000,
+      910000,
+      1360000,
+      550000,
+      660000,
+      610000
+     ]
+    },
+    {
+     "label": "Switch 2 software units",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      8670000,
+      11950000,
+      17310000,
+      10780000,
+      9460000,
+      15030000
+     ]
+    }
+   ]
+  },
   "segments": {
    "source": "NTDOY - Company Research Document - 2026-12-02.md (citing Nintendo FY26 Financial Results Explanatory Material)",
    "page": "Section 1 (Company Overview) and Section 8 (TAM table)",
@@ -5966,25 +6107,8 @@
     }
    ]
   },
-  "newDocs": [
-   {
-    "title": "NTDOY - Crossroads Capital View - 2026-10-09.md",
-    "url": "https://docs.google.com/document/d/1R9JNCym9AqfbQZzWAUaBXU4_H85lLFN5/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-12-17"
-   },
-   {
-    "title": "NTDOY - Financial Model Summary - 2026-12-05.md",
-    "url": "https://docs.google.com/document/d/1xAvjaOJXZ8penLAyUbBCx2EYp6Zn7SsX/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-12-06"
-   },
-   {
-    "title": "NTDOY - Company Research Document - 2026-12-02.md",
-    "url": "https://docs.google.com/document/d/1Kp7JUStBIStJX4uN73jGLXdhrSt8_HqL/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-12-06"
-   }
-  ],
   "model": {
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-05",
    "targets": [
     {
      "metric": "revenue",
@@ -6003,9 +6127,9 @@
     {
      "metric": "revenue",
      "fy": 2028,
-     "v": 2150000000000,
+     "v": 2110000000000,
      "s": "Y",
-     "note": "your estimate for the year to March 2028, in yen"
+     "note": "your base case for the year to March 2028, in yen (Dec 5 model)"
     }
    ],
    "notes": [
