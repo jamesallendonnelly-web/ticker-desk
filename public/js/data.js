@@ -14,7 +14,7 @@ import {naicFor, tokens} from './naic.js';
 import {rng} from './quality.js';
 import {parse13} from './owners.js';
 // Bump when parsing changes, so copies saved on a device are re-read from the (fast) server store.
-export const PARSER = 75;
+export const PARSER = 76;
 import {parseChart} from './yahoo.js';
 import {parseStooq, parseNasdaq, parseTreasury, parseFred, parseFx, parseFilingIndex, pickExhibits, materialKind} from './sources.js';
 
@@ -318,7 +318,7 @@ async function readAsReported(co, {fresh, old}) {
   }))).filter(f => f && Object.keys(f.st).length);
   if (!filings.length) return null;
   const later = laterQuarters(st, filings);
-  const rep = buildAsReported(filings, {annual: st.annual, quarters: [...st.quarters, ...later], splits: st.splits || []});
+  const rep = buildAsReported(filings, {annual: st.annual, quarters: [...st.quarters, ...later], splits: st.splits || [], currency: st.currency || null});
   return {...rep, ...(later.length ? {laterQuarters: later} : {}), parser: PARSER, accs, read: filings.map(f => ({form: f.form, date: f.date, acc: f.acc}))};
 }
 

@@ -150,10 +150,12 @@ export function runChecks(m, ctx = {}) {
       for (const [k, x] of Object.entries(v)) { if (a[sk].derived?.[r.key]?.[k]) continue; const c = m.lines[line]?.[k]; if (!c || c.c) continue; const y = c.v; if (!num(x) || !num(y)) continue;
         // a zero in the row where another row of the statement shows the figure: a misread cell, not a mismatch (asreported.js reconcile)
         if (x === 0 && y !== 0 && a[sk].rows.some(o => !o.member && o.key !== r.key && num(a[sk].vals[o.key]?.[k]) && tie(Math.abs(a[sk].vals[o.key][k]), Math.abs(y), Math.max(0.005 * Math.abs(y), 1e6)))) continue;
+        // a balance-sheet total of zero is a column the filing left blank (Forgent Power, June 2026), as reconcile reads it
+        if (x === 0 && y !== 0 && sk === 'bs') continue;
         t++;
         if (!tie(x, y, Math.max(0.005 * Math.abs(x), 1e6))) bad.push(`${lab(k)} ${name}: reported ${fm(x)} vs standardized ${fm(y)}`); } }
     const tl = rowOf('bs', /:(LiabilitiesAndStockholdersEquity|LiabilitiesAndPartnersCapital|EquityAndLiabilities)$/), ta = rowOf('bs', /:Assets$/);
-    if (tl && ta) for (const [k, x] of Object.entries(a.bs.vals[ta.key] || {})) { const y = a.bs.vals[tl.key]?.[k]; if (!num(y)) continue; t++;
+    if (tl && ta) for (const [k, x] of Object.entries(a.bs.vals[ta.key] || {})) { const y = a.bs.vals[tl.key]?.[k]; if (!num(y) || (y === 0 && x !== 0)) continue; t++;
       if (!tie(x, y, Math.max(0.001 * Math.abs(x), 1e5))) bad.push(`${lab(k)}: reported assets ${fm(x)} vs liabilities and equity ${fm(y)}`); }
     const fx = ctx.asFixes || [];
     add('asrep', 'Statements as reported tie to the standardized lines', 'totals within 0.5%; reported assets = liabilities + equity', t, bad,

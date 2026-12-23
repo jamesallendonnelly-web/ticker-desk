@@ -72,7 +72,9 @@ export function parseR(html) {
     const f = perShare ? 1 : shares ? scale.shares : scale.money;
     r.vals = r.vals.slice(0, cols.length).map(v => v == null ? null : Math.round(v * f * 1e4) / 1e4);
   }
-  return {title: title.replace(/\s*-\s*(USD|[A-Z]{3}).*$/, '').trim(), cols, rows, scale};
+  // the reporting currency the viewer prints in the title ("Consolidated Balance Sheets - USD ($)")
+  const currency = (title.match(/\s-\s([A-Z]{3})\s*\(/) || [])[1] || null;
+  return {title: title.replace(/\s*-\s*(USD|[A-Z]{3}).*$/, '').trim(), cols, rows, scale, currency};
 }
 
 // Labels: the words that tell two lines apart, without the viewer's unit notes or filler words
@@ -158,6 +160,9 @@ export function buildAsReported(filings, periods) {
     };
     filings.forEach((f, fi) => {
       const t = f.st?.[sk]; if (!t?.rows?.length) return;
+      // a filing in another reporting currency than the statements (51Talk reported in yuan to 2021, then in dollars,
+      // recasting 2021 in dollars) would put dollars into a yuan column: its figures are left out
+      if (periods.currency && t.currency && t.currency !== periods.currency) return;
       title ||= t.title;
       const rows = keyRows(t.rows);
       // a column that shows most of the statement's lines: only there is a blank a nil. Cronos's 2024 10-Qs put
@@ -399,6 +404,7 @@ const FIX = [
 // A line the company reports in some periods but whose statement for another period has no such row was nil then
 // (no buybacks that quarter, no debt that year): those periods get a reported zero, so every period has the line
 // opt.cls: the traded share class's letter (Berkshire's B shares), whose per-share row fills a line shown only by class
+const BS_TOTALS = new Set(['assets', 'currentAssets', 'liabilities', 'currentLiab', 'liabAndEquity', 'equity', 'equityTotal']);
 export function reconcile(stm, asRep, opt = {}) {
   if (!stm?.data || !asRep) return {stm, fixes: []};
   const data = {...stm.data}, fixes = [];
@@ -504,6 +510,9 @@ export function reconcile(stm, asRep, opt = {}) {
       // ProfitLoss reads 0 for 2025 and 1Q24 while its NetIncomeLoss row shows the loss the data feed has)
       if (v === 0 && typeof cur === 'number' && cur !== 0 && t.rows.some(x => !x.member && x.key !== r?.key && typeof t.vals[x.key]?.[k] === 'number'
         && Math.abs(Math.abs(t.vals[x.key][k]) - Math.abs(cur)) <= Math.max(0.005 * Math.abs(cur), 5e5))) continue;
+      // a balance-sheet total can't be zero while the company has assets: a zero there is a column the filing left
+      // blank (Forgent Power's 10-Q read 0 for its liabilities and equity at June 2026, a quarter before its listing)
+      if (v === 0 && typeof cur === 'number' && cur !== 0 && sk === 'bs' && BS_TOTALS.has(line)) continue;
       row ||= (data[line] = {...(data[line] || {})});
       row[k] = der[k] ? {v, r: true, d: true} : {v, r: true};
       fixes.push({line, key: k, label: lab(k), was: typeof cur === 'number' ? cur : null, now: v, name: (r || one).label});

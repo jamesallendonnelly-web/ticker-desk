@@ -396,10 +396,18 @@ function history(es) {
   return out;
 }
 
+// The reporting currency: of the currencies a core line is tagged in, the one its latest annual or quarterly report
+// uses. A company that changed currency (51Talk: yuan to 2021, dollars from its 2022 20-F) is read in today's, not
+// left at the year it switched; with one currency, that one.
 function currencyOf(facts) {
   for (const ns of ['us-gaap', 'ifrs-full']) {
     for (const tag of ['Revenues', 'Revenue', 'Assets', 'NetIncomeLoss', 'ProfitLoss']) {
-      const u = facts?.[ns]?.[tag]?.units; if (u) { const k = Object.keys(u).find(x => /^[A-Z]{3}$/.test(x)); if (k) return k; }
+      const u = facts?.[ns]?.[tag]?.units; if (!u) continue;
+      const ks = Object.keys(u).filter(x => /^[A-Z]{3}$/.test(x)); if (!ks.length) continue;
+      if (ks.length === 1) return ks[0];
+      const last = k => (u[k] || []).filter(e => OK_FORMS.test(e.form || '')).reduce((m, e) => (e.filed || '') > m ? e.filed : m, '');
+      const n = k => (u[k] || []).filter(e => OK_FORMS.test(e.form || '')).length;
+      return ks.filter(k => n(k) >= 2).sort((a, b) => last(b).localeCompare(last(a)))[0] || ks[0];
     }
   }
   return 'USD';
