@@ -232,7 +232,7 @@ function viewsBar(m) {
 export function statements(ctx) {
   const {co, m} = ctx;
   const cur = co.stm.currency; const unit = cur || 'USD';
-  return `<section id="pl"><h2>P&amp;L to EPS</h2>${viewsBar(m)}${table(m, PL, unit)}${restatedNote(m)}${curNote(m, ['revenue', 'opIncome', 'netIncome'])}
+  return `<section id="pl"><h2>P&amp;L to EPS</h2><p class="xlrow"><button type="button" class="xlbtn" data-xlsx title="Every statement, cash conversion, SBC and dilution, and debt, years left to right, one unit per sheet">Download the model (Excel)</button></p>${viewsBar(m)}${table(m, PL, unit)}${restatedNote(m)}${curNote(m, ['revenue', 'opIncome', 'netIncome'])}
     <p class="note">Tap a year to open its quarters, or show every year and every quarter the SEC data has (XBRL starts around 2009). Grey italic cells are computed here: ratios, LTM sums, and quarters worked out as year-to-date differences (for example Q4 = full year − 9 months). Shaded cells are a heatmap within each row: green better, red worse; growth rows by sign. Reported as filed: one-offs stay in. Tap a reported figure to open the SEC filing it came from.${m.vf ? ' Figures underlined in green were checked by hand against the filing named when you hover over them; the rest are read from the filings and pass the automatic checks.' : ''}</p></section>
   ${segSection(ctx)}
   <section id="cf"><h2>Cash flow to FCF per share</h2>${viewsBar(m)}${table(m, CF, unit)}
@@ -481,3 +481,5 @@ export function roeSection(m) {
   return `<section id="roe"><h2>ROE, ROTCE and incremental ROE</h2>${table(m, R, st.lastCtx?.cur || 'USD', {noQ: true})}${cards ? `<h3>Incremental ROE</h3><div class="incs">${cards}</div>` : ''}
     <p class="note">A financial company (bank, insurer, lender or BDC by its SEC industry code), so the page uses returns on equity instead of ROIC and skips the cash-flow DCF. ROTCE takes out preferred stock, goodwill and other intangibles, so acquisitions don't flatter or depress it.</p></section>`;
 }
+
+export const SPECS = {PL, CF, BS, WC, SBC_CASH, SBC_BRIDGE, LEV, LEV_FIN};

@@ -457,6 +457,11 @@ function newestCols() {
 }
 
 // Service worker for offline use and the installed app
+// The model as an Excel workbook, built in the browser from the figures on the page (export.js)
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-xlsx]'); if (!b || !st.lastCtx?.m) return;
+  b.disabled = true; import('./export.js').then(x => x.download(st.lastCtx)).catch(err => { console.error(err); b.textContent = 'Could not build the workbook'; }).finally(() => { b.disabled = false; });
+});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
 // ---------- data warnings: what on this page didn't come from the primary source ----------
