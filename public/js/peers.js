@@ -27,7 +27,21 @@ export function peerSummary(c) {
     peL: pe && pe.label !== 'P / E' ? pe.label : null,
     lev: h.lev ? {label: h.lev.label, unit: h.lev.unit, vals: h.lev.vals.map(r4)} : null,
     ret: r4(co.financial ? L('roe') : L('roic')), g: rv.length === 2 && num(rv[0]) && num(rv[1]) && rv[0] > 0 ? r4(rv[1] / rv[0] - 1) : null,
+    h: histOf(mv, k),
   };
+}
+
+// The last three reported fiscal years, oldest first (left to right): revenue growth, operating and FCF margins
+// (or ROE for a financial company), worked out from the model, so peers compare over time and not at one point
+export function histOf(mv, k) {
+  const fy = (mv?.allAnnual || []).filter(a => !a.est).slice(-4), V = (n, key) => mv.lines[n]?.[key]?.v;
+  if (fy.length < 2) return null;
+  const last3 = fy.slice(-3), div = (a, b) => num(a) && num(b) && b !== 0 ? r4(a / b) : null;
+  const g = last3.map(a => { const i = fy.indexOf(a), p = i > 0 ? fy[i - 1] : null; const x = V('revenue', a.key), y = p ? V('revenue', p.key) : null; return num(x) && num(y) && y > 0 ? r4(x / y - 1) : null; });
+  const out = {fy: last3.map(a => a.fy), g};
+  if (k === 'std') { out.om = last3.map(a => div(V('opIncome', a.key), V('revenue', a.key))); out.fm = last3.map(a => div(V('fcf', a.key), V('revenue', a.key))); }
+  else out.roe = last3.map(a => num(V('roe', a.key)) ? r4(V('roe', a.key)) : null);
+  return out;
 }
 
 // Today's price on the saved figures: P/E, P/TBV and market cap move with the price, EV by the change in

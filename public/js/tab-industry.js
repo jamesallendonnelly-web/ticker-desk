@@ -377,8 +377,24 @@ function peerTable(co, pp) {
   const tiers = pp.tiers.map(x => `<tr class="ind"><th scope="row" class="lft" colspan="${cols.length + 2}">${esc(x.basis)}</th></tr>${x.list.map(p => row(p.name, p.t, at(p.t, p.s))).join('')}`).join('');
   const nLive = [co.sym, ...peers.map(p => p.t)].filter(t => live(t)?.last).length, nAll = peers.length + 1;
   const priced = nLive === nAll ? 'today\'s prices' : nLive ? `today's prices for ${nLive} of ${nAll}, the rest at the price when their page was built` : 'the price when each page was built (today\'s quotes are loading)';
-  return `<div class="tw"><table class="gtab"><thead>${head}</thead><tbody>${row(co.name, co.sym, me, 'sub')}${tiers}${peers.length > 1 ? medRow : ''}</tbody></table></div>
+  return `<div class="tw"><table class="gtab"><thead>${head}</thead><tbody>${row(co.name, co.sym, me, 'sub')}${tiers}${peers.length > 1 ? medRow : ''}</tbody></table></div>${peerHistory(co, me, peers)}
     <p class="note">The companies built here that compare with ${esc(co.sym)}, on calendar years so different fiscal years line up, at ${priced}. Every row, ${esc(co.sym)}'s included, is the model on each company's filed figures and guidance; your own numbers aren't used here, so the rows compare like with like (the header uses yours). ${std ? 'Enterprise value and net debt leave operating leases out. ' : ''}A dash is a loss, a negative figure or a year the company's model doesn't reach. Industry codes are the SEC's.${me.peL ? ` ${esc(co.sym)}'s P / E is on operating earnings, as its letters measure it.` : ''}</p>`;
+}
+// Peers over time: each company's last three fiscal years, oldest first, and the peer median of each column
+function peerHistory(co, me, peers) {
+  const all = [{name: co.name, t: co.sym, s: me, self: true}, ...peers].filter(p => p.s?.h);
+  if (all.length < 2) return '';
+  const std = me.k === 'std';
+  const groups = std ? [['Revenue growth', 'g'], ['Operating margin', 'om'], ['FCF margin', 'fm']] : [['Revenue growth', 'g'], ['ROE', 'roe']];
+  const P = v => num(v) ? fmt.pct1(v) : '—';   // margins and growth keep a decimal (house style)
+  const head1 = `<tr><th scope="col" class="corner lft" rowspan="2">Company</th>${groups.map(([l]) => `<th scope="colgroup" colspan="3">${esc(l)}</th>`).join('')}</tr>`;
+  const head2 = `<tr>${groups.map(() => ['FY −2', 'FY −1', 'Latest FY'].map(x => `<th scope="col">${x}</th>`).join('')).join('')}</tr>`;
+  const at3 = (a, i) => a ? a[a.length - 3 + i] : null;   // the last three, right-aligned when a company has fewer years
+  const cells = h => groups.map(([, id]) => [0, 1, 2].map(i => `<td>${P(at3(h?.[id], i))}</td>`).join('')).join('');
+  const rows = all.map(p => `<tr${p.self ? ' class="sub"' : ''}><th scope="row" class="lft">${p.self ? esc(p.t) : `<a href="#/t/${encodeURIComponent(p.t)}/industry">${esc(p.t)}</a>`} <span class="s">${esc(nameOf(p.name))} · FY${String(p.s.h.fy.at(-1)).slice(-2)}</span></th>${cells(p.s.h)}</tr>`).join('');
+  const med = groups.map(([, id]) => [0, 1, 2].map(i => `<td>${P(median(peers.map(p => at3(p.s?.h?.[id], i)).filter(num)))}</td>`).join('')).join('');
+  return `<h3>Over the last three fiscal years</h3><div class="tw"><table class="gtab"><thead>${head1}${head2}</thead><tbody>${rows}${peers.length > 1 ? `<tr class="sub"><th scope="row" class="lft">Peer median</th>${med}</tr>` : ''}</tbody></table></div>
+    <p class="note">Each company's own fiscal years, oldest first; the label shows its latest. Margins are operating income and free cash flow over revenue, worked out from each company's filed figures.</p>`;
 }
 // Today's quotes for the company and its peers, then the table again
 export async function peersLive(co) {

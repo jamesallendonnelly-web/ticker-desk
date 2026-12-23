@@ -49,3 +49,15 @@ test('atYear and median', () => {
   assert.equal(median([4, 1, 3, 2]), 2.5);
   assert.equal(median([]), null);
 });
+
+test('peers over time: the last three reported years, oldest first, worked out from the model', async () => {
+  const fs = await import('node:fs'), zlib = await import('node:zlib');
+  const {parseCompanyFacts} = await import('../public/js/sec.js'), {buildModel} = await import('../public/js/model.js'), {histOf} = await import('../public/js/peers.js');
+  const m = buildModel(parseCompanyFacts(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/sec-MLM.json.gz', import.meta.url))))), {});
+  const h = histOf(m, 'std'), fy = m.allAnnual.filter(a => !a.est).slice(-3);
+  assert.deepEqual(h.fy, fy.map(a => a.fy));
+  const L = (n, k) => m.lines[n][k].v, k = fy[2].key, p = fy[1].key;
+  assert.ok(Math.abs(h.g[2] - (L('revenue', k) / L('revenue', p) - 1)) < 1e-3);
+  assert.ok(Math.abs(h.om[2] - L('opIncome', k) / L('revenue', k)) < 1e-3);
+  assert.ok(Math.abs(h.fm[2] - L('fcf', k) / L('revenue', k)) < 1e-3);
+});
