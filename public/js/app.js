@@ -9,7 +9,7 @@ import {stmPrice, computeCtx} from './compute.js';
 import {asRepSection, capSection, roeSection, roicSection, statements, typeSection} from './tab-financials.js';
 import {showScreen} from './screen.js';
 import {bankSection, betasHas, betasSection, commoditySection, marketSection, naicSection, opsSection, peersHas, peersLive, peersSection} from './tab-industry.js';
-import {capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, shortLine, wireHead} from './tab-overview.js';
+import {calendarSection, capStructSection, chartsSection, firstChart, guideSection, headTable, keyFinancials, priceSection, retailSection, shortLine, wireHead} from './tab-overview.js';
 import {eventsSection, insidersSection, ownersSection, paySection, researchSection} from './tab-research.js';
 import {checksSection, filingsSection, materialsSection, notesSection, tagMapSection} from './tab-sources.js';
 import {bridgeOf, bridgeSection, brkSection, ctxB, dcfUI, modelSection, valueSection, wireModel} from './tab-valuation.js';
@@ -275,6 +275,7 @@ function sectionsOf(ctx) {
   return [
     S('overview', [['snap', 'Price'], m && num(val.mcap) && ['cs', 'Cap structure'], m && num(val.mcap) && ['kf', 'Key financials']], () => `<div class="lead">${priceSection(ctx)}<div class="csgrid">${capStructSection(ctx)}${m && num(val.mcap) && co.price ? keyFinancials(co, ctx.mv, yearMultiples(ctx.mv, val, co.price.last), ctx.cur) : ''}</div></div>`),
     S('overview', [['guide', 'Guidance']], () => guideSection(ctx)),
+    S('overview', [['cal', 'Calendar']], () => calendarSection(ctx)),
     S('overview', [showKpis(ctx) && ['kpi', 'KPIs']], () => retailSection(ctx)),
     S('overview', [m && ['trend', 'Charts']], () => m ? chartsSection(ctx) : ''),
     S('financials', [['pl', 'IS'], m && (deep.segments || co.research?.segments) && ['seg', 'Segments'], ['cf', 'CF'], ['bs', 'BS'], m && !co.financial && ['wc', 'WC'], m && ['sbc', 'SBC'], m && ['debt', 'Debt'], m && deep.asRep && ['ar', 'As reported']],

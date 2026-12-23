@@ -29,3 +29,24 @@ export function nextResults(res, today = new Date().toISOString().slice(0, 10)) 
 }
 // New filings since the date you last opened the company
 export const newSince = (fil, seen) => seen ? (fil || []).filter(([, d]) => d > seen).length : 0;
+
+// ---------- calendar: what's next for the company, and its latest results and filings ----------
+// Next results are estimated from the company's own release dates (a year after last year's, else a quarter after
+// the latest); your research's dated catalysts come from your documents and show only to you, signed in.
+export function calendarEvents(co, today = new Date().toISOString().slice(0, 10)) {
+  const add = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+  const res = [...new Set((co.materials || []).filter(x => x.kind === 'Results').map(x => x.date))].sort();
+  const ahead = [];
+  if (res.length) {
+    const yr = res.map(d => add(d, 364)).filter(d => d >= today).sort()[0], last = res.at(-1), q = add(last, 91);
+    const d = yr && yr <= add(last, 120) ? yr : q >= today ? q : yr || q;
+    if (d >= today) ahead.push({date: d, what: 'Next results (estimated from the company\'s past release dates)', est: true});
+  }
+  for (const c of co.research?.catalysts || []) if (c.date >= today) ahead.push({date: c.date, what: c.what, mine: true});
+  ahead.sort((a, b) => a.date.localeCompare(b.date));
+  const recent = [
+    ...(co.materials || []).filter(x => x.kind === 'Results').slice(0, 4).map(x => ({date: x.date, what: 'Results release', url: x.docs?.[0]?.url || null})),
+    ...(co.filings || []).filter(f => /^(10-K|10-Q|20-F|40-F|DEF 14A)/.test(f.form || '')).slice(0, 4).map(f => ({date: f.date, what: f.form === 'DEF 14A' ? 'Proxy statement' : f.form, period: f.form === 'DEF 14A' ? null : f.period || null, url: f.url || f.index || null})),
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  return {ahead, recent};
+}

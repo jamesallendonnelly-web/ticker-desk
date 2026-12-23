@@ -22,3 +22,16 @@ test('new filings since the last look', () => {
   assert.equal(newSince([['8-K', '2026-12-04'], ['10-Q', '2026-10-30']], '2026-11-01'), 1);
   assert.equal(newSince([['8-K', '2026-12-04']], null), 0);
 });
+
+test('calendar: next results estimated from past releases, your catalysts, latest filings newest first', async () => {
+  const {calendarEvents} = await import('../public/js/watch.js');
+  const co = {materials: [{kind: 'Results', date: '2026-11-04', docs: [{url: 'https://www.sec.gov/x'}]}, {kind: 'Results', date: '2026-07-30'}, {kind: 'Results', date: '2026-02-11'}, {kind: 'Results', date: '2025-11-05'}],
+    filings: [{form: '10-Q', date: '2026-11-04', period: '2026-09-30', url: 'https://www.sec.gov/q'}, {form: '8-K', date: '2026-09-16'}],
+    research: {catalysts: [{date: '2027-01-15', what: 'Investor day'}, {date: '2026-01-01', what: 'past'}]}};
+  const c = calendarEvents(co, '2026-12-23');
+  assert.equal(c.ahead[0].what, 'Investor day');
+  assert.ok(c.ahead.some(e => e.est && e.date >= '2027-01-25' && e.date <= '2027-02-15'), JSON.stringify(c.ahead));
+  assert.ok(!c.ahead.some(e => e.what === 'past'));
+  assert.equal(c.recent[0].date, '2026-11-04');
+  assert.ok(!c.recent.some(e => /8-K/.test(e.what)));
+});

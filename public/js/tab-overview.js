@@ -6,6 +6,7 @@ import {RANGES, rangeStart, rebase, bigMoves, filingEvents, reasonFor, quarterFo
 import {guidanceHistory, guideMatrix, spotOf, spotKpi} from './guidance.js';
 import {periodTable} from './ptable.js';
 import {compsLookup} from './retail.js';
+import {calendarEvents} from './watch.js';
 import {MINUS, f0, f1, short, fmt, dateFmt} from './fmt.js';
 import {stmPrice, latestOutlook} from './compute.js';
 import {$, esc, etTime, niceStep, num, showKpis, store, tipify} from './ui.js';
@@ -435,4 +436,15 @@ export function shortText(rows, shares) {
   const d = new Date(L.date + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
   return `Short interest ${mm(L.short)} shares on ${esc(d)}${num(shares) && shares > 0 ? `, ${(L.short / shares * 100).toFixed(1)}% of shares outstanding` : ''}${num(L.days) ? `, ${L.days.toFixed(1)} days to cover` : ''}`
     + `${P ? `; ${ch(L.short, P.short)} on the report before` : ''}${Y ? ` and ${ch(L.short, Y.short)} on a year earlier (${mm(Y.short)})` : ''}. <a href="https://www.finra.org/finra-data/browse-catalog/equity-short-interest" target="_blank" rel="noopener">FINRA</a>, twice a month.`;
+}
+
+// ---------- calendar: what's next for the company, and its latest results and filings ----------
+export function calendarSection({co}) {
+  const {ahead, recent} = calendarEvents(co);
+  if (!ahead.length && !recent.length) return '';
+  const li = e => `<li><span class="cd">${esc(dateFmt(e.date))}</span> ${(t => e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t)(esc(e.what) + (e.period ? ` for the period ended ${esc(dateFmt(e.period))}` : ''))}${e.mine ? ' <span class="s">(your research)</span>' : ''}</li>`;
+  return `<section id="cal"><h2>Calendar</h2><div class="calgrid">
+    ${ahead.length ? `<div><h3>Coming up</h3><ul class="cal">${ahead.slice(0, 6).map(li).join('')}</ul></div>` : ''}
+    ${recent.length ? `<div><h3>Latest results and filings</h3><ul class="cal">${recent.map(li).join('')}</ul></div>` : ''}</div>
+    <p class="note">The next results date is an estimate until the company announces it. Every filing links to SEC EDGAR.</p></section>`;
 }
