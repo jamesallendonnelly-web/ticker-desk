@@ -180,6 +180,18 @@ summaries that remember being opened; JPM's tab went from about 460 table rows t
   after FRED, which Workers can't reach (James, Dec 6 2026);
   Tiingo's free tier could replace it. Tickers with no SEC filings (YOU.L, HAYPP.ST, NTDOY) now show price only.
 
+## Professional grade (James, Dec 23 2026)
+
+Audited against a professional terminal. Already there: source and as-of line, hand-checked figures, failed-check banner, peers, compare, guidance history, filings, transcripts, watchlist. Built, each its own commit:
+- [x] Data trust: Home Depot's page error (a year with a missing quarter); balance-sheet totals read as zero from a blank filing column (Forgent Power); companies that changed reporting currency (51Talk) and as-reported tables in another currency.
+- [x] Math in code: the research brief forbids model arithmetic; KPI margins are worked out in code and marked.
+- [x] Excel export of each model (Financials tab, or e).
+- [x] Keyboard: / search, 1-6 tabs, [ ] sections, e Excel, h home, ? list.
+- [x] Peers over time: three fiscal years of growth and margins (or ROE) with medians.
+- [x] Calendar on each company: next results (estimated), your catalysts, latest results and filings.
+- [ ] Consensus estimates: no free licensed source; needs a paid feed if ever wanted.
+- [ ] Roku shows no statements: its build found no SEC ticker entry (checked on GitHub, not reachable from here).
+
 ## House Style V2 (James, Dec 17 2026)
 
 His "Analytical House Style & Methodological Standards V2" (Drive) applies to the Financials tab, the dossier extraction brief and every recurring job.
