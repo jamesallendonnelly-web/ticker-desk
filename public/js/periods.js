@@ -69,7 +69,9 @@ export function conventions(p, {futureYears = 5} = {}) {
   // Quarter pattern in weeks (weekly filers) or days (calendar), from the latest complete years
   const byFy = {};
   for (const q of qs) (byFy[q.fy] = byFy[q.fy] || [])[q.q - 1] = q;
-  const full = Object.entries(byFy).filter(([, a]) => a.length === 4 && a.every(Boolean)).sort((a, b) => a[0] - b[0]);
+  // (every() skips the holes of a sparse array, so each of the four quarters is checked by index: Home Depot
+  // has years with a quarter missing, which broke its page)
+  const full = Object.entries(byFy).filter(([, a]) => a.length === 4 && [0, 1, 2, 3].every(i => a[i])).sort((a, b) => a[0] - b[0]);
   const weekly = rule.kind === 'weekly';
   const pat = a => a.map(q => weekly ? Math.round(q.weeks) : q.days);
   const normal = full.filter(([fy]) => !ys.find(y => y.fy === +fy)?.extra).map(([, a]) => pat(a).join('-'));
