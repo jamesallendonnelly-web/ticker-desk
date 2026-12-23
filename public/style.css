@@ -435,3 +435,5 @@ main[data-tab]>section,main[data-tab]>.lead{content-visibility:auto;contain-intr
 .gtab button.srt{all:unset;cursor:pointer;font:inherit;color:inherit}.gtab button.srt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 ul.plain{list-style:none;padding:0;margin:.4rem 0}ul.plain li{padding:.2rem 0;font-size:.88rem}
 .xlrow{margin:.2rem 0 .4rem}.xlbtn{cursor:pointer;font:inherit;font-size:.82rem;padding:.25rem .6rem;border:1px solid var(--rule);border-radius:4px;background:transparent;color:inherit}.xlbtn:disabled{opacity:.6}
+#keyhelp{position:fixed;right:1rem;bottom:1rem;z-index:50;background:var(--surf);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:.6rem .9rem;box-shadow:0 4px 18px rgba(0,0,0,.18);font-size:.85rem;max-width:22rem}
+#keyhelp th{text-align:left;padding:.15rem .8rem .15rem 0;white-space:nowrap}#keyhelp kbd{font-family:var(--fm);border:1px solid var(--rule);border-radius:3px;padding:0 .3rem}

@@ -457,6 +457,36 @@ function newestCols() {
 }
 
 // Service worker for offline use and the installed app
+// ---------- keyboard: / search, 1–6 tabs, [ and ] sections, e Excel, ? the list ----------
+const KEYS = [['/', 'Search for a ticker'], ['1 to 6', 'Overview, Financials, Valuation, Industry, Research, Sources'], ['[ and ]', 'Previous and next section'],
+  ['e', 'Download the model (Excel)'], ['h', 'Home and watchlist'], ['?', 'Show or hide this list'], ['Esc', 'Close']];
+function keyHelp(show) {
+  let d = $('#keyhelp');
+  if (!show) { d?.remove(); return; }
+  if (d) return;
+  d = document.createElement('div'); d.id = 'keyhelp'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Keyboard shortcuts');
+  d.innerHTML = `<p class="dwh">Keyboard shortcuts</p><table>${KEYS.map(([k, t]) => `<tr><th scope="row"><kbd>${esc(k)}</kbd></th><td>${esc(t)}</td></tr>`).join('')}</table>`;
+  d.addEventListener('click', () => keyHelp(false)); document.body.append(d);
+}
+document.addEventListener('keydown', e => {
+  const el = e.target, typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  if (e.key === 'Escape') { keyHelp(false); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const sym = location.hash.match(/^#\/t\/([^/?#]+)/)?.[1];
+  if (e.key === '/') { e.preventDefault(); input.focus(); input.select(); }
+  else if (e.key === '?') keyHelp(!$('#keyhelp'));
+  else if (e.key === 'h') location.hash = '#/';
+  else if (sym && /^[1-6]$/.test(e.key)) location.hash = tabHref(decodeURIComponent(sym), TABS[+e.key - 1][0]);
+  else if (sym && e.key === 'e' && st.lastCtx?.m) import('./export.js').then(x => x.download(st.lastCtx)).catch(err => console.error(err));
+  else if (sym && (e.key === ']' || e.key === '[')) {
+    const secs = [...document.querySelectorAll('main section[id], #app section[id]')], y = window.scrollY + 120;
+    const i = secs.findIndex(x => x.getBoundingClientRect().top + window.scrollY > y);
+    const t = e.key === ']' ? secs[i < 0 ? secs.length - 1 : i] : secs[Math.max(0, (i < 0 ? secs.length : i) - 2)];
+    t?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  } else return;
+  e.preventDefault();
+});
+
 // The model as an Excel workbook, built in the browser from the figures on the page (export.js)
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-xlsx]'); if (!b || !st.lastCtx?.m) return;
