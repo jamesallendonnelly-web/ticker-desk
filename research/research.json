@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "syncedAt": "2026-12-23T05:33:49.850Z",
+  "syncedAt": "2026-12-23T08:10:52.509Z",
   "tickers": 54
  },
  "WRBY": {
@@ -1810,16 +1810,42 @@
  "PGR": {
   "name": "Progressive",
   "folder": "https://drive.google.com/drive/folders/1T-feC5w1cCAo-A3Zk3ibN3je3vdH_o43",
-  "asOf": "2026-11-21",
-  "summary": "The Progressive files are a sourced fact base rather than a valuation: the business is earning a 34% ROE with a combined ratio near 87-88, holds #2 in personal auto (a hair behind State Farm) and #1 in commercial auto. The documents flag the turn: growth has slowed to low single digits, accident-year loss ratios are rising on severity, and reserve releases are doing more of the work. No price, target or per-share value is given.",
-  "tam": "2025 US personal auto DPW was ~$69.0B for Progressive, an 18.60% share (#2, 0.04 pt behind State Farm); all-lines share was 7.59% and commercial auto 13.20% (#1).",
-  "cashConv": "Operating cash flow was $17,548M in FY2025; 9M 2026 OCF fell to $12,492M from $14,378M, mainly because the $1.2B of Florida policyholder credits was paid in Q1 2026.",
-  "dilution": "Shares outstanding fell from 586.1M at Dec 31, 2025 to 577.7M at Oct 31, 2026 on $1,525M of 9M 2026 buybacks, after only $162M of buybacks in FY2025.",
+  "asOf": "2026-12-23",
+  "summary": "The review rates Progressive a hold: an exceptional franchise with a ~34% ROE, but underwriting margins have peaked. Its base case has the combined ratio normalising to 91 and values the shares at $245 before $11 of dividends, for a weighted 12-month return of about 7.6%. The main risk is a soft market in which claim costs outrun pricing and reserve releases reverse.",
+  "value": {
+   "base": 245,
+   "bull": 331,
+   "bear": 150,
+   "currency": "USD",
+   "unit": "per share",
+   "doc": "PGR - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
+  },
+  "ntm": {
+   "eps": 16.45
+  },
+  "ntmBasis": "FY2027E base case diluted EPS in the V2 review, 2026-12-23",
+  "ntmCurrency": "USD",
+  "tam": "Progressive held 18.6% of the $371.0B US personal auto market, 13.2% of commercial auto and 7.6% of all P&C lines in 2025 (NAIC preliminary figures, secondary source).",
+  "cashConv": "DSO, DIO and DPO do not apply to an insurer. CFO / net income averaged 2.02x over FY2023-25 and fell to 1.44x in 9M 2026 as the $1.2B of Florida credits was paid; CFO includes float, so it is not all distributable.",
+  "dilution": "Stock pay was $132M in FY2025, 1.2% of net income. In 9M 2026 basic shares fell 1.1% to 579.5M: 1.1M issued against 7.7M repurchased for $1,563M; the count was flat to slightly up in FY2022-25.",
   "events": {
+   "2026-12-16": "November 2026: combined ratio 90.8 vs 87.1, NPW +6%, EPS $1.03, PIF +6%.",
+   "2026-12-07": "Annual dividend set at $10.00 (vs $13.50 a year ago) and the quarterly raised to $0.25 from $0.10.",
    "2026-11-18": "October 2026: NPW +1% (understated 2-3 pts by calendar), combined ratio 91.2 (+1.5 pts YoY), PIF +6%.",
    "2026-10-14": "Q3 2026: combined ratio 88.7, NPW +4%, EPS $4.37; accident-year loss ratio 70.5 vs 66.6 on severity."
   },
   "docs": [
+   {
+    "title": "PGR - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1GdDwWZ-J91UXaoiNTkYPJMUIKUhbek6njmyMq9pFqe4/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "PGR - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1_JIYg7j31NyWqu672Fxz1o6GsDy1LD1C/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "Research-Dossier-PGR-2026-11-18.md",
     "url": "https://drive.google.com/file/d/1IIOnowyDjJsBa1M0yLHQi_SKWpJJ1luF/view?usp=drivesdk",
@@ -1849,54 +1875,75 @@
     "title": "PGR - Q3 shareholder letter.html",
     "url": "https://drive.google.com/file/d/1uGpQkd6BS-Wfb3cnLEmi2l0cp2fdl_TE/view?usp=drivesdk",
     "date": "2026-11-20"
-   },
-   {
-    "title": "PGR - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/19FUduWdsi4m8MfEKjlht5Co4GnqaMb-p/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
-  "view": "A sourced data dossier with no price or value target: margins are still far inside the 96 combined-ratio target, but growth and accident-year margins are fading.",
+  "view": "Hold at $227.43: base value is $245 plus $11 of dividends ($150 downside, $331 upside), a +7.6% weighted return, below a ~9% cost of equity; add below about $200.",
   "thesis": [
-   "9M 2026 combined ratio was 87.5, well inside the stated 96 target that governs growth.",
-   "#2 in US personal auto at 18.60% share in 2025, only 0.04 pt behind State Farm, and already #1 in the liability sub-line (19.90%).",
-   "#1 in US commercial auto every year since 2015 (13.20% share in 2025, more than 2x #2 Travelers in DPW).",
-   "Trailing-12-month ROE was 34.4% at September 2026; policies in force reached 40.5M (+6% YoY).",
-   "Buybacks stepped up to $1,525M in 9M 2026 from $162M in all of 2025; the portfolio book yield rose to 4.3% in Q3 2026."
+   "Underwriting costs run about 5 points below the industry, and float has cost less than nothing in every year shown.",
+   "Policies in force reached 40.6M in November 2026, still up 6% YoY.",
+   "US personal auto share rose from 12.25% in 2019 to 18.57% in 2025, 0.04 pt behind State Farm.",
+   "2026 is the first year of real net share shrinkage since 2007-11, with about 9.4M shares bought in January to October.",
+   "The base case still has a 29.8% ROE in FY2027E on a 91.0 combined ratio."
   ],
   "risks": [
-   "Accident-year loss & LAE ratio worsened in every 2026 quarter (9M 69.6 vs 67.5) on higher severity.",
-   "Larger favourable reserve development ($1,536M in 9M 2026 vs $1,068M) is propping up the headline combined ratio.",
-   "NPW growth slowed to +4% in Q3 2026 and PIF was flat Aug-Oct 2026 as retention (PLE) falls.",
-   "Commercial Lines earned premium is shrinking and commercial auto DPW fell 5.7% in 2025 while the market grew 7.3%.",
-   "Personal Lines president retires in Jan 2027 after a CFO change in Jul 2026."
+   "The monthly combined ratio rose from 86.8 in July to 91.2 in October and 90.8 in November 2026.",
+   "2026 earnings lean on reserve releases worth 2.4 points in the first nine months.",
+   "Policy life expectancy is down 9% YoY and premium per policy is falling on rate cuts.",
+   "PIF additions slowed to about 40k a month in October and November from about 315k a month in Q1.",
+   "January 2027 dividends of about $5.9B plus $1.0B of 2027 maturities exceed the $5.8B held outside the insurers."
   ],
   "watch": [
-   "Monthly combined ratio trend: 86.8 Jul, 89.3 Aug, 90.0 Sep, 91.2 Oct 2026.",
-   "November NPW, which the company says is flattered by about the same 2-3 pts that October was understated.",
-   "PIF growth by channel and whether retention stabilises.",
-   "NAIC preliminary Top 25 in March 2027 for the 2026 personal-auto share race with State Farm."
+   "Monthly combined ratio against the 90-91 run-rate.",
+   "Q4 2026 results in late January (estimated date): combined ratio and year-end PIF.",
+   "Reserve development in the FY2026 10-K; adverse adjustments would point to the downside case.",
+   "NAIC preliminary 2026 share in March 2027: whether Progressive passes State Farm."
   ],
   "valuation": [
    {
-    "label": "Book value / share (Oct 2026 release)",
-    "value": "$61.90"
+    "label": "Price (2026-12-22, with dividend)",
+    "value": "$227.43"
    },
    {
-    "label": "Trailing-12-month ROE (Sep 2026)",
-    "value": "34.4%"
+    "label": "P/E LTM to November",
+    "value": "11.8x"
    },
    {
-    "label": "Debt / total capital (Q3 2026)",
+    "label": "P/E FY2027E",
+    "value": "13.8x"
+   },
+   {
+    "label": "P/B (Sep 2026)",
+    "value": "3.8x"
+   },
+   {
+    "label": "Probability-weighted value, incl. dividends",
+    "value": "$245"
+   },
+   {
+    "label": "Base multiple on FY2028E EPS",
+    "value": "14.0x"
+   },
+   {
+    "label": "Debt / total capital (Sep 2026)",
     "value": "19.6%"
    },
    {
-    "label": "Dividends declared per share, 2025",
-    "value": "$13.90"
+    "label": "Weighted-average coupon",
+    "value": "4.15%"
+   }
+  ],
+  "catalysts": [
+   {
+    "date": "2027-01-07",
+    "what": "Ex-dividend date for the $10.00 annual and $0.25 quarterly dividends."
    },
    {
-    "label": "Buybacks, 9M 2026",
-    "value": "$1,525M"
+    "date": "2027-01-14",
+    "what": "Payment of the $10.25 of dividends, about $5.9B of holding-company cash."
+   },
+   {
+    "date": "2027-05-07",
+    "what": "Annual meeting; the buyback authorization is usually refreshed in May."
    }
   ],
   "kpis": {
@@ -2018,6 +2065,13 @@
     }
    ]
   },
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Progressive targets a 96% combined ratio and returns excess capital through an annual variable dividend, paid in the first quarter.",
+    "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
+   ]
+  },
   "transcripts": [
    {
     "title": "PGR - Q3 2026 full earnings call transcript.md",
@@ -2039,41 +2093,46 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Progressive targets a 96% combined ratio and returns excess capital through an annual variable dividend, paid in the first quarter.",
-    "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
-   ]
-  }
+  ]
  },
  "COF": {
   "name": "Capital One Financial",
   "folder": "https://drive.google.com/drive/folders/1oDse0Rc3Yy3Sm9gGrXTT791Pff1W_e9D",
-  "asOf": "2026-11-20",
-  "summary": "The valuation work puts Capital One at $244 per share in the base FCFE case ($169 bear, $302 bull) against a ~$205 working price, arguing the market is pricing a fade to an ordinary bank return despite the #1 card franchise, its own network and excess capital for buybacks. The base model has adjusted EPS of $21.89 in FY27E rising to $28.79 by FY29E. The main risks flagged are auto credit deterioration under fast growth, recovery-flattered card losses and the Visa/MC settlement.",
+  "asOf": "2026-12-23",
+  "summary": "The review rates Capital One a buy with moderate conviction. At $169.88 the price implies about a 15% through-cycle ROTCE, while the base case reaches 16.2% in FY27E and 18.6% in FY28E, for a weighted value of $207. That depends on Discover synergies landing and buybacks taking CET1 to 12.5%. The main risk is card credit: a downside with charge-offs above 4% is worth $110.",
   "value": {
-   "base": 244,
-   "bull": 302,
-   "bear": 169,
+   "base": 234,
+   "bull": 283,
+   "bear": 110,
    "currency": "USD",
    "unit": "per share",
-   "doc": "valuation.md",
-   "date": "2026-11-05"
+   "doc": "COF - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
   },
   "ntm": {
-   "eps": 21.89
+   "revenue": 67006000000,
+   "eps": 21.57
   },
-  "ntmBasis": "FY2027 revised base case adjusted EPS in EPS_TBVPS_ROTCE_projections.md",
+  "ntmBasis": "FY2027E base case revenue and adjusted EPS in the V2 review, 2026-12-23",
   "ntmCurrency": "USD",
-  "tam": "COF holds 21.1% of US bank card loans (#1), 16.2% of bank auto loans (#1) and 2.53% of US domestic deposits (Q2'26).",
-  "dilution": "Revised base diluted shares fall from ~601M (Q3'26) to ~467M (FY29E) through buybacks; the Brex deal added 10.6M shares.",
+  "tam": "Domestic card loans were 19.1% of the $1.36T of US revolving credit in Q3 2026 (12.0% in FY24, before Discover); COF is #1 in bank card loans at 21.1%.",
+  "cashConv": "DSO, DIO, DPO and FCF do not apply to a bank. Dividends and buybacks were 80% of net income to common on average over FY2023-25 and 115% in 9M 2026.",
+  "dilution": "LTM stock pay was $721M, 6.9% of net income to common. Shares rose 64.0% in FY25 on 256.4M issued for Discover, then fell 3.8% in 9M 2026: 40.5M repurchased against 10.6M issued for Brex and 6.3M to employees.",
   "events": {
    "2026-11-13": "October credit 8-K: domestic card NCO 4.02%, card 30+ DPD 3.87%, auto NCO 1.84%, auto 30+ DPD 4.68%.",
    "2026-10-20": "Q3 2026: adjusted EPS $6.69 (+12% YoY), NIM 8.41% (+40 bp QoQ), CET1 13.8%, TBVPS $102.72 after a $3.7B AOCI hit."
   },
   "docs": [
+   {
+    "title": "COF - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1vBsJm4_GTmjDOY9Qv0vyX9r4kAD-syl1kYryOD-UoDs/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "COF - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1pa9cQG0Rtngl4YvkWQ1hBrwy5rZT31fG/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "COF - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
     "url": "https://drive.google.com/file/d/1P6e5QiFFIMPTv1uWWcUCmJenNxJaRRHy/view?usp=drivesdk",
@@ -2103,91 +2162,192 @@
     "title": "library_summary.md",
     "url": "https://drive.google.com/file/d/1Y_hq9t7ULU5SgHyjPtB6okrfXyZce8aJ/view?usp=drivesdk",
     "date": "2026-11-05"
-   },
-   {
-    "title": "COF - Q3 financial supplement.html",
-    "url": "https://drive.google.com/file/d/12eTBhNvT_Oji7aSrYpu5TuMkuBS2oSbP/view?usp=drivesdk",
-    "date": "2026-11-20"
-   },
-   {
-    "title": "COF - Q3 Form 10-Q.html",
-    "url": "https://drive.google.com/file/d/1YOpqWGaTWeT13G6TOb93WZ2o42F-V7tr/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
-  "view": "FCFE value is $244 base ($169 bear, $302 bull) vs ~$205 used; the price implies returns fading to ~12.3% on CET1, close to the bear case.",
+  "view": "Buy, moderate conviction: base value $234 ($110 downside, $283 upside) and $207 weighted vs $169.88; the price implies roughly a 15% through-cycle ROTCE.",
   "thesis": [
-   "Normalized earnings power of $12.0-12.7B adjusted NI to common puts the stock at ~10x at ~$205.",
-   "#1 US bank card lender (21.1% share) and #1 bank auto lender (16.2%), with its own payment network after Discover.",
-   "About $24.9B of excess CET1 (13.8% vs 9.0% requirement) funds buybacks that cut shares from ~601M to ~467M by FY29E in the base case.",
-   "Base case adjusted EPS rises from $21.38 FY26E to $28.79 FY29E, with ROTCE reaching 20.0%.",
-   "Deposit base is ~80% insured (industry ~52%), a stickier, mostly digital retail franchise."
+   "At 1.7x tangible book and 10.0x LTM GAAP EPS, the price implies about a 15% through-cycle ROTCE.",
+   "Base case ROTCE is 16.2% in FY27E and 18.6% in FY28E, even with a 3.30% net charge-off rate.",
+   "CET1 of 13.8% sits 480bp, about $24.9B, above the 9.0% requirement.",
+   "Base case shares fall from 587.5M at the end of FY26E to 491.2M at the end of FY28E.",
+   "The stock fell 17% from the ~$205 used in November, which the review puts down to sector-wide pressure, not a company event."
   ],
   "risks": [
-   "Auto credit is deteriorating under +13% loan growth, with the FICO 620-or-below share of originations up to 32%.",
-   "Card NCO improvement is partly recoveries on Discover's charged-off pool (32% of gross charge-offs vs 26% a year earlier).",
-   "Visa/MC settlement impact is uncertain and could exceed remaining synergies.",
-   "Higher 2027 marketing spend may not produce growth; Discover brownout and Brex integration continue.",
-   "AOCI of -$10.0B and a higher 10-year rate cut TBVPS to $102.72 and raise the discount rate."
+   "Domestic card charge-offs jumped to 4.64% in November 2026 from 4.02% in October, partly from Discover policy alignment.",
+   "The downside case has charge-offs of 4.00% to 4.20% and FY27E GAAP EPS of $8.97.",
+   "Auto 30+ day delinquency was 4.88% in November, and 32% of Q3 originations were at FICO 620 or below.",
+   "The Visa and Mastercard settlement could offset the ~$0.9B of synergies still to come.",
+   "AOCI is -$10.0B, and the 2026 rate hikes lifted the cost of equity used to 10.75%."
   ],
   "watch": [
-   "Monthly credit 8-Ks: October card NCO 4.02% and auto 30+ DPD 4.68%; YoY card NCO improvement expected to narrow in H1 2027.",
-   "Whether normalized NCOs move above 3.6%, which would change the view.",
-   "NIM path after the 40 bp QoQ rise to 8.41% in Q3 2026.",
-   "Stress capital buffer reset on Jan 1, 2028 (4.5% today); above 4.5% would slow buybacks."
+   "Whether the November card charge-off jump fades in the December credit 8-K, expected mid-January.",
+   "Q4 2026 results, expected late January: base adjusted EPS is $4.53 with about $2.5B of buybacks.",
+   "Final approval timing for the merchant settlement.",
+   "The June 2027 stress test, which sets the capital buffer from January 2028."
   ],
   "valuation": [
    {
-    "label": "Price used (2026-11-05)",
-    "value": "~$205"
+    "label": "Price (2026-12-22)",
+    "value": "$169.88"
    },
    {
-    "label": "Market cap (601.5M shares)",
-    "value": "$123.3B"
+    "label": "P/TBV (Q3 2026 TBVPS $102.72)",
+    "value": "1.7x"
    },
    {
-    "label": "P/TBV",
+    "label": "P/E LTM GAAP",
+    "value": "10.0x"
+   },
+   {
+    "label": "Market cap",
+    "value": "$102.2B"
+   },
+   {
+    "label": "Probability-weighted value",
+    "value": "$207"
+   },
+   {
+    "label": "Base multiple of tangible book",
     "value": "2.0x"
    },
    {
-    "label": "P/E on normalized earnings power",
-    "value": "~10x"
+    "label": "Cost of equity",
+    "value": "10.75%"
    },
    {
-    "label": "Cost of equity (high growth / stable)",
-    "value": "10.39% / 9.70%"
-   },
-   {
-    "label": "Implied cost of equity at price",
-    "value": "~11.2%"
-   },
-   {
-    "label": "Scenario-weighted value (25/50/25)",
-    "value": "~$240"
-   },
-   {
-    "label": "Excess-return model cross-check",
-    "value": "$237"
+    "label": "Stated rate, long-term debt",
+    "value": "4.85%"
    }
   ],
   "catalysts": [
    {
     "date": "2028-01-01",
-    "what": "Stress capital buffer reset; the 4.5% SCB runs until then and sets the CET1 glide path."
+    "what": "New stress capital buffer takes effect; the current 4.5% applies until then."
    }
   ],
-  "transcripts": [
-   {
-    "title": "COF - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:33.436Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
+  "kpis": {
+   "source": "COF - V2 review and model fixes - 2026-12-23",
+   "currency": "USD",
+   "periods": [
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ],
+   "rows": [
+    {
+     "label": "ROE",
+     "unit": "%",
+     "values": [
+      0.115,
+      0.061,
+      0.0765,
+      0.1076,
+      0.1262
+     ]
+    },
+    {
+     "label": "ROTCE (reported)",
+     "unit": "%",
+     "values": [
+      0.1882,
+      0.0974,
+      0.122,
+      0.1804,
+      0.2112
+     ]
+    },
+    {
+     "label": "Net interest margin",
+     "unit": "%",
+     "values": [
+      0.0836,
+      0.0826,
+      0.0787,
+      0.0801,
+      0.0841
+     ]
+    },
+    {
+     "label": "Net charge-off rate",
+     "unit": "%",
+     "values": [
+      0.0316,
+      0.0345,
+      0.0345,
+      0.0323,
+      0.0273
+     ]
+    },
+    {
+     "label": "Allowance coverage",
+     "unit": "%",
+     "values": [
+      0.0521,
+      0.0516,
+      0.0528,
+      0.0502,
+      0.0492
+     ]
+    },
+    {
+     "label": "CET1 ratio",
+     "unit": "%",
+     "values": [
+      0.144,
+      0.143,
+      0.144,
+      0.137,
+      0.138
+     ]
+    },
+    {
+     "label": "Domestic card purchase volume",
+     "unit": "$",
+     "values": [
+      226147000000,
+      234375000000,
+      216513000000,
+      249195000000,
+      250024000000
+     ]
+    },
+    {
+     "label": "Global Payment Network volume",
+     "unit": "$",
+     "values": [
+      153117000000,
+      174644000000,
+      174332000000,
+      189612000000,
+      190934000000
+     ]
+    },
+    {
+     "label": "Auto originations",
+     "unit": "$",
+     "values": [
+      10731000000,
+      10194000000,
+      11130000000,
+      12916000000,
+      13103000000
+     ]
+    },
+    {
+     "label": "Auto loans (period-end)",
+     "unit": "$",
+     "values": [
+      82035000000,
+      83600000000,
+      85700000000,
+      89311000000,
+      92901000000
+     ]
+    }
+   ]
+  },
   "model": {
    "asOf": "2026-12-01",
    "targets": [
@@ -2224,34 +2384,57 @@
     "Your EPS path sets the efficiency ratio each year; loan growth, margin and credit costs are Claude's, from the latest quarters.",
     "Capital One now includes Discover, so year-over-year growth in 2025 and 2026 is inflated by the deal; the model starts from the combined run rate."
    ]
-  }
+  },
+  "transcripts": [
+   {
+    "title": "COF - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:33.436Z",
+    "items": [],
+    "kpi": null
+   }
+  ]
  },
  "ALLY": {
   "name": "Ally Financial",
   "folder": "https://drive.google.com/drive/folders/1EnlLg7EcvgnQf-rzftflgvkFhxB2_fym",
-  "asOf": "2026-12-07",
-  "summary": "The initiation sees Ally as a cyclical value idea: at 0.86x tangible book the price implies ~9.7% sustainable ROTCE against a 13.1% Core ROTCE run-rate, and the base residual-income value is ~$57 (bear $35, bull $74). Upside comes from NIM remixing, flat costs and buybacks below book. The main risk is credit in 2027, made worse by a hiking Fed, liability sensitivity and thin capital once AOCI is counted.",
+  "asOf": "2026-12-23",
+  "summary": "The review rates Ally a buy with moderate conviction. At 0.87x tangible book the price implies about a 9.6% sustainable ROTCE, against 12.3% earned in 3Q26 and 13.3% modelled for FY2027E. The weighted value is $56, or roughly 18% a year if the gap closes over three years. EPS estimates were trimmed slightly. The main risk is auto credit, with capital thin once unrealised losses are counted.",
   "value": {
-   "base": 57,
-   "bull": 74,
-   "bear": 35,
+   "base": 58,
+   "bull": 75,
+   "bear": 32,
    "currency": "USD",
    "unit": "per share",
-   "doc": "ALLY - Initiation research - 2026-12-07",
-   "date": "2026-12-07"
+   "doc": "ALLY - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
   },
   "ntm": {
-   "revenue": 9710000000,
-   "eps": 6.26
+   "eps": 6.12
   },
-  "ntmBasis": "FY2027 base case (total net revenue, GAAP EPS) in ALLY - Initiation research - 2026-12-07",
+  "ntmBasis": "FY2027E GAAP diluted EPS in the V2 review, 2026-12-23",
   "ntmCurrency": "USD",
-  "tam": "Ally's ~$12.9B of 3Q26 consumer originations is ~6.2% of the ~$208B NY Fed auto origination total, stable near 6% for five quarters; retail auto loans are ~5.3% of US auto balances.",
+  "tam": "Ally makes about 6% of US auto loan and lease originations (6.2% in 3Q26) in a market of about $730-800B a year; its $91.6B retail portfolio is about 5.5% of US auto balances.",
   "guidance": "In 3Q26 the 2026 NIM guide was narrowed to the lower half (3.60-3.65% from 3.60-3.70%), retail NCO is tracking the 1.8-2.0% midpoint, and earning-asset growth was raised to 5-6% from 2-4%.",
+  "cashConv": "DSO, DIO, DPO and FCF do not apply to a bank. Capital generated in 9M 2026 was about $622M after RWA growth, against $756M paid out in dividends and buybacks.",
+  "dilution": "Stock pay was $153M in FY2025, 21% of net income to common. Shares fell 2.6% in 9M 2026 to 300.54M, with 3.13M issued and 11.09M added to treasury, after rising about 1.0% a year in 2023-25.",
   "events": {
    "2026-10-20": "3Q26: adjusted EPS $1.34 and Core ROTCE 13.1%, but provision rose to $529M and 30+ DPD rose YoY; NIM guide narrowed to the low half."
   },
   "docs": [
+   {
+    "title": "ALLY - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1cXgKb221OsAso_2tRhgnKeE3JvNH4bBL2nzbQDY7-bY/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "ALLY - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1EDGzDA85z6jwfTA10bw1bsjQ28rSm-At/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "ALLY - Initiation research - 2026-12-07",
     "url": "https://docs.google.com/document/d/1h1wHIJ8jRUOosbTFPNetdpwnoeR7lWscMLcSLmPHUtQ/edit?usp=drivesdk",
@@ -2283,59 +2466,73 @@
     "date": "2026-11-20"
    }
   ],
-  "view": "At $36.80 (0.86x TBV) the market prices roughly the bear case (~9.7% sustainable ROTCE); base residual-income value is ~$57, bear $35, bull $74.",
+  "view": "Buy, moderate conviction: base value $58 ($32 downside, $75 upside), $56 weighted vs $37.22; 0.87x tangible book implies only about a 9.6% ROTCE.",
   "thesis": [
-   "Core ROTCE was 13.1% in 3Q26, far above the ~9.7% sustainable ROTCE that the $36.80 price implies.",
-   "NIM tailwind from remixing run-off mortgage (3.1% yield) into retail auto (9.2%) and Corporate Finance (7.3%); modeled 3.72% FY27E.",
-   "Flat expenses plus buybacks below tangible book let GAAP EPS compound from $4.79 FY26E to $7.63 FY28E in the base case.",
-   "Share of US auto originations is steady at ~6% with applications up ~20% YoY, giving room to stay selective.",
-   "About 6x FY27E GAAP EPS ($6.26) for a business earning ~13% ROTCE is the margin of safety if credit stays normal."
+   "The price implies about a 9.6% sustainable ROTCE; 3Q26 was 12.3% GAAP and 13.1% Core.",
+   "The base case has EPS rising from $4.67 in FY26E to $6.12 in FY27E and $7.34 in FY28E.",
+   "Run-off mortgages yielding 3.12% are being replaced by auto and corporate loans, taking NIM ex OID to 3.75% in FY27E.",
+   "Share of US auto originations is stable at about 6%, with applications at 4.8M in 3Q26.",
+   "Buybacks resumed under a $2.0B program with $1,517M left, while the shares trade below tangible book."
   ],
   "risks": [
-   "Late-2025/early-2026 auto vintages show higher early delinquency; retail 30+ DPD is 4.02%, up 9 bp YoY.",
-   "Fed hiking (3.75-4.00% since Sep 2026) while the balance sheet is liability-sensitive over the medium term.",
-   "CET1 is 10.2%, but only ~8.0% including AOCI on a simple calculation (8.8% on management's RSA basis).",
-   "Deposit growth came from brokered and other deposits (+$7.3B YoY, 5% to 9% of deposits) while retail deposits were flat.",
-   "Stellantis lease residual losses (-$914 per vehicle in 3Q26) and Corporate Finance growing ~40% YoY with coverage cut to 1.17%."
+   "The downside case, with net charge-offs above 2.4% and stalled margins, is worth $32.",
+   "CET1 is 10.2%, but only 8.0% on a simple basis that counts unrealised losses.",
+   "A proposed rule would phase those losses into CET1 over five years from 2027 and could slow buybacks.",
+   "Rate hikes hurt margins for 2-3 quarters before auto loans reprice.",
+   "Growth has leaned on brokered deposits, up $7.3B YoY to 8.0% of the total."
   ],
   "watch": [
-   "FY2027 guidance at 4Q26 results in mid-January: retail NCO guide (base expects ~1.9-2.0%), NIM path and buyback pace.",
-   "A retail NCO guide above 2.0%, a NIM exit below 3.65% or CET1-ex-AOCI pressure would break the thesis.",
-   "Manheim used-car index (206.8 in mid-November, +0.7% YoY) for severity and lease residuals.",
-   "2026 10-K for pension, unfunded commitments and full-year cash flow, which could not be read for this note."
+   "FY2027 guidance on January 22: retail charge-offs, margin path under hikes and buyback pace.",
+   "Retail auto charge-offs (1.89% in 3Q26) and 30+ day delinquency (4.02%).",
+   "The final Basel III rule on unrealised losses.",
+   "RWA growth, which sets how much capital is left for buybacks."
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-07)",
-    "value": "$36.80"
+    "label": "Price (2026-12-22)",
+    "value": "$37.22"
    },
    {
     "label": "P/TBV (3Q26 TBVPS $42.61)",
-    "value": "0.86x"
+    "value": "0.87x"
    },
    {
-    "label": "P/E GAAP FY2026E / FY2027E",
-    "value": "7.7x / 5.9x"
+    "label": "P/E FY2026E / FY2027E",
+    "value": "8.0x / 6.1x"
    },
    {
-    "label": "P/E adjusted FY2026E",
-    "value": "7.4x"
+    "label": "Market cap",
+    "value": "$11,186M"
    },
    {
-    "label": "EV / EBITDA FY2027E (bank EBITDA)",
-    "value": "7.0x"
+    "label": "Probability-weighted value",
+    "value": "$56"
    },
    {
-    "label": "Market cap (FDSO 303.6M)",
-    "value": "$11.2B"
-   },
-   {
-    "label": "Implied sustainable ROTCE (COE 10.5%)",
-    "value": "~9.7%"
+    "label": "Base justified P/TBV",
+    "value": "1.36x"
    },
    {
     "label": "Cost of equity (base)",
     "value": "10.5%"
+   },
+   {
+    "label": "Total funding cost, 3Q26",
+    "value": "3.40%"
+   }
+  ],
+  "catalysts": [
+   {
+    "date": "2027-01-22",
+    "what": "4Q26 results and FY2027 guidance."
+   },
+   {
+    "date": "2028-01-01",
+    "what": "Next stress capital buffer takes effect; 2.6% is held until then."
+   },
+   {
+    "date": "2028-05-15",
+    "what": "Series C preferred ($1.0B, 4.70%) resets to the 7-year Treasury plus 3.481%."
    }
   ],
   "kpis": {
@@ -2450,25 +2647,6 @@
     }
    ]
   },
-  "newDocs": [
-   {
-    "title": "ALLY - Initiation research - 2026-12-07",
-    "url": "https://docs.google.com/document/d/1h1wHIJ8jRUOosbTFPNetdpwnoeR7lWscMLcSLmPHUtQ/edit?usp=drivesdk",
-    "date": "2026-12-08"
-   }
-  ],
-  "transcripts": [
-   {
-    "title": "ALLY - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1uowEYO8I6skEr0lzhhBtSi-rhfwdAeoJ/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:35.121Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -2510,15 +2688,44 @@
     "Ally's filings don't tag net interest income on its own, so the page takes total revenue less non-interest income.",
     "Retail auto charge-offs drive most of the credit cost; the model holds the charge-off rate at the outlook after 2026."
    ]
-  }
+  },
+  "transcripts": [
+   {
+    "title": "ALLY - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1uowEYO8I6skEr0lzhhBtSi-rhfwdAeoJ/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:35.121Z",
+    "items": [],
+    "kpi": null
+   }
+  ]
  },
  "JPM": {
   "name": "JPMorgan Chase & Co.",
   "folder": "https://drive.google.com/drive/folders/1Unry_5ojWdLxXWb8VIoOjAjPyphvUT0i",
-  "asOf": "2026-11-21",
-  "summary": "The JPM dossier is source-grounded data with no valuation, thesis or price target, and it gives priority to the preferred stock: the low-coupon callable series trade near a 7% yield at deep discounts because refinancing them would cost far more. It shows JPM leading large-bank peers on earnings and capital returned, with ROTCE around 20% against a 17% target and guides raised through 2026. The risks it flags are the Apple Card commitment, Basel III and GSIB capital rules, a falling CET1 ratio with a Q3 buyback near-stop, and one-off gains in reported earnings.",
-  "tam": "Company-cited positions, which the dossier marks as unverifiable from filings: #1 global investment-banking fees with 8.4% wallet share in 2025 (9.2% year to date at Q3 2026), #1 Markets at 11.8%, 11.1% retail deposit share and 17.5% card outstandings share.",
+  "asOf": "2026-12-23",
+  "summary": "The review adds a first call on JPMorgan: hold, with a base value of $353 and a weighted $335 against a $307.50 price. It sees the best US bank franchise, but at 2.73x tangible book the price already assumes returns above the 17% target. Final capital rules have turned from a headwind to a tailwind. The main risk is a card credit cycle with net interest income missing and expenses creeping up.",
+  "value": {
+   "base": 353,
+   "bull": 416,
+   "bear": 229,
+   "currency": "USD",
+   "unit": "per share",
+   "doc": "JPM - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
+  },
+  "ntm": {
+   "revenue": 215500000000,
+   "eps": 24.58
+  },
+  "ntmBasis": "FY2027E reported revenue and diluted EPS in the V2 review, 2026-12-23",
+  "ntmCurrency": "USD",
+  "tam": "JPMorgan Chase Bank held 11.7% of the $19.05T of FDIC-insured deposits in June 2026, against 10.4% at Bank of America and 8.2% at Wells Fargo.",
   "guidance": "JPM raised its FY2026 guides twice: NII from about $103B to $105.5B (about $106.2B implied after Q3), adjusted expense from $105B to $107.5B (about $108.6B implied), and card net charge-offs cut from 3.4% to 3.2%.",
+  "cashConv": "DSO, DIO, DPO and FCF do not apply to a bank. Common dividends and gross buybacks were 85% of net income to common in FY2025 and 55% in 9M 2026, as capital went to fund RWA growth.",
+  "dilution": "Stock pay was $3,614M in FY2025. Period-end shares fell 3.6% in FY2025 (114.4M repurchased, 13.0M issued) and 1.5% in 9M 2026 (52.3M repurchased, 11.7M issued); gross issuance is about 0.4-0.5% a year.",
   "events": {
    "2026-10-13": "3Q26: EPS $5.57, ROTCE 20%; gross buybacks cut to about $1.1B as Dimon prefers redeploying capital; 2027 NII ex-Markets guided to about $107B.",
    "2026-07-14": "2Q26: EPS $7.70 including a $4.6B Visa share gain; NII guide raised to about $105.5B, expense to $107.5B, card charge-off guide cut to about 3.2%.",
@@ -2526,6 +2733,16 @@
    "2026-01-13": "4Q25: FY2026 guides set at NII about $103B, adjusted expense about $105B, card charge-offs about 3.4%; Apple Card commitment already reserved $2.2B."
   },
   "docs": [
+   {
+    "title": "JPM - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1htLyS_E8_rKB0JQgGU_5VqhDM73IeV7qF_22hhZdy3E/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "JPM - V2 model - 2026-12-23",
+    "url": "https://docs.google.com/spreadsheets/d/1qrrHfSUYKJCdQIjINaW0zahLSBUFmPFmlLOcTr8m2i0/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "Research-Dossier-JPM-2026-11-21.md",
     "url": "https://drive.google.com/file/d/1gN9VpR2jcXMZg6QhT1G_SEMqBtmLqULk/view?usp=drivesdk",
@@ -2555,84 +2772,79 @@
     "title": "prefs-inventory.csv",
     "url": "https://drive.google.com/file/d/19RUAvtzo9165fzRVwgIrUA36QMIbKmGs/view?usp=drivesdk",
     "date": "2026-11-21"
-   },
-   {
-    "title": "extraction-earnings-events.md",
-    "url": "https://drive.google.com/file/d/1egmf3PEs2tT-GMbDgGUK6nFLxBPn0MvR/view?usp=drivesdk",
-    "date": "2026-11-21"
    }
   ],
-  "view": "No valuation or target: the dossier is data-only and centres on the preferreds, where low-coupon callable series trade near a 7% yield at deep discounts to $25.",
+  "view": "Hold at $307.50: base value $353 ($229 downside, $416 upside), $335 weighted; the price already assumes about a 19.5% ROTCE. Buy below about $270.",
   "thesis": [
-   "Earns far more than any large-bank peer: FY2025 net income $57.0B vs $30.5B at Bank of America.",
-   "Returns above target: ROTCE 20% in Q3 2026 (21% ex-items) vs a 17% through-the-cycle goal.",
-   "Guides keep rising: FY2026 NII from ~$103B to ~$106.2B implied; 2027 NII ex-Markets guided to ~$107B.",
-   "Company-cited #1 positions: 8.4% of global IB fees in 2025 (9.2% YTD 2026) and 11.8% of Markets revenue.",
-   "Management says ~$30B of excess capital can be redeployed at good returns rather than spent on buybacks."
+   "ROTCE was 20% in FY2025 and 24% annualized in 9M 2026, against a 17% through-the-cycle target.",
+   "Management guides 2027 net interest income excluding Markets to about $107B.",
+   "The Fed estimates its December 2026 final rules cut large-bank CET1 requirements by 4.1% in aggregate from January 2028.",
+   "#1 of the large US banks in deposits, with an 11.7% share in 2026, up from 10.2% in 2019.",
+   "Deposit costs fell almost as fast as they rose (47% vs 55% beta), while loan yields gave back much less."
   ],
   "risks": [
-   "Apple Card commitment: $2.2B reserve already taken and a CET1 drag, with closing expected around late 2027.",
-   "Basel III re-proposal would add about 6% to required CET1; with GSIB changes about +4% vs Jan 2028 rules.",
-   "CET1 down to 14.0% from 15.7% at end-2024 as RWA grew; Q3 2026 gross buybacks fell to $1.1B.",
-   "Earnings flattered by one-offs: a $4.6B Visa gain and $1.0B of equity gains in Q2 2026.",
-   "Expense guide up from $105B to ~$108.6B implied in nine months; no named CEO successor."
+   "The price already assumes about a 19.5% through-the-cycle ROTCE at a 10% cost of equity.",
+   "The downside case, a card credit cycle with weaker interest income, is worth $229.",
+   "2027 expenses were guided to about $116-117B in December, per press reports, above the ~$114B consensus discussed in October.",
+   "CET1 has fallen from 15.7% at the end of 2024 to 14.0%, and Q3 2026 buybacks almost stopped.",
+   "FY2026E EPS of $24.83 includes about $1.38 of net one-off gains."
   ],
   "watch": [
-   "FY2026 results vs implied guides: NII ~$106.2B, NII ex-Markets ~$97.2B, adjusted expense ~$108.6B.",
-   "Whether buybacks recover from the Q3 near-stop under the new $50B authorization.",
-   "Quarterly remeasurement of the Apple Card reserve and final Basel III / GSIB rules.",
-   "Any redemption of the $12.55B of preferreds callable now; the next reset decision is Series NN on 2029-06-01."
+   "FY2027 interest income and expense guidance with Q4 results on January 14.",
+   "JPM's own estimate of the final capital rules, not yet disclosed.",
+   "Buyback pace after only 3.1M shares in Q3 2026.",
+   "The Apple Card portfolio close, expected about late 2027."
   ],
   "valuation": [
    {
-    "label": "JPM-PC preferred close (2026-11-20)",
-    "value": "$21.50 (6.98% current yield)"
+    "label": "Price (2026-12-22)",
+    "value": "$307.50"
    },
    {
-    "label": "Listed preferreds current yield",
-    "value": "6.95-7.11%"
+    "label": "P/TBV (Sep 2026)",
+    "value": "2.7x"
    },
    {
-    "label": "Low-coupon series discount to $25",
-    "value": "33-40%"
+    "label": "P/B",
+    "value": "2.3x"
    },
    {
-    "label": "Preferreds callable now",
-    "value": "$12,553.75M (60% of stack)"
+    "label": "P/E FY2026E / FY2027E",
+    "value": "12.4x / 12.5x"
    },
    {
-    "label": "BVPS / TBVPS (Q3 2026)",
-    "value": "$132.30 / $112.64"
+    "label": "Market cap",
+    "value": "$817B"
    },
    {
-    "label": "ROTCE Q3 2026 (reported / ex-items)",
-    "value": "20% / 21%"
+    "label": "Probability-weighted value",
+    "value": "$335"
    },
    {
-    "label": "CET1 Standardized (Q3 2026)",
-    "value": "14.0% vs 11.5% required"
+    "label": "P / (earnings less stock pay) FY2027E",
+    "value": "13.2x"
    },
    {
-    "label": "Quarterly common dividend",
-    "value": "$1.65"
+    "label": "Long-term debt rate (incl. hedges)",
+    "value": "3.89% (4.75%)"
    }
   ],
   "catalysts": [
    {
+    "date": "2027-01-14",
+    "what": "Q4 and FY2026 results: 2027 guidance and first read on the final capital rules."
+   },
+   {
+    "date": "2027-04-13",
+    "what": "Q1 2027 results; CFO handover to Bregje de Best follows."
+   },
+   {
+    "date": "2027-07-13",
+    "what": "Q2 2027 results."
+   },
+   {
     "date": "2028-01-01",
-    "what": "Under current rules the GSIB surcharge rises to 5.5%; the re-proposal would set it at 5.2%."
-   },
-   {
-    "date": "2029-06-01",
-    "what": "Series NN preferred first call and reset: 6.875% fixed vs 5Y CMT + 2.737%."
-   },
-   {
-    "date": "2030-04-01",
-    "what": "Series OO preferred first call and reset: 6.500% fixed vs 5Y CMT + 2.152%."
-   },
-   {
-    "date": "2031-07-01",
-    "what": "Series PP preferred first call and reset: 6.100% fixed vs 5Y CMT + 2.080%."
+    "what": "Final Basel III and GSIB surcharge rules take effect, with transition periods."
    }
   ],
   "kpis": {
@@ -2787,23 +2999,44 @@
  "V": {
   "name": "Visa",
   "folder": "https://drive.google.com/drive/folders/1ruo9OhI5PIRXTf9QLUF5uiHWZQDYi6JG",
-  "asOf": "2026-12-01",
-  "summary": "The reverse DCF says the price needs about 15.7% revenue growth for a decade, against 12–14% historically, so the files value Visa at $320 (base case) to $348 (forward DCF), roughly 17% below the $416.44 price. The moat work is strongly positive: stable share, rising ROIC and both Greenwald tests passed. The main risks are paying for growth that few large companies achieve, rising issuer incentives, and volume moving to rails outside the card networks.",
+  "asOf": "2026-12-23",
+  "summary": "The review rates Visa a hold: the best-quality network in the set, but at 29.9x FY2027E non-GAAP EPS the weighted 12-month value of $448 offers only about a 3% return. The base case has the FY2027 guide delivered and the multiple steady at 27x. The main risks are a routing mandate or adverse interchange ruling, and contract renewals pushing client incentives above 30% of gross revenue.",
   "value": {
-   "base": 320,
+   "base": 464,
+   "bull": 559,
+   "bear": 325,
    "currency": "USD",
    "unit": "per share",
-   "doc": "PAYMENTS_V_MA_models_reverse_dcf.md",
-   "date": "2026-11-18"
+   "doc": "V - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
   },
-  "tam": "Visa held 56.4% of global four-network card volume and 57.2% of US card payments in 2024, and 62.3% of V+MA purchase volume in 2025.",
-  "cashConv": "FY2026 FCF was $22,057M (48.1% of revenue) on CFO of $23,728M; working capital has been a source of cash, so the model leaves it out of reinvestment.",
-  "dilution": "FY2026 buybacks were $20,451M and dividends $5,112M; diluted shares were 1,871.8M (class A as-converted) at the model date.",
+  "ntm": {
+   "revenue": 51090000000,
+   "ebit": 32634000000,
+   "ebitda": 34205000000,
+   "eps": 14.68,
+   "fcf": 27563000000
+  },
+  "ntmBasis": "FY2027E (year to Sep 2027) in the V2 review, 2026-12-23; EPS is non-GAAP",
+  "ntmCurrency": "USD",
+  "tam": "Visa cites about $200T a year of new payment flows and about $35T of commercial payments; it held 62.3% of Visa plus Mastercard purchase volume in 2025, and about 70% in the US.",
+  "cashConv": "DSO rose from 25.2 days (FY2022) to 29.8 (FY2026); DPO was 15.1 and the cash cycle 14.7 days. FCF / net income was 93.8% in FY2026 and averaged 98.7% over three years; FCF / EBITDA was 74.7%, held down by litigation payments and cash taxes.",
+  "dilution": "FY2026 FCF - SBC was $21,129M (39.1x EV). As-converted shares fell 3.3% to 1,867M in FY2026: 61M repurchased against 5M of gross issuance, which runs at about 0.25% a year.",
   "events": {
    "2026-12-01": "UBS conference: quarter tracking Q4 pace through Black Friday, BioCatch closed early, no FY2027 guidance update; thesis unchanged.",
    "2026-10-27": "Q4 FY2026: net revenue $12.139B (+13%), non-GAAP EPS $3.48 (+17%); FY2027 low-double-digit revenue guide."
   },
   "docs": [
+   {
+    "title": "V - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1IrtIAlEexI0jhQE0UMD4TpXKOPttLHHpFeKiTvttCfc/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "V - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1vWFqB606SHjpnBryMjCha7kvKXL8a4vf/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "Event updates – V",
     "url": "https://docs.google.com/document/d/1h2DnZv-00jvOdmATdX-UQopyfeGbJwUa6jUdwHCZSo8/edit?usp=drivesdk",
@@ -2833,116 +3066,189 @@
     "title": "PAYMENTS_industry_model.md",
     "url": "https://drive.google.com/file/d/14OxZIiHiwK1XG43zw6eJpy302afG8MwM/view?usp=drivesdk",
     "date": "2026-11-19"
-   },
-   {
-    "title": "V_library_summary.md",
-    "url": "https://drive.google.com/file/d/1MS0CbBenAPp-aovETJZSNtJaTCzYCjoQ/view?usp=drivesdk",
-    "date": "2026-11-19"
    }
   ],
-  "view": "At $416.44 the price implies 15.7% revenue growth for 10 years versus a 12.0% 3-year CAGR; base-case value $320 and forward DCF $348, about 17% below price.",
+  "view": "Hold at $438.72: base value $464 ($325 downside, $559 upside), $448 weighted, a 2.9% expected return vs an ~8.8% cost of equity; accumulate below about $410.",
   "thesis": [
-   "FY2026 net revenue was $45.9B, up 15%, the fastest growth in over 15 years excluding the pandemic rebound and deals.",
-   "Operating margin was 61.2% (65.1% ex-litigation) and FCF was $22,057M, 48.1% of revenue.",
-   "Rank order of networks has not changed since 2007; worst-case erosion of Visa's global share would take about 66 years.",
-   "ROIC rose from 24% in FY2015 to 43% in FY2025.",
-   "Volumes held at Q4 rates (US +10%, cross-border +14%) through Black Friday, per the Dec 1 conference."
+   "FY2026 net revenue rose 14.8% to $45,903M with a 61.2% operating margin (65.1% excluding litigation).",
+   "Value-added services revenue grew from $8.8B in FY2024 to $14.2B in FY2026.",
+   "The model has net revenue up 11.3% and non-GAAP EPS up 10.6% to $14.68 in FY2027E.",
+   "The as-converted share count has fallen 2.7% to 3.3% a year since FY2022.",
+   "Net debt is only 0.3x EBITDA, with debt costing 3.02% on average."
   ],
   "risks": [
-   "Price implies growth only about 1.5% of $25B+ companies have achieved over 10 years.",
-   "Client incentives grew 16.5% a year 2012–2025 versus 11.0% for net revenue, reaching 28.2% of gross revenue.",
-   "Account-to-account rails, stablecoins and routing rules (Credit Card Competition Act) sit outside the share data.",
-   "Value is most sensitive to growth duration and WACC: +1pt WACC cuts value 12.6%.",
-   "Litigation provisions recur ($1.76B in FY2026) and are treated as a cost."
+   "A routing mandate (Credit Card Competition Act) or an adverse interchange ruling could cut both EPS and the multiple.",
+   "About 25% of payments volume renews in FY2027, which could push incentives above 30% of gross revenue from 28.5%.",
+   "Mastercard has gained about 0.5pp a year of the combined volume since 2017, all outside the US.",
+   "Litigation provisions recur: $1,764M in FY2026, with $1,000M a year in the forecast.",
+   "DSO rose from 25.2 days in FY2022 to 29.8 in FY2026 as consulting and services receivables grew."
   ],
   "watch": [
-   "BioCatch (closed Dec 1, 2026) revenue, opex and EPS impact, expected with Q1 FY2027 results.",
-   "Whether the low-to-mid-20s FY2027 VAS growth range is restated on the Q1 call.",
-   "Any sizing of agentic commerce or token pricing revenue.",
-   "Net revenue per dollar of volume versus incentive growth."
+   "Q1 FY2027 results, expected late January, with the first BioCatch financial impact.",
+   "Q2 FY2027, which management flagged as the growth low point.",
+   "Client incentives as a share of gross revenue as contracts renew.",
+   "Whether DSO keeps climbing."
   ],
   "valuation": [
    {
-    "label": "Price (2026-11-18)",
-    "value": "$416.44"
+    "label": "Price (2026-12-22)",
+    "value": "$438.72"
    },
    {
-    "label": "Diluted market cap",
-    "value": "$779.5B"
+    "label": "P/E FY2027E non-GAAP",
+    "value": "29.9x"
    },
    {
-    "label": "Core EV",
-    "value": "$786.4B"
+    "label": "EV / (FCF - SBC) FY2027E",
+    "value": "31.1x"
    },
    {
-    "label": "WACC",
-    "value": "8.78%"
+    "label": "FCF-ex-SBC yield FY2027E",
+    "value": "3.2%"
    },
    {
-    "label": "Implied 10-year revenue growth",
-    "value": "15.7%"
+    "label": "Probability-weighted value",
+    "value": "$448"
    },
    {
-    "label": "Base-case value per share (3-yr growth)",
-    "value": "$320"
+    "label": "Base exit P/E",
+    "value": "27.0x"
    },
    {
-    "label": "Forward DCF value per share",
-    "value": "$348"
+    "label": "Net debt / EBITDA",
+    "value": "0.3x"
    },
    {
-    "label": "FY2026 non-GAAP EPS",
-    "value": "$13.27"
+    "label": "Net debt / EBITDAR, lease-adjusted",
+    "value": "0.3x"
    }
   ],
   "kpis": {
-   "source": "PAYMENTS_issuer_payments.md",
+   "source": "V - V2 review and model fixes - 2026-12-23",
    "currency": "USD",
    "periods": [
-    "CY2009",
-    "CY2012",
-    "CY2015",
-    "CY2019",
-    "CY2021",
-    "CY2025"
+    "FY2021",
+    "FY2022",
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "FY2026"
    ],
    "rows": [
+    {
+     "label": "Net revenue",
+     "unit": "$",
+     "values": [
+      24105000000,
+      29310000000,
+      32653000000,
+      35926000000,
+      40000000000,
+      45903000000
+     ]
+    },
+    {
+     "label": "Operating income",
+     "unit": "$",
+     "values": [
+      15804000000,
+      18813000000,
+      21000000000,
+      23595000000,
+      23994000000,
+      28110000000
+     ]
+    },
     {
      "label": "Client incentives",
      "unit": "$",
      "values": [
-      1300000000,
-      2200000000,
-      2900000000,
-      6500000000,
-      8900000000,
-      16200000000
+      8367000000,
+      10295000000,
+      12297000000,
+      13764000000,
+      15751000000,
+      18317000000
      ]
     },
     {
      "label": "Incentives % of gross revenue",
      "unit": "%",
      "values": [
-      0.158,
-      0.172,
-      0.173,
-      0.216,
       0.258,
-      0.282
+      0.26,
+      0.274,
+      0.277,
+      0.283,
+      0.285
      ]
     },
     {
-     "label": "Incentives per payments volume",
-     "unit": "bp",
+     "label": "Value-added services revenue",
+     "unit": "$",
      "values": [
-      4.8,
-      5.5,
-      5.9,
-      7.2,
-      8.1,
-      11.1
+      null,
+      null,
+      null,
+      8800000000,
+      10900000000,
+      14200000000
+     ]
+    },
+    {
+     "label": "U.S. net revenue",
+     "unit": "$",
+     "values": [
+      11160000000,
+      12851000000,
+      14138000000,
+      14780000000,
+      15633000000,
+      17423000000
+     ]
+    },
+    {
+     "label": "International net revenue",
+     "unit": "$",
+     "values": [
+      12945000000,
+      16459000000,
+      18515000000,
+      21146000000,
+      24367000000,
+      28480000000
+     ]
+    },
+    {
+     "label": "Free cash flow",
+     "unit": "$",
+     "values": [
+      14522000000,
+      17879000000,
+      19696000000,
+      18693000000,
+      21577000000,
+      22057000000
+     ]
+    },
+    {
+     "label": "DSO (days)",
+     "unit": "n",
+     "values": [
+      29.8,
+      25.2,
+      25.6,
+      26,
+      28.5,
+      29.8
      ]
     }
+   ]
+  },
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Visa's fiscal year ends in September."
    ]
   },
   "transcripts": [
@@ -2979,35 +3285,49 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Visa's fiscal year ends in September."
-   ]
-  }
+  ]
  },
  "MA": {
   "name": "Mastercard",
   "folder": "https://drive.google.com/drive/folders/1ruo9OhI5PIRXTf9QLUF5uiHWZQDYi6JG",
-  "asOf": "2026-12-01",
-  "summary": "The reverse DCF says the $644.79 price needs about 15.7% revenue growth for a decade, so the files value Mastercard at $530 (forward DCF) to $562 (base case), roughly 18% below price. The business itself screens as one of the strongest moats in the set, with ex-US share gains, 19% VAS growth and very high ROIC. Risks flagged are the cost of share (incentives near 39% of gross revenue), the Capital One debit lapse in 2027 and FX on reported growth.",
+  "asOf": "2026-12-23",
+  "summary": "The review rates Mastercard a hold on price, not quality. The model compounds EPS about 15% a year to FY2028E, roughly what 29.8x FY2027E earnings already discounts, so the weighted 12-month return is about 5%. The base value is $727. The main risks are US routing legislation, Capital One moving its credit book to its own network, and slower growth in services.",
   "value": {
-   "base": 562,
+   "base": 727,
+   "bull": 852,
+   "bear": 506,
    "currency": "USD",
    "unit": "per share",
-   "doc": "PAYMENTS_V_MA_models_reverse_dcf.md",
-   "date": "2026-11-18"
+   "doc": "MA - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
   },
-  "tam": "Mastercard held 33.6% of global four-network card volume and 24.2% of US card payments in 2024, against Visa's 62.3% of V+MA purchase volume in 2025.",
+  "ntm": {
+   "revenue": 41378000000,
+   "ebit": 24559000000,
+   "eps": 22.52,
+   "fcf": 19296000000
+  },
+  "ntmBasis": "FY2027E in the V2 review, 2026-12-23; EPS is GAAP",
+  "ntmCurrency": "USD",
+  "tam": "Mastercard held 37.7% of Visa plus Mastercard purchase volume in 2025 (29.6% in the US, 43.7% outside it); the review has not sized the wider payments market.",
   "guidance": "FY2026 currency-neutral, ex-acquisition net revenue growth guided to the high end of low double digits and reaffirmed on Dec 1, 2026, while the reported FX headwind for Q4 widened.",
-  "cashConv": "FY2025 FCF was $16,433M (50.1% of revenue) on CFO of $17,648M; working capital has been a source of cash, so the model leaves it out of reinvestment.",
-  "dilution": "FY2025 buybacks were $11,727M and dividends $2,756M; diluted shares were 874.6M at the model date.",
+  "cashConv": "LTM DSO was 52.9 days, DPO 29.4 and the cash cycle 23.5 days. FCF / net income was 91.0% LTM against 109.8% in FY2025, on incentive prepayments and litigation payments; the three-year average is 102.1%, and FCF / EBITDA was 68.6% LTM.",
+  "dilution": "LTM FCF - SBC was $14,793M (40.4x EV). Shares fell 2.4% in 9M 2026 to 872.1M: 22.9M repurchased for $11,893M against 1.1M issued; gross issuance is only 0.1-0.2% a year.",
   "events": {
    "2026-12-01": "UBS conference (IR head): November volumes held at October pace; Q4 reported FX hit widened; Capital One debit impact fades into 2027; thesis unchanged.",
    "2026-10-29": "Q3 2026: net revenue $9.807B (+14%), adjusted EPS $5.31 (+21%), VAS +19%, cross-border +11%."
   },
   "docs": [
+   {
+    "title": "MA - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1AgQ9v1KUp1BrzWvzPHnAnZmbQU4Ir1lQN_6P8i5v6_Y/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "MA - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/13x8RpdE_gVydYeZvr8UMuWLTE9nfvBPT/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "Event updates – MA",
     "url": "https://docs.google.com/document/d/16MU8bxYUaNhmBFJO0Qi5Uh4TnufoRKZfj7Is649Aadg/edit?usp=drivesdk",
@@ -3037,114 +3357,203 @@
     "title": "PAYMENTS_industry_model.md",
     "url": "https://drive.google.com/file/d/14OxZIiHiwK1XG43zw6eJpy302afG8MwM/view?usp=drivesdk",
     "date": "2026-11-19"
-   },
-   {
-    "title": "MA_library_summary.md",
-    "url": "https://drive.google.com/file/d/1hvhMJ7jCWzNtoeDDpOZRX366cBY6BoXF/view?usp=drivesdk",
-    "date": "2026-11-19"
    }
   ],
-  "view": "At $644.79 the price implies 15.7% revenue growth for 10 years versus a 13.8% 3-year CAGR; base-case value $562 and forward DCF $530, about 18% below price.",
+  "view": "Hold at $669.88: base value $727 ($506 downside, $852 upside), about a 5% expected return vs a ~9% cost of equity; attractive below about $635.",
   "thesis": [
-   "Q3 2026 net revenue rose 14% to $9.807B and adjusted EPS rose 21% to $5.31.",
-   "Value-added services grew 19%, ahead of the network business.",
-   "Mastercard has gained ex-US share against Visa since 2019; global share drift +0.57pp a year over 2017–2024.",
-   "ROIC was 94% in FY2025 and FCF was $16,433M, 50.1% of revenue.",
-   "Net revenue per dollar of purchase volume rose from 27bp to 37bp over 2012–2025."
+   "GAAP operating margin was 59.5% year to date, and free cash flow has averaged about 100% of net income over five years.",
+   "Value-added services grew 20.2% in 9M 2026 to 41.2% of net revenue.",
+   "The model takes GAAP EPS from $19.65 in FY2026E to $25.98 in FY2028E.",
+   "Share of Visa plus Mastercard volume rose from 35.4% in 2021 to 37.7% in 2025, all from outside the US.",
+   "The dividend rose 15% to $1.00 a quarter, with a new $16B buyback behind the current program."
   ],
   "risks": [
-   "Rebates and incentives reached $20.5B in 2025, 38.5% of gross revenue and about twice Visa's per dollar of volume.",
-   "Capital One debit loss: contractual payments soften it through 2026 and fully lapse in 2027, a small FY2027 headwind.",
-   "Stronger dollar widened the Q4 reported revenue FX headwind to 1.5–2 points from 1 point.",
-   "Price implies growth few large companies reach; +1pt WACC cuts value 13.0%.",
-   "A2A rails, stablecoins and routing regulation could shift volume outside the card share data."
+   "US routing legislation or a Capital One credit-book move to its own network anchors the $506 downside case.",
+   "Capital One's contractual debit payments end in 2027; US debit volume is up only 1.1% year to date.",
+   "Prepaid customer incentives took $4,688M of cash in 9M 2026 vs $2,939M a year earlier.",
+   "Cross-border volume growth slowed to 11% in Q3 2026 from 15% a year earlier.",
+   "Contested UK and EU interchange claims add up to about $4-5B of damages sought, not accrued."
   ],
   "watch": [
-   "Q4 2026 reported revenue against the low-double-digit guide given the wider FX hit.",
-   "FY2027 guidance on the Q4 call in late January, including the Capital One lapse.",
-   "Any news on the Capital One credit card book and the token pricing rollout.",
-   "Disclosure of FY2022–FY2024 incentive totals and whether net yield keeps rising."
+   "Q4 results and the first FY2027 outlook, expected late January.",
+   "The Q4 currency hit, which the company widened to 1.5-2 points.",
+   "Whether customer-incentive assets keep outgrowing; they rose 12% in nine months.",
+   "Capital One's decision on its credit book."
   ],
   "valuation": [
    {
-    "label": "Price (2026-11-18)",
-    "value": "$644.79"
+    "label": "Price (2026-12-22)",
+    "value": "$669.88"
    },
    {
-    "label": "Diluted market cap",
-    "value": "$563.9B"
+    "label": "P/E FY2026E / FY2027E",
+    "value": "34.1x / 29.8x"
    },
    {
-    "label": "Core EV",
-    "value": "$575.7B"
+    "label": "EV / EBITDA LTM / FY2027E",
+    "value": "26.6x / 23.0x"
    },
    {
-    "label": "WACC",
-    "value": "8.86%"
+    "label": "EV / (FCF - SBC) FY2027E",
+    "value": "32.1x"
    },
    {
-    "label": "Implied 10-year revenue growth",
-    "value": "15.7%"
+    "label": "FCF-ex-SBC yield FY2027E",
+    "value": "3.2%"
    },
    {
-    "label": "Base-case value per share (3-yr growth)",
-    "value": "$562"
+    "label": "Probability-weighted value, incl. dividends",
+    "value": "$701"
    },
    {
-    "label": "Forward DCF value per share",
-    "value": "$530"
+    "label": "Net debt / EBITDA LTM",
+    "value": "0.6x"
    },
    {
-    "label": "3Q26 adjusted EPS",
-    "value": "$5.31"
+    "label": "Net debt / EBITDAR, lease-adjusted",
+    "value": "0.6x"
+   }
+  ],
+  "catalysts": [
+   {
+    "date": "2027-01-08",
+    "what": "Record date for the new $1.00 quarterly dividend (+15%)."
+   },
+   {
+    "date": "2027-02-09",
+    "what": "Payment date for the $1.00 quarterly dividend."
    }
   ],
   "kpis": {
-   "source": "PAYMENTS_issuer_payments.md",
+   "source": "MA - V2 review and model fixes - 2026-12-23",
    "currency": "USD",
    "periods": [
-    "CY2009",
-    "CY2012",
-    "CY2015",
-    "CY2019",
-    "CY2021",
-    "CY2025"
+    "FY2021",
+    "FY2022",
+    "FY2023",
+    "FY2024",
+    "FY2025",
+    "LTM Sep-26"
    ],
    "rows": [
     {
-     "label": "Rebates and incentives",
+     "label": "Net revenue",
      "unit": "$",
      "values": [
-      1600000000,
-      2600000000,
-      4000000000,
-      8100000000,
-      11000000000,
-      20500000000
+      18884000000,
+      22237000000,
+      25098000000,
+      28167000000,
+      32791000000,
+      36288000000
      ]
     },
     {
-     "label": "Incentives % of gross revenue",
+     "label": "EBITDA",
+     "unit": "$",
+     "values": [
+      10808000000,
+      13014000000,
+      14807000000,
+      16479000000,
+      20040000000,
+      22497000000
+     ]
+    },
+    {
+     "label": "Net income",
+     "unit": "$",
+     "values": [
+      8687000000,
+      9930000000,
+      11195000000,
+      12874000000,
+      14968000000,
+      16958000000
+     ]
+    },
+    {
+     "label": "Free cash flow",
+     "unit": "$",
+     "values": [
+      8649000000,
+      10098000000,
+      10892000000,
+      13586000000,
+      16433000000,
+      15430000000
+     ]
+    },
+    {
+     "label": "Payment network revenue",
+     "unit": "$",
+     "values": [
+      11943000000,
+      14358000000,
+      15824000000,
+      17335000000,
+      19476000000,
+      null
+     ]
+    },
+    {
+     "label": "Value-added services revenue",
+     "unit": "$",
+     "values": [
+      6941000000,
+      7879000000,
+      9274000000,
+      10832000000,
+      13315000000,
+      null
+     ]
+    },
+    {
+     "label": "Gross dollar volume",
+     "unit": "$",
+     "values": [
+      7725000000000,
+      8180000000000,
+      9030000000000,
+      9780000000000,
+      10632000000000,
+      null
+     ]
+    },
+    {
+     "label": "Cross-border volume growth (local)",
      "unit": "%",
      "values": [
-      0.241,
-      0.263,
-      0.292,
-      0.324,
-      0.367,
-      0.385
+      null,
+      0.45,
+      0.24,
+      0.18,
+      0.15,
+      null
      ]
     },
     {
-     "label": "Incentives per purchase volume",
-     "unit": "bp",
+     "label": "Switched transaction growth",
+     "unit": "%",
      "values": [
-      8.7,
-      9.8,
-      11.8,
-      17,
-      18.4,
-      23.3
+      null,
+      0.12,
+      0.14,
+      0.11,
+      0.1,
+      null
+     ]
+    },
+    {
+     "label": "DSO (days)",
+     "unit": "n",
+     "values": [
+      58.1,
+      56.2,
+      59,
+      48.9,
+      51.3,
+      52.9
      ]
     }
    ]
@@ -3159,14 +3568,41 @@
  "AXP": {
   "name": "American Express",
   "folder": "https://drive.google.com/drive/folders/1ruo9OhI5PIRXTf9QLUF5uiHWZQDYi6JG",
-  "asOf": "2026-11-20",
-  "summary": "The files are a filings-based library plus an industry share study rather than a valuation. They see AmEx's closed loop as narrower than the Visa and Mastercard moats: share erodes slowly (about 0.2pp a year) while its premium discount rate and 30%+ ROE hold. Q3 2026 was strong, with record revenue, 16% card-fee growth, low write-offs and a raised full-year EPS guide. The main risk flagged is continued US share loss and payments outside the card rails.",
-  "tam": "AmEx held 7.4% of global four-network card volume in 2024 and 10.3% of US card payments (Fed study), down from 11.2% and 12.7% in 2012.",
-  "guidance": "Raised FY2026 GAAP EPS guidance to $18.30–$18.60 (+19% to +21%) in October 2026; 9M revenue growth of 10.1% is tracking the ~10% revenue guide.",
+  "asOf": "2026-12-23",
+  "summary": "The review gives American Express its first call: a buy with moderate conviction. At $300.29 the shares trade at 15.0x FY2027E EPS while ROTCE runs above 40%, and the base value is $354. Known problems, including an OCC consent order, higher rewards costs and card rate-cap proposals, are seen as partly priced. The downside, with write-offs moving to 3% or more, is worth $244.",
+  "value": {
+   "base": 354,
+   "bull": 466,
+   "bear": 244,
+   "currency": "USD",
+   "unit": "per share",
+   "doc": "AXP - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
+  },
+  "ntm": {
+   "revenue": 85978000000,
+   "eps": 20
+  },
+  "ntmBasis": "FY2027E revenue net of interest expense and diluted EPS in the V2 review, 2026-12-23",
+  "ntmCurrency": "USD",
+  "tam": "AmEx holds about 11.1% of a roughly $11.9T US card purchase volume market (Visa, Mastercard and AmEx, LTM Q3 2026) and 19.6% of US credit and charge volume (Claude estimates).",
+  "guidance": "FY2026 guidance is GAAP EPS of $18.30-18.60 and adjusted EPS of $17.60-17.90; the review's estimates of $18.38 and about $17.65 sit inside both ranges.",
+  "cashConv": "DSO, DIO, DPO and FCF do not apply to a card lender. Dividends and buybacks were 71% of net income to common in FY2025 and 77% in 9M 2026.",
+  "dilution": "Stock pay was $551M in FY2025, 5.1% of net income to common. Shares fell from 805M at the start of 2021 to 671M at September 2026; in 9M 2026 17M were repurchased and 2M issued.",
   "events": {
    "2026-10-23": "Q3 2026: record revenue +9%, adjusted EPS +13% (excludes GBTG stake gain net of restructuring); full-year EPS guide raised."
   },
   "docs": [
+   {
+    "title": "AXP - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/189NFjo2jpa5nhAPOsS_DJUPHrzQpnfIll8BvOEORdEY/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "AXP - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1iwd1sPuytmGM6PykwqnE8_J521lW7xgt/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "AXP - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
     "url": "https://drive.google.com/file/d/1HjyHBTfjmlRf4_4wQTKyRQhosxnKHPgV/view?usp=drivesdk",
@@ -3193,53 +3629,71 @@
     "date": "2026-11-19"
    }
   ],
-  "view": "No price target: the files treat AXP as a durable closed loop with a 30%+ ROE and a steady ~225bp discount rate, slowly ceding volume share to Visa and Mastercard.",
+  "view": "Buy, moderate conviction: base value $354 ($244 downside, $466 upside), $349 weighted vs $300.29; 15.0x FY2027E EPS is below the five-year average of 16.7x.",
   "thesis": [
-   "Q3 2026 revenue net of interest expense was a record $20.062B, up 9%, with adjusted EPS of $4.68, up 13%.",
-   "Net card fees rose 16% to $2.969B, faster than billed business growth of 8%.",
-   "Credit stayed strong: net write-off rate of 1.8% and provisions at 4.9% of revenue, down 210bp YoY.",
-   "Q3 2026 pretax margin was 22.6%, up 180bp YoY.",
-   "ROE has climbed from 25% in FY2015 to 32% in FY2025, while the discount rate has held near 224–230bp."
+   "Company ROTCE was 41% in FY2025 and 46% year to date (43.5% excluding one-offs).",
+   "The shares are down 19% since the end of 2025, to 15.0x FY2027E EPS of $20.00.",
+   "30+ day delinquency has been 1.2-1.3% for 15 quarters.",
+   "The base case has revenue up about 8% a year and EPS of $22.81 in FY2028E.",
+   "US share of card purchase volume has held near 11% since 2022 after a long decline."
   ],
   "risks": [
-   "Share of V+MA+AXP US volume has drifted from 16.1% in 2012 to 11.1% in 2025.",
-   "Global network share is slipping about 0.2pp a year (7.4% in 2024).",
-   "Business development costs (partner payments) run near 8.9% of revenue and rose to $6,457M in FY2025.",
-   "Account-to-account rails, stablecoins and routing regulation could move volume outside the card networks."
+   "An OCC consent order and civil money penalty came in Q3 2026; management says there is no asset cap.",
+   "Proposals to cap card interest rates are named in the company's own risk factors.",
+   "Rewards and benefit costs are heavier after the Platinum refresh, with more competition for premium customers.",
+   "Write-offs moving toward 3% or more would point to the $244 downside case.",
+   "Resumed rate hikes are a small drag: an estimated $0.2B to $0.3B on 2027 net interest income."
   ],
   "watch": [
-   "Q4 2026 delivery against the raised FY2026 GAAP EPS guide of $18.30–$18.60 and adjusted EPS of $17.60–$17.90.",
-   "Whether revenue keeps the guided ~10% growth (9M 2026 was +10.1%).",
-   "Billed business growth versus V+MA US volume growth, the test that would overturn the share-loss reading.",
-   "Credit cost trajectory and capital return against the CET1 target range."
+   "2027 guidance on January 29, the first test of the mid-teens EPS ambition.",
+   "Card fee growth and rewards costs after the Platinum refresh.",
+   "Progress on the OCC consent order.",
+   "The June 2027 stress test; CET1 was 10.9% against a 10-11% target."
   ],
   "valuation": [
    {
-    "label": "FY2026 GAAP EPS guide",
-    "value": "$18.30–$18.60"
+    "label": "Price (2026-12-22)",
+    "value": "$300.29"
    },
    {
-    "label": "FY2026 adjusted EPS guide",
-    "value": "$17.60–$17.90"
+    "label": "P/E FY2027E",
+    "value": "15.0x"
    },
    {
-    "label": "FY2025 GAAP EPS",
-    "value": "$15.38"
+    "label": "P/E FY2026E adjusted",
+    "value": "17.0x"
    },
    {
-    "label": "ROE FY2025",
-    "value": "32%"
+    "label": "Probability-weighted value",
+    "value": "$349"
    },
    {
-    "label": "Discount revenue / billed business 2025",
-    "value": "224.0bp"
+    "label": "Base P/E on FY2028E EPS",
+    "value": "15.5x"
+   },
+   {
+    "label": "Cap / (LTM adj. earnings - SBC)",
+    "value": "18.4x"
+   },
+   {
+    "label": "CET1 ratio (Sep 2026)",
+    "value": "10.9%"
+   },
+   {
+    "label": "Long-term debt rate (Dec 2025)",
+    "value": "4.72%"
+   }
+  ],
+  "catalysts": [
+   {
+    "date": "2027-01-29",
+    "what": "Q4 and FY2026 results with 2027 guidance."
    }
   ],
   "kpis": {
-   "source": "PAYMENTS_issuer_payments.md and PAYMENTS_industry_model.md",
+   "source": "AXP - V2 review and model fixes - 2026-12-23",
    "currency": "USD",
    "periods": [
-    "FY2020",
     "FY2021",
     "FY2022",
     "FY2023",
@@ -3248,72 +3702,106 @@
    ],
    "rows": [
     {
-     "label": "Business development expense",
+     "label": "Revenues net of interest expense",
      "unit": "$",
      "values": [
-      3051000000,
-      3762000000,
-      4943000000,
-      5657000000,
-      5886000000,
-      6457000000
+      42380000000,
+      52862000000,
+      60515000000,
+      65949000000,
+      72229000000
      ]
     },
     {
-     "label": "Business development % of revenue net of interes",
+     "label": "Net interest income",
+     "unit": "$",
+     "values": [
+      7750000000,
+      9895000000,
+      13134000000,
+      15543000000,
+      17364000000
+     ]
+    },
+    {
+     "label": "Provisions for credit losses",
+     "unit": "$",
+     "values": [
+      -1419000000,
+      2182000000,
+      4923000000,
+      5185000000,
+      5256000000
+     ]
+    },
+    {
+     "label": "Net income",
+     "unit": "$",
+     "values": [
+      8060000000,
+      7514000000,
+      8374000000,
+      10129000000,
+      10833000000
+     ]
+    },
+    {
+     "label": "Diluted EPS",
+     "unit": "$",
+     "values": [
+      10.02,
+      9.85,
+      11.21,
+      14.01,
+      15.38
+     ]
+    },
+    {
+     "label": "ROE (company)",
      "unit": "%",
      "values": [
-      0.085,
-      0.089,
-      0.094,
-      0.093,
-      0.089,
-      0.089
+      0.34,
+      0.32,
+      0.32,
+      0.35,
+      0.34
      ]
     },
     {
-     "label": "Share of V+MA+AXP US volume",
+     "label": "ROTCE (company)",
      "unit": "%",
      "values": [
-      null,
-      null,
-      0.113,
-      null,
-      0.112,
-      0.111
+      0.43,
+      0.41,
+      0.38,
+      0.41,
+      0.41
      ]
     },
     {
-     "label": "Discount revenue / billed business",
-     "unit": "bp",
+     "label": "Total billed business",
+     "unit": "$",
      "values": [
-      null,
-      null,
-      229.7,
-      null,
-      226.9,
-      224
+      1089800000000,
+      1338300000000,
+      1459600000000,
+      1550900000000,
+      1669800000000
+     ]
+    },
+    {
+     "label": "Write-off rate, principal, consumer and SMB",
+     "unit": "%",
+     "values": [
+      0.009,
+      0.009,
+      0.018,
+      0.02,
+      0.02
      ]
     }
    ]
   },
-  "newDocs": [
-   {
-    "title": "Event updates – MA",
-    "url": "https://docs.google.com/document/d/16MU8bxYUaNhmBFJO0Qi5Uh4TnufoRKZfj7Is649Aadg/edit?usp=drivesdk",
-    "date": "2026-12-01"
-   },
-   {
-    "title": "Event updates – V",
-    "url": "https://docs.google.com/document/d/1h2DnZv-00jvOdmATdX-UQopyfeGbJwUa6jUdwHCZSo8/edit?usp=drivesdk",
-    "date": "2026-12-01"
-   },
-   {
-    "title": "V - Earnings and Financial Data Refresh - 2026-11-19_UPGRADED.md",
-    "url": "https://drive.google.com/file/d/1EjhwSL1liGwKRqfwx0jsZL-f6JKnjibp/view?usp=drivesdk",
-    "date": "2026-11-21"
-   }
-  ],
   "model": {
    "asOf": "2026-12-01",
    "targets": [
@@ -5151,35 +5639,43 @@
  "RYN": {
   "name": "Rayonier",
   "folder": "https://drive.google.com/drive/folders/1vjICh1fIaOy3dv87KC9ZmukVFmJKxhQY",
-  "asOf": "2026-12-07",
-  "summary": "The initiation treats post-merger Rayonier as a land-value arbitrage: the stock is ~0.67x a $31 base NAV (bear $24, bull $39) and implies ~$1,600 per acre against private deals at $2,500-4,000, yet on cash flows it is roughly fair (DCF base $23). The gap closes only if management keeps selling timberland and buying back stock. The main risks are commodity weakness in lumber and pulpwood, leverage creeping above 3x and a dividend that leans on land sales.",
+  "asOf": "2026-12-23",
+  "summary": "The review rates Rayonier a buy with moderate conviction. The stock trades at 0.63x a $29.38 base NAV and implies about $1,510 an acre, well below recent land deals, and the weighted value is $20.44. It is not cheap on cash flow, so the case rests on management selling timberland above the implied value and buying back stock. The main risk is weak lumber and a dividend that FY27E cash flow covers only about 0.9x.",
   "value": {
-   "base": 31.3,
-   "bull": 38.7,
-   "bear": 24.2,
+   "base": 21.15,
+   "bull": 27.45,
+   "bear": 14.59,
    "currency": "USD",
    "unit": "per share",
-   "doc": "RYN - Initiation research - 2026-12-07 (NAV)",
-   "date": "2026-12-07"
+   "doc": "RYN - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
   },
   "ntm": {
-   "revenue": 1640000000,
-   "ebit": 153000000,
-   "ebitda": 471000000,
-   "eps": 0.27,
-   "fcf": 332000000
+   "ebitda": 439000000,
+   "fcf": 240000000
   },
-  "ntmBasis": "FY2027E in RYN - Initiation research - 2026-12-07 (Adj. EBITDA, pro forma EPS, unlevered FCF)",
+  "ntmBasis": "FY2027E Adj. EBITDA and FCF (after capex and real estate development) in the V2 review, 2026-12-23",
   "ntmCurrency": "USD",
-  "tam": "4.10M acres make RYN about 28% of public-REIT US timberland and its ~1.2 BBF of lumber about 3% of US production (both Claude estimates, not triangulated).",
+  "tam": "Rayonier holds about 28% of public-REIT US timberland after the merger, up from about 16%, and makes about 3% of US lumber (Claude estimates, not triangulated).",
   "guidance": "In November the 2026 harvest guides were narrowed to the midpoint (Northwest top end lowered) and Real Estate was guided toward the top of $180-200M, after Q3 Real Estate EBITDA of $48.5M beat its own $25-35M guide.",
-  "cashConv": "FY2025 CAD was $198.6M ($1.22/share); FY27E CAD of ~$299M ($1.02/share) roughly covers the $1.04 dividend, and dividends plus $80-120M/yr of buybacks use up internally generated cash.",
+  "cashConv": "DSO was 11, DIO 33, DPO 10 and the cash cycle 34 days at Sep 2026, up from 6 in FY25 because the mills carry inventory. FCF averaged 52% of net income (land and New Zealand sale gains inflate income) and 62% of EBITDA over FY23-25.",
+  "dilution": "FY27E FCF - SBC is $224M (31.4x EV). The merger issued 140.87M shares, taking the count to 295.90M; apart from that, 9M 2026 shares fell about 2.1%, with 7.78M repurchased and 1.54M issued under incentive plans.",
   "events": {
    "2026-11-04": "Q3-26: Adj. EBITDA $145M (+27% YoY), lumber $528/MBF (best since Q3-22), Real Estate beat; Q4 Idaho sawlog and lumber prices guided lower.",
    "2026-11-03": "New $300M buyback authorization; Q3 buybacks were $59.8M at an average $21.00.",
    "2026-01-30": "All-stock merger with PotlatchDeltic closed; combined company kept the Rayonier name and RYN ticker."
   },
   "docs": [
+   {
+    "title": "RYN - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/1B03MhdXO7ixGhXXsV7RnS8A5NUSyxfu61uZb8COg8Hw/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "RYN - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1TNhPWLYSyGrOYvaOO8-sEK6ankPQPAYY/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "RYN - Initiation research - 2026-12-07",
     "url": "https://docs.google.com/document/d/1U9U3DJnSjRBDCvDbAAsntKt0nu4yfZydCbAuIyKj6P8/edit?usp=drivesdk",
@@ -5211,69 +5707,73 @@
     "date": "2026-11-20"
    }
   ],
-  "view": "At $20.95 the stock is ~0.67x a $31 base NAV but only fair on cash flows (DCF base $23.13); closing the gap depends on land sales funding buybacks.",
+  "view": "Buy, moderate conviction: 12-month base value $21.15 ($14.59 downside, $27.45 upside) vs $18.56, which is 0.63x a $29.38 base NAV.",
   "thesis": [
-   "Shares imply ~$1,600 per timberland acre while Q3-26 deals sold WA land at $4,028/acre and bought TX/AL at ~$2,560/acre.",
-   "New $300M buyback authorization (Nov 3, 2026) on top of $66M remaining, funded by more timberland sales over 12-18 months.",
-   "More than $20M of the $40M merger synergy target is already at run-rate; corporate cost seen falling from ~$59M to ~$50M FY27E.",
-   "Real Estate is tracking toward the top of its $180-200M Adj. EBITDA guide, with HBU premiums holding.",
-   "Optionality from southern sawlog demand, solar/CCS/data-center land and a lumber recovery in Wood Products."
+   "The price implies about $1,510 an acre, against $4,028 for Washington land sold and $2,561 for Texas and Alabama land bought in August 2026.",
+   "The shares trade at 0.63x a base NAV of $29.38, down from 0.67x in the December 7 note.",
+   "A new $300M buyback authorization adds to $51.2M left, funded by more land sales over 12-18 months.",
+   "Buybacks of $163M retired 2.6% of the post-merger share base in 9M 2026.",
+   "All $1,410M of variable-rate debt is swapped, for an effective cost of 2.29% after patronage."
   ],
   "risks": [
-   "Not cheap on cash flows: 15.7x FY26E EV/EBITDA and ~20x FY27E P/CAD; the price implies only ~2.0% perpetual FCF growth at 7% WACC.",
-   "Net debt rose from $207M to $1,498M with the merger; leverage drifts to 3.3-3.6x without dispositions against a ~3x target.",
-   "Idaho sawlogs and lumber prices fell after Q3; Northwest and Wood Products should step down in Q4 and early 2027.",
-   "Dividend ($1.04) roughly equals FY27E CAD (~$1.02 on a conservative basis) and leans on land sales.",
-   "Open purchase accounting, swap roll-offs (~$20-30M/yr refinancing headwind) and integration risk from the Atlanta HQ move."
+   "FY27E cash available for distribution of about $0.94 a share covers only about 0.9x the $1.04 dividend.",
+   "Without land sales, net debt / EBITDA drifts to 3.5-3.8x against a target of about 3x.",
+   "FY27E Adj. EBITDA was cut to $439M from $471M on weaker lumber.",
+   "Low-rate swaps roll off in 2027-28, lifting modelled interest from about $67M to $79M in FY28E.",
+   "The stock is not cheap on cash flow: 16.0x EV/EBITDA and 19.7x P/CAD on FY27E."
   ],
   "watch": [
-   "FY2027 guidance with Q4-26 results (~Feb 10, 2027), especially Wood Products and Real Estate.",
-   "Size and pricing of the 2027 timberland disposition program against the ~$1,600/acre implied value.",
-   "Final purchase-price-allocation depletion rates (measurement period ends Jan 30, 2027).",
-   "Net debt / EBITDA against the ~3x target."
+   "Q4 results and the first full-year combined guidance, estimated about February 10.",
+   "Size and price per acre of the next timberland sales.",
+   "Lumber prices, which ran about 6% below Q3 at the end of October.",
+   "Dividend coverage and leverage against the ~3x target."
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-07)",
-    "value": "$20.95"
+    "label": "Price (2026-12-22)",
+    "value": "$18.56"
    },
    {
-    "label": "Market cap / EV (headline)",
-    "value": "$6.2B / $7.7B"
+    "label": "Price / base NAV ($29.38)",
+    "value": "0.63x"
    },
    {
-    "label": "EV / Adj. EBITDA FY2026E / FY2027E",
-    "value": "15.7x / 16.4x"
+    "label": "EV / EBITDA FY2026E / FY2027E",
+    "value": "14.3x / 16.0x"
+   },
+   {
+    "label": "EV / EBITDAR FY2027E, lease-adjusted",
+    "value": "15.9x"
    },
    {
     "label": "P/CAD FY2027E",
-    "value": "20.5x"
+    "value": "19.7x"
    },
    {
-    "label": "Price / NAV (base $31.3)",
-    "value": "0.67x"
+    "label": "Probability-weighted value",
+    "value": "$20.44"
    },
    {
-    "label": "Implied value per timberland acre",
-    "value": "~$1,602"
+    "label": "DCF base (7.0% WACC, 2.5% growth)",
+    "value": "$21.69"
    },
    {
-    "label": "DCF base (7.0% WACC, 2.5% g)",
-    "value": "$23.13"
+    "label": "Net debt / EBITDA LTM",
+    "value": "3.6x"
    },
    {
     "label": "Dividend yield",
-    "value": "5.0%"
+    "value": "5.6%"
    }
   ],
   "catalysts": [
    {
     "date": "2027-01-30",
-    "what": "PotlatchDeltic purchase-price-allocation measurement period ends; final depletion run-rate."
+    "what": "PotlatchDeltic purchase-price-allocation period closes; final depletion rates."
    },
    {
     "date": "2028-01-30",
-    "what": "Deadline for the $40M run-rate merger synergy target."
+    "what": "Deadline for the $40M run-rate synergy target; more than $20M is achieved."
    }
   ],
   "kpis": {
@@ -5359,25 +5859,6 @@
     }
    ]
   },
-  "newDocs": [
-   {
-    "title": "RYN - Initiation research - 2026-12-07",
-    "url": "https://docs.google.com/document/d/1U9U3DJnSjRBDCvDbAAsntKt0nu4yfZydCbAuIyKj6P8/edit?usp=drivesdk",
-    "date": "2026-12-08"
-   }
-  ],
-  "transcripts": [
-   {
-    "title": "RYN - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:30.877Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -5393,7 +5874,19 @@
     "Rayonier is a timber REIT, so FFO (net income plus depletion and depreciation) is the earnings figure that matters; the page shows it next to EPS.",
     "Land sales are lumpy and sit inside revenue."
    ]
-  }
+  },
+  "transcripts": [
+   {
+    "title": "RYN - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:30.877Z",
+    "items": [],
+    "kpi": null
+   }
+  ]
  },
  "MLM": {
   "name": "Martin Marietta Materials",
@@ -6935,24 +7428,25 @@
  "BRK.B": {
   "name": "Berkshire Hathaway (Class B)",
   "folder": "https://drive.google.com/drive/folders/17_zBWS6B96WSyoxqRWy6ZPxtJjbw5xSV",
-  "asOf": "2026-12-02",
-  "summary": "The documents call Berkshire a wonderful, overcapitalised business whose earnings mix is shifting from insurance toward BNSF, BHE and the industrial businesses, with Abel now running it and buying back stock. They value it at $471 per B share in the base sum of the parts ($383 bear, $566 bull), so at $570 and 1.59x book the verdict is hold, not add, with a buy zone near $470. The main risks flagged are the Buffett estate's planned share sales through 2034, GEICO margin normalisation, PacifiCorp wildfire liability and lower T-bill yields.",
+  "asOf": "2026-12-23",
+  "summary": "The review keeps Berkshire at hold, do not add. The base sum of the parts rises slightly to $479 per B share, 18% below the price, and the expected return is about -4% a year over two years. Earnings power is seen as flat: BNSF, BHE and the operating businesses grow while insurance underwriting and investment income normalise. The main risks are the premium valuation, GEICO, wildfire claims and estate share sales.",
   "value": {
-   "base": 471,
-   "bull": 566,
-   "bear": 383,
+   "base": 479,
+   "bull": 569,
+   "bear": 386,
    "currency": "USD",
    "unit": "per share",
-   "doc": "valuation.md",
-   "date": "2026-12-02"
+   "doc": "BRK.B - V2 review and model fixes - 2026-12-23",
+   "date": "2026-12-23"
   },
   "ntm": {
-   "eps": 24.23,
-   "fcf": 45034000000
+   "fcf": 40452000000
   },
-  "ntmBasis": "FY2027E base model in model.csv (operating EPS per B share; FCF = cash from operations less capex)",
+  "ntmBasis": "FY2027E free cash flow (cash from operations less capex) in the V2 review, 2026-12-23",
   "ntmCurrency": "USD",
-  "tam": "GEICO's share of US private passenger auto premium fell from 14.4% (2021) to 11.6% (2025) as Progressive rose to 18.6%; Berkshire holds 5.8% of all US P&C premium (6.5% in 2018) and BNSF 31.6% of big-4 Class I rail revenue (34.4% in 2019).",
+  "tam": "GEICO's share of US personal auto fell from 14.3% (2021) to 11.6% (2025) while Progressive rose to 18.6% (secondary source); BNSF holds 31.6% of big-4 Class I rail revenue, down from 34.4% in 2019.",
+  "cashConv": "FCF / operating earnings averaged 51% over FY2023-25, held down by BHE capex and taxes on investment gains. For the non-insurance businesses DSO was 31.8 and DIO 70.4 days at 9M 2026 (DIO 49 days excluding Taylor Morrison land and homes).",
+  "dilution": "No options, RSUs or convertibles. Shares fell 1.34% in 9M 2026 on $14,409M of buybacks, after no repurchases in FY2025; the only issuance in five years was 1,528 A-equivalent shares in 2024 for the BHE minority stake.",
   "events": {
    "2026-12-01": "Warren Buffett died at 96; about 182,140 A shares (about $156B) go to four foundations with a goal of disposal by 2034.",
    "2026-11-07": "Q3-26 operating earnings $12.7B (-5.8% y/y): underwriting -43% as GEICO normalises, BNSF +19%, MSR +12%; $9.6B of buybacks.",
@@ -6960,6 +7454,16 @@
    "2026-08-08": "Q2-26 release: buybacks resumed under Abel (about $4.5B), the first meaningful repurchases since 2024."
   },
   "docs": [
+   {
+    "title": "BRK.B - V2 review and model fixes - 2026-12-23",
+    "url": "https://docs.google.com/document/d/14KAA7lWKMgmyM0wduEMYoVscsKNgpjMim5p8gnqFavw/edit?usp=drivesdk",
+    "date": "2026-12-23"
+   },
+   {
+    "title": "BRK.B - V2 model - 2026-12-23",
+    "url": "https://drive.google.com/file/d/1IjUJyZ7visNoZPGt1zajGyiz8ybXNDqU/view?usp=drivesdk",
+    "date": "2026-12-23"
+   },
    {
     "title": "Research-Dossier-BRK.B-2026-12-02.md",
     "url": "https://drive.google.com/file/d/1nmjnvA7vXRHFlyqGCpotGU-G1be3Fgmy/view?usp=drivesdk",
@@ -6989,71 +7493,61 @@
     "title": "model.csv",
     "url": "https://drive.google.com/file/d/1-a1YuPH032XCtldypOR7EWGi7Z8J3mMG/view?usp=drivesdk",
     "date": "2026-12-02"
-   },
-   {
-    "title": "sotp.csv",
-    "url": "https://drive.google.com/file/d/1IFb79mGBIlX9VK3W7QV0RX8r-b5lX-Wd/view?usp=drivesdk",
-    "date": "2026-12-02"
-   },
-   {
-    "title": "market-share.csv",
-    "url": "https://drive.google.com/file/d/1wC-pSGmjjEvvbrmPHjGxW9vZC6nPVv3f/view?usp=drivesdk",
-    "date": "2026-12-02"
    }
   ],
-  "view": "Hold, don't add: at $570 (1.59x book) BRK.B sits above the $471 base sum-of-the-parts and near the $566 bull case; buy zone is about $470 (1.3x book).",
+  "view": "Hold, do not add: base sum-of-the-parts is $479 ($386 downside, $569 upside) vs $584.17; the buy zone is about $480 or below, roughly 1.35x book.",
   "thesis": [
-   "LTM operating earnings are $47.2B, with BNSF (+19% in Q3-26), BHE (+8%) and MSR (+12%) rising as insurance fades.",
-   "Float of $178.5B plus $352B of net cash and T-bills (about 29% of market cap) give a balance sheet no peer has.",
-   "Abel restarted buybacks: $14.4B in 9M-26, including $9.6B in Q3, the biggest quarter in the 2023-26 data.",
-   "Closing half of BNSF's operating-ratio gap to Union Pacific (64.8% vs about 60%) would add about $1B of after-tax earnings.",
-   "Base model takes operating EPS per B share from $22.35 (FY26E) to $27.87 (FY30E) and book value from $362 to $486."
+   "$352B of cash and T-bills sits against only $38.6B of Berkshire-backed debt costing 2.4%.",
+   "LTM operating earnings were $47.2B; the base model has $48.0B in FY26E.",
+   "BNSF, BHE and the operating businesses are modelled to grow 4-5% a year.",
+   "Float reached $178.5B, and its cost has been negative in 8 of 11 years.",
+   "Buybacks resumed: $14.4B in 9M 2026 at an average $497 per B share."
   ],
   "risks": [
-   "Estate overhang: about 182,140 A shares (about $156B, 12.8% of the company) go to foundations to be sold by 2034, about $19B a year.",
-   "GEICO is normalising and losing share: Q3-26 loss ratio 76.6% vs 71.4%; auto share fell from 14.4% (2021) to 11.6% (2025).",
-   "PacifiCorp wildfire: $2.85B accrued and further material losses called reasonably possible; Oregon Supreme Court ruling pending.",
-   "Lower T-bill yields cut investment income: each 100bp is about $2.8B a year after tax on about $350B of bills.",
-   "Price is stretched: 1.59x book is above every year end since FY15 (1.21x-1.51x) and leaves no margin of safety."
+   "At 1.6x book and 1.9x tangible book the stock is near the top of its 10-year range.",
+   "Operating earnings slip to $46.4B in FY27E as underwriting and bill yields normalise.",
+   "GEICO's loss ratio rose to 76.6% in Q3 2026 from 71.4%, and its auto share fell from 14.3% (2021) to 11.6% (2025).",
+   "PacifiCorp wildfire claims seek about $50B against $2.85B of cumulative estimated losses.",
+   "About 182,140 A shares from the Buffett estate are to be converted and sold over time."
   ],
   "watch": [
-   "Q4-26 release and 10-K in late Feb-27, with the first letter written by Abel alone.",
-   "Oregon Supreme Court ruling on the PacifiCorp wildfire class appeal (argued 3-Nov-26).",
-   "Estate and foundation conversion filings, for the pace of share sales versus Berkshire's buybacks.",
-   "GEICO combined ratio (91.4% in Q3-26) and BNSF operating ratio; 2027 annual meeting in early May."
+   "Q4 2026 results, the 10-K and Abel's letter, expected in late February.",
+   "Buyback pace against estate and foundation share sales.",
+   "The Oregon Supreme Court ruling in the PacifiCorp wildfire case.",
+   "GEICO policy growth and BNSF's operating ratio (about 63.3% in Q3 2026)."
   ],
   "valuation": [
    {
-    "label": "Price (IBKR, 2-Dec-26)",
-    "value": "$570.39"
+    "label": "Price (2026-12-22)",
+    "value": "$584.17"
    },
    {
     "label": "Market cap",
-    "value": "about $1.21T"
+    "value": "about $1,243B"
    },
    {
-    "label": "SOTP base per B share",
-    "value": "$471 (-17%)"
+    "label": "P/B (Sep 2026)",
+    "value": "1.6x"
    },
    {
-    "label": "SOTP bear / bull",
-    "value": "$383 / $566"
+    "label": "P/E LTM operating",
+    "value": "26.3x"
    },
    {
-    "label": "P/B (Sep-26 book $357.73)",
-    "value": "1.59x"
+    "label": "P/E FY2026E operating",
+    "value": "25.9x"
    },
    {
-    "label": "Two-column method (8-12x)",
-    "value": "$512-$597"
+    "label": "Probability-weighted value",
+    "value": "$478"
    },
    {
-    "label": "P / FY26E operating EPS",
-    "value": "25.5x"
+    "label": "EV / (FCF - SBC), LTM",
+    "value": "44.8x"
    },
    {
-    "label": "Buy zone",
-    "value": "about $470 (1.3x book)"
+    "label": "Consolidated cost of debt",
+    "value": "4.11%"
    }
   ],
   "kpis": {
