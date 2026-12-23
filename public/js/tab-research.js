@@ -52,8 +52,8 @@ const kpiCell = (v, u, c) => !num(v) ? '—' : u === '%' ? fmt.pct1(v) : u === '
 function kpiTable(k) {
   if (!k?.rows?.length || !(k.periods?.length > 1)) return '';
   return `<h3>Your KPIs</h3><div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col"></th>${k.periods.map(p => `<th scope="col">${esc(p)}</th>`).join('')}</tr></thead><tbody>
-    ${k.rows.map(r => `<tr><th scope="row" class="lft">${esc(r.label)}</th>${r.values.map(v => `<td>${kpiCell(v, r.unit, k.currency)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    ${k.source ? `<p class="note">From ${esc(k.source)}.</p>` : ''}`;
+    ${k.rows.map(r => `<tr><th scope="row" class="lft">${esc(r.label)}${r.calc ? ' <span class="s">(worked out here)</span>' : ''}</th>${r.values.map(v => `<td>${kpiCell(v, r.unit, k.currency)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${k.source ? `<p class="note">From ${esc(k.source)}.${k.rows.some(r => r.calc) ? ' Margins marked "worked out here" are the profit row ÷ the sales row, computed by the site rather than copied.' : ''}</p>` : ''}`;
 }
 
 // ---------- management pay ----------

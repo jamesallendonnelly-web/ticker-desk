@@ -38,6 +38,16 @@ export function cleanKpis(k) {
   const rows = k.rows.filter(r => r && txt(r.label, 48) && Array.isArray(r.values) && r.values.length === k.periods.length).slice(0, 12)
     .map(r => ({label: txt(r.label, 48), unit: UNITS.has(r.unit) ? r.unit : 'n', values: r.values.slice(cut).map(v => fin(v) ?? null)}))
     .filter(r => r.values.some(v => v !== null));
+  // A margin is worked out here, in code, from the profit and sales rows beside it, never taken as a model typed it
+  const find = re => rows.find(r => r.unit !== '%' && re.test(r.label.trim()));
+  const sales = find(/^(net\s+)?(sales|revenues?)$/i);
+  const BASE = {gross: /^gross\s+profit$/i, operating: /^operating\s+(profit|income)$/i, ebitda: /^(adjusted\s+)?ebitda$/i, ebit: /^ebit$/i, net: /^net\s+(income|profit)\b/i};
+  if (sales) for (const r of rows) {
+    const mm = r.unit === '%' && r.label.trim().match(/^(gross|operating|ebitda|ebit|net)\s+(?:profit\s+)?margin$/i), p = mm && find(BASE[mm[1].toLowerCase()]);
+    if (!p) continue;
+    r.values = r.values.map((v, i) => typeof p.values[i] === 'number' && typeof sales.values[i] === 'number' && sales.values[i] !== 0 ? Math.round(p.values[i] / sales.values[i] * 1e4) / 1e4 : v);
+    r.calc = true;
+  }
   return rows.length ? clean({source: txt(k.source, 140), currency: /^[A-Z]{3}$/.test(k.currency || '') ? k.currency : undefined, periods, rows}) : undefined;
 }
 
@@ -112,6 +122,8 @@ export const partOrder = (a, b) => (oneCo(a) - oneCo(b)) || a.localeCompare(b);
 
 export function merge(parts, prev = {}, keep = false, models = {}) {
   const res = keep ? Object.fromEntries(Object.entries(prev).filter(([k]) => k !== '_meta')) : {};
+  // kept entries get today's KPI rules too (margins worked out in code)
+  for (const e of Object.values(res)) if (e?.kpis) { const k = cleanKpis(e.kpis); if (k) e.kpis = k; else delete e.kpis; }
   for (const p of parts) for (const [t, e] of Object.entries(p || {})) {
     const sym = String(t).toUpperCase().trim();
     if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(sym)) continue;

@@ -46,3 +46,12 @@ test('House Style V2 notes on cash conversion and dilution come through as short
   assert.equal(e.cashConv, 'CCC 98 days, FCF/NI 57% over 3 years.');
   assert.ok(e.dilution.length <= 400);
 });
+
+test('a KPI margin is worked out in code from the profit and sales rows, not copied as typed', () => {
+  const e = cleanEntry({name: 'X', kpis: {source: 'S', periods: ['Q1', 'Q2'], rows: [
+    {label: 'Net sales', unit: '$', values: [400, 500]}, {label: 'Operating profit', unit: '$', values: [100, 150]},
+    {label: 'Operating margin', unit: '%', values: [0.3, 0.3]}]}});
+  const r = e.kpis.rows.find(x => x.label === 'Operating margin');
+  assert.deepEqual(r.values, [0.25, 0.3]);
+  assert.equal(r.calc, true);
+});
