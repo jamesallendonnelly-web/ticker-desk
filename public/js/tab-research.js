@@ -38,6 +38,7 @@ export function researchSection(ctx) {
     ${cols.length ? `<div class="rgrid">${cols.join('')}</div>` : ''}
     ${valRows ? `<h3>Valuation</h3><div class="tw"><table class="gtab"><tbody>${valRows}</tbody></table></div>` : ''}
     ${kpiTable(r.kpis)}
+    ${kpiTable(r.kpisMonthly, 'Your monthly KPIs')}
     ${facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
     ${cats ? `<h3>Coming up</h3><ul class="facts">${cats}</ul>` : ''}
     ${r.pending ? `<p class="warn">This company's folder has no summary yet, only its newest documents. Ask Claude to refresh your research to add the summary, values and estimates.</p>` : ''}
@@ -49,9 +50,9 @@ export function researchSection(ctx) {
 const curSym = c => ({USD: '$', CAD: 'C$', JPY: '¥', GBP: '£', EUR: '€', SEK: 'SEK '}[c || 'USD'] ?? c + ' ');
 const kpiCell = (v, u, c) => !num(v) ? '—' : u === '%' ? fmt.pct1(v) : u === 'x' ? fmt.x(v) : u === 'bp' ? signed(f0.format(Math.abs(v)) + 'bp', v)
   : u === '$' ? signed(curSym(c) + (Math.abs(v) >= 1e5 ? short(Math.abs(v)) : (Math.abs(v) < 100 ? f2 : f0).format(Math.abs(v))), v) : Math.abs(v) >= 1e5 ? fmt.sh(v) : signed(f0.format(Math.abs(v)), v);
-function kpiTable(k) {
+function kpiTable(k, title = 'Your KPIs') {
   if (!k?.rows?.length || !(k.periods?.length > 1)) return '';
-  return `<h3>Your KPIs</h3><div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col"></th>${k.periods.map(p => `<th scope="col">${esc(p)}</th>`).join('')}</tr></thead><tbody>
+  return `<h3>${esc(title)}</h3><div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col"></th>${k.periods.map(p => `<th scope="col">${esc(p)}</th>`).join('')}</tr></thead><tbody>
     ${k.rows.map(r => `<tr><th scope="row" class="lft">${esc(r.label)}${r.calc ? ' <span class="s">(worked out here)</span>' : ''}</th>${r.values.map(v => `<td>${kpiCell(v, r.unit, k.currency)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     ${k.source ? `<p class="note">From ${esc(k.source)}.${k.rows.some(r => r.calc) ? ' Margins marked "worked out here" are the profit row ÷ the sales row, computed by the site rather than copied.' : ''}</p>` : ''}`;
 }

@@ -180,6 +180,8 @@ export const LINES = {
   prefLiqPerShare: {unit: 'USD/shares', perShare: true, tags: ['PreferredStockLiquidationPreference', 'PreferredStockRedemptionPricePerShare']},
   preferred: {tags: ['PreferredStockValue', 'PreferredStockValueOutstanding', 'PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount', 'PreferredStockIncludingAdditionalPaidInCapital']},
   // Insurers
+  // Prior-year reserve development: negative is favorable (Progressive's 10-Q supplemental table, the 10-K roll-forward)
+  pyd: {flow: true, tags: ['SupplementalInformationForPropertyCasualtyInsuranceUnderwritersPriorYearClaimsAndClaimsAdjustmentExpense', 'LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaimsPriorYears']},
   premiumsEarned: {flow: true, tags: ['PremiumsEarnedNet', 'PremiumsEarnedNetPropertyAndCasualty', 'PremiumsEarnedNetLife']},
   premiumsWritten: {flow: true, tags: ['PremiumsWrittenNet', 'SupplementaryInsuranceInformationPremiumsWritten']},
   lossesIncurred: {flow: true, tags: ['PolicyholderBenefitsAndClaimsIncurredNet', 'IncurredClaimsPropertyCasualtyAndLiability', 'LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1', 'BenefitsLossesAndExpenses']},

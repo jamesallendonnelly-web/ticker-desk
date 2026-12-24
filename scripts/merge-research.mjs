@@ -35,7 +35,7 @@ export function cleanKpis(k) {
   const periods = k.periods.map(p => txt(String(p ?? ''), 12)).filter(Boolean).slice(-12);
   if (periods.length < 2 || periods.length !== Math.min(k.periods.length, 12)) return undefined;
   const cut = k.periods.length - periods.length;
-  const rows = k.rows.filter(r => r && txt(r.label, 48) && Array.isArray(r.values) && r.values.length === k.periods.length).slice(0, 12)
+  const rows = k.rows.filter(r => r && txt(r.label, 48) && Array.isArray(r.values) && r.values.length === k.periods.length).slice(0, 16)
     .map(r => ({label: txt(r.label, 48), unit: UNITS.has(r.unit) ? r.unit : 'n', values: r.values.slice(cut).map(v => fin(v) ?? null)}))
     .filter(r => r.values.some(v => v !== null));
   // A margin is worked out here, in code, from the profit and sales rows beside it, never taken as a model typed it
@@ -80,7 +80,7 @@ export function cleanEntry(e) {
     view: txt(e.view, 220), thesis: list(e.thesis, 6, 220), risks: list(e.risks, 6, 220), watch: list(e.watch, 5, 220),
     valuation: Array.isArray(e.valuation) ? e.valuation.filter(x => x && txt(x.label, 48) && txt(String(x.value ?? ''), 48)).slice(0, 10).map(x => ({label: txt(x.label, 48), value: txt(String(x.value), 48)})) : undefined,
     catalysts: Array.isArray(e.catalysts) ? e.catalysts.filter(c => c && day(c.date) && txt(c.what, 180)).slice(0, 5).map(c => ({date: c.date, what: txt(c.what, 180)})) : undefined,
-    kpis: cleanKpis(e.kpis), segments: cleanSegments(e.segments)});
+    kpis: cleanKpis(e.kpis), kpisMonthly: cleanKpis(e.kpisMonthly), segments: cleanSegments(e.segments)});
   for (const k of ['thesis', 'risks', 'watch', 'valuation', 'catalysts']) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
   return Object.keys(out).length ? out : null;
 }
@@ -123,7 +123,7 @@ export const partOrder = (a, b) => (oneCo(a) - oneCo(b)) || a.localeCompare(b);
 export function merge(parts, prev = {}, keep = false, models = {}) {
   const res = keep ? Object.fromEntries(Object.entries(prev).filter(([k]) => k !== '_meta')) : {};
   // kept entries get today's KPI rules too (margins worked out in code)
-  for (const e of Object.values(res)) if (e?.kpis) { const k = cleanKpis(e.kpis); if (k) e.kpis = k; else delete e.kpis; }
+  for (const e of Object.values(res)) for (const f of ['kpis', 'kpisMonthly']) if (e?.[f]) { const k = cleanKpis(e[f]); if (k) e[f] = k; else delete e[f]; }
   for (const p of parts) for (const [t, e] of Object.entries(p || {})) {
     const sym = String(t).toUpperCase().trim();
     if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(sym)) continue;

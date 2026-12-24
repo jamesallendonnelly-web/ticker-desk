@@ -1947,7 +1947,7 @@
    }
   ],
   "kpis": {
-   "source": "Research-Dossier-PGR-2026-11-18.md (from the 10-Qs, 10-K and releases)",
+   "source": "Research-Dossier-PGR-2026-11-18.md (from the 10-Qs, 10-K and releases); PGR - V2 review and model fixes - 2026-12-23 (policies in force by product, catastrophe points)",
    "currency": "USD",
    "periods": [
     "2025Q1",
@@ -2062,6 +2062,84 @@
       40086000,
       40489000
      ]
+    },
+    {
+     "label": "Policies in force: agency auto",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      null,
+      10787000,
+      11056000,
+      11211000,
+      11347000
+     ]
+    },
+    {
+     "label": "Policies in force: direct auto",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      null,
+      15993000,
+      16572000,
+      16721000,
+      16848000
+     ]
+    },
+    {
+     "label": "Policies in force: special lines",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      null,
+      6998000,
+      7101000,
+      7297000,
+      7390000
+     ]
+    },
+    {
+     "label": "Policies in force: property",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      null,
+      3650000,
+      3640000,
+      3631000,
+      3652000
+     ]
+    },
+    {
+     "label": "Policies in force: commercial",
+     "unit": "n",
+     "values": [
+      null,
+      null,
+      null,
+      1191000,
+      1196000,
+      1226000,
+      1252000
+     ]
+    },
+    {
+     "label": "Catastrophe losses, points of earned premiums",
+     "unit": "%",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.018
+     ]
     }
    ]
   },
@@ -2093,7 +2171,65 @@
     "items": [],
     "kpi": null
    }
-  ]
+  ],
+  "kpisMonthly": {
+   "source": "Progressive monthly releases (October and November 2026, the November one dated Dec 16, 2026), as read in PGR - V2 review and model fixes - 2026-12-23",
+   "currency": "USD",
+   "periods": [
+    "2026-10",
+    "2026-11"
+   ],
+   "rows": [
+    {
+     "label": "Net premiums written",
+     "unit": "$",
+     "values": [
+      null,
+      6557000000
+     ]
+    },
+    {
+     "label": "Net premiums earned",
+     "unit": "$",
+     "values": [
+      null,
+      7370000000
+     ]
+    },
+    {
+     "label": "Combined ratio",
+     "unit": "%",
+     "values": [
+      0.912,
+      0.908
+     ]
+    },
+    {
+     "label": "Net income",
+     "unit": "$",
+     "values": [
+      null,
+      595000000
+     ]
+    },
+    {
+     "label": "Diluted EPS",
+     "unit": "$",
+     "values": [
+      null,
+      1.03
+     ]
+    },
+    {
+     "label": "Policies in force (companywide)",
+     "unit": "n",
+     "values": [
+      40532000,
+      40572000
+     ]
+    }
+   ]
+  }
  },
  "COF": {
   "name": "Capital One Financial",

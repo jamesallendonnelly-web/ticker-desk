@@ -14,7 +14,7 @@ import {naicFor, tokens} from './naic.js';
 import {rng} from './quality.js';
 import {parse13} from './owners.js';
 // Bump when parsing changes, so copies saved on a device are re-read from the (fast) server store.
-export const PARSER = 77;
+export const PARSER = 78;
 import {parseChart} from './yahoo.js';
 import {parseStooq, parseNasdaq, parseTreasury, parseFred, parseFx, parseFilingIndex, pickExhibits, materialKind} from './sources.js';
 

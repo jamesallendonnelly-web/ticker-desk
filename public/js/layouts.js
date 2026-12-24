@@ -94,6 +94,10 @@ export function applyLayout(type, m, ctx = {}) {
     ratio('lossRatio', 'lossesIncurred', 'premiumsEarned');
     def('expenseRatio', k => { const e = (L('acqCost', k) || 0) + (L('otherUwExp', k) || 0), p = L('premiumsEarned', k); return num(p) && p > 0 && (num(L('acqCost', k)) || num(L('otherUwExp', k))) ? C(e / p) : null; });
     sum('combinedRatio', [['lossRatio', 1], ['expenseRatio', 1]], 2);
+    // Accident-year ratios take out the reserve releases or charges on earlier years' claims
+    ratio('pydRatio', 'pyd', 'premiumsEarned');
+    def('ayLossRatio', k => { const a = L('lossRatio', k), b = L('pydRatio', k); return num(a) && num(b) ? C(a - b) : null; });
+    def('ayCombined', k => { const a = L('combinedRatio', k), b = L('pydRatio', k); return num(a) && num(b) ? C(a - b) : null; });
     def('uwIncome', k => { const p = L('premiumsEarned', k), c = L('combinedRatio', k); return num(p) && num(c) ? C(p * (1 - c)) : null; });
     sum('float', [['claimReserves', 1], ['unearnedPrem', 1]], 1);
     ratioAvg('invYield', 'netInvIncome', 'investments');
@@ -105,12 +109,14 @@ export function applyLayout(type, m, ctx = {}) {
       ['premiumsWritten', 'Net premiums written', 'm', {flow: 1}], ['nwpYoY', '  growth', '%', {hm: 'growth'}], ['premiumsEarned', 'Net premiums earned', 'm', {flow: 1}],
       ['nepYoY', '  growth', '%', {hm: 'growth'}], ['lossesIncurred', life ? 'Benefits and claims' : 'Losses and loss expenses', 'm', {flow: 1}],
       ['lossRatio', life ? 'Benefits ratio' : 'Loss ratio', '%', {hm: 'lowGood'}],
-      ...(life ? [] : [['expenseRatio', 'Expense ratio', '%', {hm: 'lowGood'}], ['combinedRatio', 'Combined ratio', '%', {hm: 'lowGood'}], ['uwIncome', 'Underwriting income', 'm', {flow: 1, hm: 'sign'}]]),
+      ...(life ? [] : [['expenseRatio', 'Expense ratio', '%', {hm: 'lowGood'}], ['combinedRatio', 'Combined ratio', '%', {hm: 'lowGood'}],
+        ['pyd', 'Prior-year reserve development (− favorable)', 'm', {flow: 1}], ['pydRatio', '  points of earned premiums', '%'], ['ayLossRatio', 'Accident-year loss ratio', '%', {hm: 'lowGood'}], ['ayCombined', 'Accident-year combined ratio', '%', {hm: 'lowGood'}],
+        ['uwIncome', 'Underwriting income', 'm', {flow: 1, hm: 'sign'}]]),
       ['netInvIncome', 'Net investment income', 'm', {flow: 1}], ['investments', 'Investments', 'm'], ['invYield', 'Investment yield', '%'],
       ['claimReserves', 'Claim reserves', 'm'], ['unearnedPrem', 'Unearned premiums', 'm'], ['float', 'Float (reserves + unearned premiums)', 'm'],
       ['floatToEquity', 'Float ÷ equity', 'x'], ['premToEquity', 'Premiums written ÷ equity', 'x'], ['roe', 'ROE', '%', {hm: 'level'}], ['rotce', 'ROTCE', '%', {hm: 'level'}], ['bvps', 'Book value per share', '$'], ['tbvps', 'Tangible book per share', '$']],
       note: life ? 'Life insurers book long-duration reserves, so a combined ratio means little; the benefits ratio and investment income carry the story.'
-        : 'The expense ratio uses acquisition costs plus other underwriting expenses as tagged; where a company doesn\'t tag the second, it understates the ratio and is marked.'});
+        : 'The expense ratio uses acquisition costs plus other underwriting expenses as tagged; where a company doesn\'t tag the second, it understates the ratio and is marked. Accident-year ratios take out prior-year reserve development (negative is a release, which flatters the reported ratio). Catastrophe losses aren\'t in the SEC data, so the accident-year ratio still includes them.'});
   }
 
   if (type === 'reit') {
