@@ -480,7 +480,8 @@ export function roeSection(m) {
     ['Average tangible common equity', 'avgTce', 'm'], ['ROTCE', 'rotce', 'pct', 'total', 'level'], ['Book value per share', 'bvps', 'ps'], ['Tangible book per share', 'tbvps', 'ps']];
   const cards = m.incr.map(w => `<div class="inc"><div class="il">${esc(w.label)}</div><div class="iv">${num(w.v) ? fmt.pct(w.v) : 'n/m'}</div><div class="is">ΔNI ${fmt.m(w.dN)} · Δequity ${fmt.m(w.dC)}</div></div>`).join('');
   return `<section id="roe"><h2>ROE, ROTCE and incremental ROE</h2>${table(m, R, st.lastCtx?.cur || 'USD', {noQ: true})}${cards ? `<h3>Incremental ROE</h3><div class="incs">${cards}</div>` : ''}
-    <p class="note">A financial company (bank, insurer, lender or BDC by its SEC industry code), so the page uses returns on equity instead of ROIC and skips the cash-flow DCF. ROTCE takes out preferred stock, goodwill and other intangibles, so acquisitions don't flatter or depress it.</p></section>`;
+    <p class="note">A financial company (bank, insurer, lender or BDC by its SEC industry code), so the page uses returns on equity instead of ROIC and skips the cash-flow DCF. ROTCE takes out preferred stock, goodwill and other intangibles, so acquisitions don't flatter or depress it.</p>
+    <p class="formula">Basis: net income to common ÷ the average of the opening and closing common equity for the year (a two-point average). Companies often report ROE on a different basis, such as the average of each month's or quarter's equity, so the company's own figure can differ.</p></section>`;
 }
 
 export const SPECS = {PL, CF, BS, WC, SBC_CASH, SBC_BRIDGE, LEV, LEV_FIN};
