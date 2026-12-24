@@ -6,6 +6,21 @@ import {htmlToText, extractOutlook} from '../public/js/text.js';
 const UA = process.env.SEC_UA || 'TickerDesk personal research';
 const H = {'User-Agent': UA, 'Accept-Encoding': 'gzip, deflate'};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Tag survey (Dec 24, Chuck's model review): which tags carry AXP's preferred and goodwill after 2025, Visa's and
+// Mastercard's share counts, and whether Roku is in SEC's ticker list. "T" lines; facts only, read-only.
+{
+  const facts = async cik => (await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, '0')}.json`, {headers: H})).json();
+  const last = arr => [...arr].sort((a, b) => (a.end || '').localeCompare(b.end || '')).slice(-3).map(f => `${f.end}:${f.val}:${f.form}`).join(' ');
+  for (const [sym, cik, re] of [['AXP', 4962, /Preferred|Goodwill|Intangible/], ['V', 1403161, /Shares(Outstanding|Issued)|AsConverted|ConversionRate/], ['MA', 1141391, /Shares(Outstanding|Issued)/]]) {
+    try { await sleep(300); const f = await facts(cik);
+      for (const ns of ['us-gaap', 'dei', ...Object.keys(f.facts).filter(n => !['us-gaap', 'dei', 'srt', 'ifrs-full', 'invest'].includes(n))])
+        for (const [tag, d] of Object.entries(f.facts[ns] || {})) if (re.test(tag)) for (const [u, arr] of Object.entries(d.units)) console.log('T', sym, ns + ':' + tag, u, arr.length, last(arr));
+    } catch (e) { console.log('T', sym, 'ERR', e.message); }
+  }
+  try { await sleep(300); const t = await (await fetch('https://www.sec.gov/files/company_tickers_exchange.json', {headers: H})).json();
+    for (const d of t.data.filter(d => /^ROKU|^PBT$/i.test(d[2]) || /roku/i.test(d[1]))) console.log('T', 'tickers', JSON.stringify(d)); } catch (e) { console.log('T tickers ERR', e.message); }
+}
+
 const RELEASES = [
   ['AMZN', '2026-10-29', 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm'],
   ['WRBY', '2026-11-05', 'https://www.sec.gov/Archives/edgar/data/1504776/000150477626000022/warbyparkerincearningsrele.htm'],
