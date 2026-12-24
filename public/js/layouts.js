@@ -64,6 +64,8 @@ export function applyLayout(type, m, ctx = {}) {
     ratio('efficiency', 'nonIntExpense', 'bankRevenue');
     ratio('feeShare', 'nonIntIncome', 'bankRevenue');
     ratioAvg('niiToAssets', 'nii', 'assets');
+    sum('earningAssets', [['cash', 1], ['secTotal', 1], ['loans', 1]], 3);
+    ratioAvg('niiToEa', 'nii', 'earningAssets');
     ratioAvg('roa', 'netIncome', 'assets');
     ratioAvg('provisionRate', 'provision', 'loans');
     ratioAvg('ncoRate', 'nco', 'loans');
@@ -80,12 +82,12 @@ export function applyLayout(type, m, ctx = {}) {
       ['bankRevenue', 'Revenue (NII + fees)', 'm', {flow: 1}], ['feeShare', '  fees share of revenue', '%'], ['nonIntExpense', 'Noninterest expense', 'm', {flow: 1}],
       ['efficiency', 'Efficiency ratio', '%', {hm: 'lowGood'}], ['ppnr', 'Pre-provision net revenue', 'm', {flow: 1}], ['provision', 'Provision for credit losses', 'm', {flow: 1}],
       ['netIncome', 'Net income', 'm', {flow: 1}],
-      ['niiToAssets', 'NII ÷ average assets (NIM proxy)', '%', {hm: 'level'}], ['provisionRate', 'Provision ÷ average loans', '%', {hm: 'lowGood'}],
+      ['niiToEa', 'NII ÷ average cash, securities and loans (GAAP NIM, approx.)', '%', {hm: 'level'}], ['niiToAssets', 'NII ÷ average assets', '%', {hm: 'level'}], ['provisionRate', 'Provision ÷ average loans', '%', {hm: 'lowGood'}],
       ['ncoRate', 'Net charge-offs ÷ average loans', '%', {hm: 'lowGood'}], ['reserveRatio', 'Allowance ÷ loans', '%'],
       ['loans', 'Loans', 'm'], ['loansYoY', '  growth', '%', {hm: 'growth'}], ['deposits', 'Deposits', 'm'], ['depositsYoY', '  growth', '%', {hm: 'growth'}],
       ['loanToDeposit', 'Loans ÷ deposits', '%'], ['tce', 'Tangible common equity', 'm'], ['tceRatio', 'TCE ÷ assets', '%'],
       ['roa', 'ROA', '%', {hm: 'level'}], ['roe', 'ROE', '%', {hm: 'level'}], ['rotce', 'ROTCE', '%', {hm: 'level'}], ['tbvps', 'Tangible book per share', '$']],
-      note: 'Quarter ratios are annualized (× 4) over the average of the quarter\'s opening and closing balances. NIM proper divides by earning assets, which XBRL doesn\'t tag; the bank-level NIM from FDIC call reports is in the regulatory section.'});
+      note: 'Quarter ratios are annualized (× 4) over the average of the quarter\'s opening and closing balances. The NIM line uses cash, securities and loans as earning assets, since XBRL doesn\'t tag earning assets; it is a GAAP figure, so it can differ from a NIM the company adjusts (Ally\'s excludes its bond discount, OID). The bank-level NIM from FDIC call reports is in the regulatory section.'});
   }
 
   if (type === 'insurer' || type === 'life') {

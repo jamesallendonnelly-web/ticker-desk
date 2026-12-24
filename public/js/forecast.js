@@ -113,6 +113,14 @@ export function forecast(p, m0, cv, opts = {}) {
     else set(orig);   // out of reach either way: the driver keeps its own value
   }
   res = run(D.val);
+  // Reported EPS below net income ÷ diluted shares: earnings allocated to participating securities (two-class
+  // method), a general partner's share (NRP) or preferred dividends taken below the line (GFL). The share it took
+  // last year (reported EPS × diluted shares vs net income) comes off each estimate year's EPS too, so estimates stay
+  // on the reported basis, unless an EPS target already set them.
+  { const ni = H('netIncome', lastFY.key), e = H('epsDiluted', lastFY.key), sh = H('sharesDiluted', lastFY.key), pf = ni > 0 && e > 0 && sh > 0 ? e * sh / ni : null;
+    if (num(pf) && pf > 0.97 && pf < 0.999 && !D.targets.some(t => t.metric === 'eps') && res.flows?.epsDiluted) {
+      for (const k of Object.keys(res.flows.epsDiluted)) if (num(res.flows.epsDiluted[k])) res.flows.epsDiluted[k] *= pf;
+      res.twoClass = 1 - pf; } }
   // Overrides from the page win over everything
   return {...res, kind, drivers: D, qPer, aPer, quarterly, balKey, adjShown: kind === 'std' && (!!opts.spec?.adjEbitdaAdds || D.targets.some(t => t.metric === 'adjEbitda'))};
 }
