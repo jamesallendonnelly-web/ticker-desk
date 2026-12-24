@@ -139,9 +139,11 @@ export function brkSection(ctx) {
   const head = v.cols.map(c => `<th scope="col"${c.ltm ? ' class="ltm"' : ''}>${esc(c.label)}</th>`).join('');
   const row = (label, vals, f = bB, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row" class="lft">${label}</th>${vals.map(x => `<td${cls === 'total' ? ' class="calc"' : ''}>${f(x)}</td>`).join('')}</tr>`;
   // 1. Operating earnings by business
+  const fcfs = v.cols.map(c => { const x = ctx.m?.lines.fcf?.[c.ltm ? 'LTM' : c.key]?.v; return num(x) ? x : null; });
   const opRows = OP_KEYS.map(k => row(esc(AT_LABELS[k]), v.at[k])).join('')
     + row('Operating earnings', v.at.op, bB, 'total') + row('Per B share', v.opPs, x => num(x) ? '$' + f2.format(x) : '—', 'total')
-    + row(esc(AT_LABELS.gains), v.at.gains) + row(esc(AT_LABELS.impair), v.at.impair) + row('Net earnings (GAAP)', v.at.ni, bB, 'total');
+    + row(esc(AT_LABELS.gains), v.at.gains) + row(esc(AT_LABELS.impair), v.at.impair) + row('Net earnings (GAAP)', v.at.ni, bB, 'total')
+    + (fcfs.some(num) ? row('Free cash flow (cash from operations − capex, whole company)', fcfs) + row('FCF ÷ operating earnings', fcfs.map((f, i) => num(f) && v.at.op[i] > 0 ? f / v.at.op[i] : null), x => num(x) ? fmt.pct(x) : '—', 'total') : '');
   parts.push(`<h3>Operating earnings by business, after tax</h3>
     <div class="tw"><table class="gtab"><thead><tr><th class="corner lft" scope="col">After tax</th>${head}</tr></thead><tbody>${opRows}</tbody></table></div>
     <p class="note">Operating earnings leave out investment gains and losses, realized or not: "focus on operating earnings, paying little attention to gains or losses of any variety" (2018); GAAP earnings are "100% misleading when viewed quarterly or even annually" (2022) and "worse-than-useless" (2023), and the 2025 letter calls operating earnings "the best measure". The 10-K and 10-Q table, after tax and minority interests; LTM is the 10-K year plus this year to date less last year's. ${cite('2017, 2018, 2022, 2023, 2024, 2025')}</p>
