@@ -1,3 +1,4 @@
+import {BASES} from './bases.js';
 import {quote, getTickers, searchLocal, loadCompany, loadDeep, PARSER, researchLock, getCalls, callsFor, getRates, getAdjusted, adjustedNow, builtIndex, loadBuilt, livePrice, requestBuild, canonSym, resolveSym} from './data.js';
 import {getCompany, saveCompany, listCompanies} from './saved.js';
 import {buildModel, valuation, yearMultiples} from './model.js';
@@ -278,7 +279,7 @@ function sectionsOf(ctx) {
     S('overview', [['cal', 'Calendar']], () => calendarSection(ctx)),
     S('overview', [showKpis(ctx) && ['kpi', 'KPIs']], () => retailSection(ctx)),
     S('overview', [m && ['trend', 'Charts']], () => m ? chartsSection(ctx) : ''),
-    S('financials', [['pl', 'IS'], m && (deep.segments || co.research?.segments) && ['seg', 'Segments'], ['cf', 'CF'], ['bs', 'BS'], m && !co.financial && ['wc', 'WC'], m && ['sbc', 'SBC'], m && ['debt', 'Debt'], m && deep.asRep && ['ar', 'As reported']],
+    S('financials', [['pl', 'IS'], m && BASES[String(co.sym || '').toUpperCase()] && ['basis', 'Merger'], m && (deep.segments || co.research?.segments) && ['seg', 'Segments'], ['cf', 'CF'], ['bs', 'BS'], m && !co.financial && ['wc', 'WC'], m && ['sbc', 'SBC'], m && ['debt', 'Debt'], m && deep.asRep && ['ar', 'As reported']],
       () => m ? statements(ctx) + asRepSection(ctx) : `<div class="msg">No financial statements were found for ${esc(co.sym)}. ${esc(co.problems.join(' · '))}</div>`),
     S('financials', m ? typeSecs.map(s => [s.id, s.title.split(':')[0]]) : [], () => m ? typeSecs.map(s => typeSection(ctx, s)).join('') : ''),
     S('financials', [m && (co.financial ? ['roe', 'ROE'] : ['roic', 'ROIC'])], () => m ? (co.financial ? roeSection(m) : roicSection(m)) : ''),

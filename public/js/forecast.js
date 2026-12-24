@@ -353,11 +353,14 @@ function seasIdx(m0, S, H, line) {
     else { flat = true; for (const qn of [1, 2, 3, 4]) idx[qn] = 1; } }
   return {idx, flat};
 }
-// Opening share count: shares outstanding at the last balance sheet, else diluted shares over the trailing period, else
+// Opening share count: shares outstanding at the last balance sheet, else the latest quarter's diluted shares, else
+// diluted shares over the trailing period, else
 // the latest period that has either (a filer whose quarterly reports leave the count out, Nintendo's say)
 function shares0(m0, H, balKey, trail) {
   const ok = v => num(v) && v > 0;
-  for (const v of [H('sharesOut', balKey), H('sharesDiluted', trail)]) if (ok(v)) return v;
+  // (the latest quarter's diluted count before the trailing average, which lags a buyback or a merger: Rayonier's
+  // 2026 issue for PotlatchDeltic would otherwise open the forecast a quarter of the way back to the old count)
+  for (const v of [H('sharesOut', balKey), H('sharesDiluted', balKey), H('sharesDiluted', trail)]) if (ok(v)) return v;
   const pers = [...(m0.quarters || []), ...(m0.allAnnual || [])].filter(x => !x.est).sort((a, b) => (b.end > a.end ? 1 : b.end < a.end ? -1 : 0));
   for (const x of pers) for (const n of ['sharesOut', 'sharesDiluted', 'sharesBasic']) if (ok(H(n, x.key))) return H(n, x.key);
   return null;
@@ -458,6 +461,16 @@ function runStd(p, m0, cv, opts, ctx) {
   const {idx: seas, flat: seasonFlat} = seasIdx(m0, S, H, 'revenue');
   const seasonal = num(seas[1]);
 
+  // A step change in size (a merger: Rayonier's with PotlatchDeltic in January 2026): when each of the latest two
+  // reported quarters runs over 1.5x its year-ago quarter, a quarter forecast from a year-ago quarter before the step
+  // takes that ratio instead of the growth rate, so the year's last quarter isn't forecast at the old company's size
+  const stepUp = (() => { const lq = S.lastQ || ctx.lastQ; if (!lq) return null;
+    const k1 = S.qKey(lq.q, lq.fy), k0 = S.prevQ(k1); if (!k0) return null;
+    const ya = k => { const m = /^Q(\d)-(\d+)$/.exec(k); return m ? S.qKey(+m[1], +m[2] - 1) : null; };
+    const r = [k0, k1].map(k => { const a = S.F('revenue', k), b = S.F('revenue', ya(k)); return num(a) && num(b) && b > 0 ? a / b : null; });
+    if (!r.every(x => num(x) && x > 1.5)) return null;
+    const a = S.F('revenue', k0) + S.F('revenue', k1), b = S.F('revenue', ya(k0)) + S.F('revenue', ya(k1));
+    return {ratio: a / b, from: k0}; })();
   let st = {...open}, prevKey = balKey;
   let dpsByFy = {};
   const step = (per, annual) => {
@@ -474,6 +487,9 @@ function runStd(p, m0, cv, opts, ctx) {
     if (!num(rev) && !annual && seasonal) { const ks = [1, 2, 3, 4].map(x => S.qKey(x, fy - 1)), rs = ks.map(k => S.F('revenue', k)), ds = ks.map(k => S.days[k]);
       if (rs.every(num) && ds.every(x => x > 0)) rev = rs.reduce((a, b) => a + b, 0) / ds.reduce((a, b) => a + b, 0) * seas[per.q] * dd * (1 + d('g', fy)); }
     if (!num(rev)) rev = num(lastRev) ? lastRev / lastDays * dd * (1 + d('g', fy)) : z(trailRev) / 365 * dd * (1 + d('g', fy));   // no year-ago quarter (annual-only filers): the trailing year, grown
+    if (stepUp && !annual && num(rev) && S.F('revenue', stepUp.from) != null) {
+      const before = S.qKey(per.q, fy - 1), seqAll = [...(p.quarters || []).filter(q => !q.est).map(q => q.key)];
+      if (seqAll.indexOf(before) >= 0 && seqAll.indexOf(before) < seqAll.indexOf(stepUp.from) - 1) rev = rev / (1 + d('g', fy)) * stepUp.ratio; }
     const gmv = hasCogs ? d('gm', fy) + (annual ? 0 : (off.gm[per.q] || 0)) : null;
     const emv = d('em', fy) + (annual ? 0 : (off.em[per.q] || 0));
     const gp = hasCogs ? rev * gmv : rev, cogs = hasCogs ? rev - gp : 0;

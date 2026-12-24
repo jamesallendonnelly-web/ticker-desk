@@ -6,6 +6,7 @@ import {f0, f2, big, fmt, dateFmt} from './fmt.js';
 import {segsOf} from './compute.js';
 import {esc, keepOpen, num, segBlock, store, table} from './ui.js';
 import {st} from './state.js';
+import {basisSection} from './bases.js';
 
 // ---------- capital allocation: where each year's normalized earnings went ----------
 const CAPK = {organic: 'a0', inorganic: 'a1', debt: 'a2', dividends: 'a3', buybacks: 'a4', kept: 'a5'};
@@ -234,6 +235,7 @@ export function statements(ctx) {
   const cur = co.stm.currency; const unit = cur || 'USD';
   return `<section id="pl"><h2>P&amp;L to EPS</h2><p class="xlrow"><button type="button" class="xlbtn" data-xlsx title="Every statement, cash conversion, SBC and dilution, and debt, years left to right, one unit per sheet">Download the model (Excel)</button></p>${viewsBar(m)}${table(m, PL, unit)}${restatedNote(m)}${curNote(m, ['revenue', 'opIncome', 'netIncome'])}
     <p class="note">Tap a year to open its quarters, or show every year and every quarter the SEC data has (XBRL starts around 2009). Grey italic cells are computed here: ratios, LTM sums, and quarters worked out as year-to-date differences (for example Q4 = full year − 9 months). Shaded cells are a heatmap within each row: green better, red worse; growth rows by sign. Reported as filed: one-offs stay in. Tap a reported figure to open the SEC filing it came from.${m.vf ? ' Figures underlined in green were checked by hand against the filing named when you hover over them; the rest are read from the filings and pass the automatic checks.' : ''}</p></section>
+  ${basisSection(ctx)}
   ${segSection(ctx)}
   <section id="cf"><h2>Cash flow to FCF per share</h2>${viewsBar(m)}${table(m, CF, unit)}
     <p class="formula">FCF = cash from operations − capex (PP&amp;E + capitalized software). FCF per share uses diluted weighted-average shares.</p></section>
@@ -335,6 +337,7 @@ export function sbcSection(ctx) {
     ${viewsBar(m)}${fin ? '' : table(m, SBC_CASH, unit)}${table(m, SBC_BRIDGE, unit, {noQ: true})}
     <p class="formula">FCF = cash from operations − capex; FCF − SBC takes stock pay out as if it were paid in cash. EV ÷ (FCF − SBC) uses today's EV before operating leases and the latest FCF − SBC. The bridge runs from shares outstanding at the start of each fiscal year to the end: gross issuance = net change + shares bought back, so it includes every share issued, whatever the company tags it as; the lines under it are the ones the company tags in its equity statement, and "other" is what they leave out.</p>
     ${co.research?.dilution ? `<p class="note"><b>Your research:</b> ${esc(co.research.dilution)}</p>` : ''}
+    ${!has('shEnd') && has('sharesDiluted') ? '<p class="note">The SEC data has no total of shares outstanding at each year end (companies with several share classes, such as Visa and Mastercard, tag each class), so there is no start-to-end bridge; the diluted weighted average below is the share count to follow.</p>' : ''}
     ${split ? '' : '<p class="note">The company doesn\'t tag the number of shares it bought back, so gross issuance can\'t be split from buybacks here; the net change and the buyback spending are shown.</p>'}</section>`;
 }
 
