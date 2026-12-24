@@ -56,3 +56,21 @@ test('EV ÷ (FCF − SBC) uses EV before leases and is blank when FCF − SBC is
   m.lines.fcfAfterSbc[m.latestKey] = {v: -5};
   assert.equal(valuation(m, 400, {value: 60e6}, false).evFcfAfterSbc, null);
 });
+
+test('no cost of revenue and no inventory: DPO on cash operating costs, cycle is DSO − DPO', () => {
+  const m = model('MLM');
+  // remove cost of revenue and inventory to stand in for a payments network
+  const p = parseCompanyFacts(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/sec-MLM.json.gz', import.meta.url)))));
+  p.data.cogs = {}; p.data.inventory = {}; p.data.grossProfit = {};
+  p.data.opex = Object.fromEntries(Object.entries(p.data.revenue).map(([kk, c]) => [kk, {...c, v: (c.v ?? c) * 0.6}]));
+  const n = buildModel(p, {}), k = 'FY2025', pk = 'FY2024';
+  const V = (l, kk = k) => n.lines[l]?.[kk]?.v;
+  assert.ok(V('opex') > 0, 'the fixture has operating expenses');
+  const cash = V('opex') - (V('da') || 0) - (V('sbc') || 0);
+  {
+    assert.ok(Math.abs(V('dpo') - (V('payables') + V('payables', pk)) / 2 / cash * 365.25) < 0.01);
+    assert.equal(n.lines.dpo[k].basis, 'opex');
+    assert.ok(Math.abs(n.lines.ccc[k].v - (n.lines.dso[k].v - n.lines.dpo[k].v)) < 1e-9);
+  }
+  assert.ok(m.lines.dpo[k].basis === undefined, 'a company with cost of revenue keeps DPO on it');
+});

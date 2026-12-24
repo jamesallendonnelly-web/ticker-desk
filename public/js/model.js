@@ -290,8 +290,14 @@ export function buildModel(p, opts = {}) {
     const avgBal = (n, per) => { const a = L(n, per.key); if (!num(a)) return null; if (isQ(per.key)) return a;
       const pk = prevBalKey(per.key), b = pk ? L(n, pk) : null; return num(b) ? (a + b) / 2 : a; };
     const daysOn = (name, bal, flow) => def(name, per => { const b = avgBal(bal, per), f = L(flow, per.key); return num(b) && num(f) && f > 0 ? C(b / f * DAYS(per)) : null; });
-    daysOn('dso', 'receivables', 'revenue'); daysOn('dio', 'inventory', 'cogs'); daysOn('dpo', 'payables', 'cogs');
-    const hasInv = Object.keys(lines.inventory || {}).length > 0;
+    // With no cost of revenue (Visa, Mastercard), payables are measured against cash operating costs: operating
+    // expenses less D&A and stock pay; the WC note says so
+    def('cashOpex', per => { if (num(L('cogs', per.key))) return null; const o = L('opex', per.key); if (!num(o) || o <= 0) return null;
+      const c = o - (L('da', per.key) || 0) - (L('sbc', per.key) || 0); return c > 0 ? C(c) : null; });
+    daysOn('dso', 'receivables', 'revenue'); daysOn('dio', 'inventory', 'cogs'); daysOn('dpo', 'payables', 'cogs'); daysOn('dpoOpex', 'payables', 'cashOpex');
+    for (const k of Object.keys(lines.dpoOpex || {})) if (!num(L('dpo', k))) (lines.dpo ||= {})[k] = {...lines.dpoOpex[k], c: true, basis: 'opex'};
+    // (the forecast's own zero inventory for a service business doesn't count as having one)
+    const hasInv = Object.values(lines.inventory || {}).some(c => num(c?.v) && c.v !== 0);
     // no inventory line at all (a service business): DIO counts as zero; a gap in a company that has one leaves CCC blank
     def('ccc', per => { const s = L('dso', per.key), i = L('dio', per.key), d = L('dpo', per.key);
       return num(s) && num(d) && (num(i) || !hasInv) ? C(s + (num(i) ? i : 0) - d) : null; });

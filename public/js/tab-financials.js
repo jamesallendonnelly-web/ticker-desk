@@ -290,6 +290,7 @@ export function wcSection(ctx) {
     ${viewsBar(m)}${table(m, WC, unit)}
     <p class="formula">DSO = receivables ÷ revenue × days; DIO = inventory ÷ cost of revenue × days; DPO = payables ÷ cost of revenue × days. Years and LTM use the average of the opening and closing balances over 365.25 days; quarters use the closing balance over 91.25 days, so compare a quarter with the same quarter a year earlier. With no inventory line (a service business) the cycle is DSO − DPO. FCF = cash from operations − capex; the 3-year ratios are three years' FCF over three years' net income or EBITDA.</p>
     ${co.research?.cashConv ? `<p class="note"><b>Your research:</b> ${esc(co.research.cashConv)}</p>` : ''}
+    ${Object.values(m.lines.dpo || {}).some(c => c?.basis === 'opex') ? '<p class="note">There is no cost of revenue, so DPO is payables ÷ cash operating costs (operating expenses less D&amp;A and stock pay) × days, and there is no inventory, so DIO doesn\'t apply.</p>' : ''}
     <p class="note">Payables are the company's accounts payable line; where it tags only payables and accrued liabilities together, DPO reads high. Drift is flagged when DSO or DIO is above the same period a year earlier in two or more periods running.</p></section>`;
 }
 
