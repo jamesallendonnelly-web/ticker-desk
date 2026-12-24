@@ -175,6 +175,9 @@ export const LINES = {
   allowance: {tags: ['FinancingReceivableAllowanceForCreditLossExcludingAccruedInterest', 'FinancingReceivableAllowanceForCreditLosses', 'LoansAndLeasesReceivableAllowance']},
   securitiesAfs: {tags: ['AvailableForSaleSecuritiesDebtSecurities', 'DebtSecuritiesAvailableForSaleExcludingAccruedInterest']},
   securitiesHtm: {tags: ['HeldToMaturitySecurities', 'DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLoss', 'HeldToMaturitySecuritiesAmortizedCostAfterAllowanceForCreditLoss']},
+  // Preferred carried in paid-in capital at a nominal par (American Express from 2026): valued at shares × liquidation preference
+  prefSharesOut: {unit: 'shares', tags: ['PreferredStockSharesOutstanding']},
+  prefLiqPerShare: {unit: 'USD/shares', perShare: true, tags: ['PreferredStockLiquidationPreference', 'PreferredStockRedemptionPricePerShare']},
   preferred: {tags: ['PreferredStockValue', 'PreferredStockValueOutstanding', 'PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount', 'PreferredStockIncludingAdditionalPaidInCapital']},
   // Insurers
   premiumsEarned: {flow: true, tags: ['PremiumsEarnedNet', 'PremiumsEarnedNetPropertyAndCasualty', 'PremiumsEarnedNetLife']},

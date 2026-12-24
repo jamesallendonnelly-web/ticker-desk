@@ -112,6 +112,29 @@ export function buildModel(p, opts = {}) {
   const base = name => def(name, per => val(name, per));
 
   for (const n of Object.keys(d)) base(n);
+  // Goodwill and intangibles that a filer tags only in its 10-K (American Express's 10-Qs from 2026; its preferred liquidation value too): a quarter with
+  // equity but no figure takes the last one reported within a year, marked as carried forward
+  for (const n of ['goodwill', 'intangibles', 'prefLiqPerShare']) {
+    const bal = [...annual, ...quarters].filter(x => x.end && !x.est).sort((a, b) => a.end.localeCompare(b.end) || (quarters.includes(a) ? 1 : 0) - (quarters.includes(b) ? 1 : 0));
+    let last = null;
+    for (const x of bal) {
+      const c = (lines[n] ||= {})[x.key];
+      if (c && num(c.v)) { last = {v: c.v, end: x.end}; continue; }
+      if (!quarters.includes(x)) { last = null; continue; }     // a 10-K with no figure: it's gone
+      if (!last || !last.v || !num(L('equity', x.key))) continue;
+      if ((Date.parse(x.end) - Date.parse(last.end)) / 864e5 > 370) continue;
+      lines[n][x.key] = {v: last.v, c: true, carried: last.end};
+    }
+    if (ltm?.qs) { const lq = ltm.qs[ltm.qs.length - 1]; if (lines[n][lq] && !lines[n].LTM) lines[n].LTM = {...lines[n][lq]}; }
+  }
+  // Preferred carried inside paid-in capital at a nominal par (American Express's $1.6B Series D from 2026): take
+  // it at shares outstanding × liquidation preference, so common equity, TBVPS and ROTCE leave it out
+  def('preferred', per => {
+    const c = val('preferred', per); if (c && Math.abs(c.v) > 1e6) return c;
+    const s = L('prefSharesOut', per.key), q = L('prefLiqPerShare', per.key);
+    return num(s) && num(q) && s * q > 1e6 ? {v: s * q, c: true, basis: 'liquidation'} : c;
+  });
+
   // Fixes that need several base lines
   def('grossProfit', per => val('grossProfit', per) || (num(L('revenue', per.key)) && num(L('cogs', per.key)) ? C(L('revenue', per.key) - L('cogs', per.key)) : null));
   def('cogs', per => val('cogs', per) || (num(L('revenue', per.key)) && num(L('grossProfit', per.key)) ? C(L('revenue', per.key) - L('grossProfit', per.key)) : null));
