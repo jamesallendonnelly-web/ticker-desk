@@ -6,12 +6,12 @@ import {htmlToText, extractOutlook} from '../public/js/text.js';
 const UA = process.env.SEC_UA || 'TickerDesk personal research';
 const H = {'User-Agent': UA, 'Accept-Encoding': 'gzip, deflate'};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-// Tag survey (Dec 24, Chuck's model review): which tags carry AXP's preferred and goodwill after 2025, Visa's and
-// Mastercard's share counts, and whether Roku is in SEC's ticker list. "T" lines; facts only, read-only.
+// Tag survey (Dec 24, Chuck's model review): Rayonier's finance leases, pro forma sales, cover share counts and
+// swap assets; Progressive's insurance ratios and policies in force. "T" lines; facts only, read-only.
 {
   const facts = async cik => (await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, '0')}.json`, {headers: H})).json();
   const last = arr => [...arr].sort((a, b) => (a.end || '').localeCompare(b.end || '')).slice(-3).map(f => `${f.end}:${f.val}:${f.form}`).join(' ');
-  for (const [sym, cik, re] of [['AXP', 4962, /Preferred|Goodwill|Intangible/], ['V', 1403161, /Shares(Outstanding|Issued)|AsConverted|ConversionRate/], ['MA', 1141391, /Shares(Outstanding|Issued)/]]) {
+  for (const [sym, cik, re] of [['RYN', 52827, /FinanceLease|ProForma|EntityCommonStockSharesOutstanding|StockIssuedDuringPeriodShares|DividendsStock|InterestRateDerivativeAssets|DerivativeAssets|DerivativeFairValueOfDerivativeAsset/], ['PGR', 80661, /PolicyInForce|CombinedRatio|LossRatio|ExpenseRatio|PremiumsWritten|IncurredLoss|PriorYear|Catastroph/]]) {
     try { await sleep(300); const f = await facts(cik);
       for (const ns of ['us-gaap', 'dei', ...Object.keys(f.facts).filter(n => !['us-gaap', 'dei', 'srt', 'ifrs-full', 'invest'].includes(n))])
         for (const [tag, d] of Object.entries(f.facts[ns] || {})) if (re.test(tag)) for (const [u, arr] of Object.entries(d.units)) console.log('T', sym, ns + ':' + tag, u, arr.length, last(arr));
