@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "syncedAt": "2026-12-24T08:09:55.513Z",
+  "syncedAt": "2026-12-25T08:09:08.704Z",
   "tickers": 54
  },
  "WRBY": {
@@ -2148,7 +2148,7 @@
    ]
   },
   "kpisMonthly": {
-   "source": "Progressive monthly releases (October and November 2026, the November one dated Dec 16, 2026), as read in PGR - V2 review and model fixes - ",
+   "source": "Progressive monthly releases (October and November 2026, the November one dated Dec 16, 2026), as read in PGR - V2 review and model fixes -",
    "currency": "USD",
    "periods": [
     "2026-10",
@@ -2205,13 +2205,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Progressive targets a 96% combined ratio and returns excess capital through an annual variable dividend, paid in the first quarter.",
-    "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
-   ]
-  },
   "transcripts": [
    {
     "title": "PGR - Q3 2026 full earnings call transcript.md",
@@ -2233,7 +2226,14 @@
     "items": [],
     "kpi": null
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Progressive targets a 96% combined ratio and returns excess capital through an annual variable dividend, paid in the first quarter.",
+    "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
+   ]
+  }
  },
  "COF": {
   "name": "Capital One Financial",
@@ -2492,6 +2492,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "COF - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:33.436Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "targets": [
@@ -2528,19 +2540,7 @@
     "Your EPS path sets the efficiency ratio each year; loan growth, margin and credit costs are Claude's, from the latest quarters.",
     "Capital One now includes Discover, so year-over-year growth in 2025 and 2026 is inflated by the deal; the model starts from the combined run rate."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "COF - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:33.436Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "ALLY": {
   "name": "Ally Financial",
@@ -2564,11 +2564,16 @@
   "tam": "Ally makes about 6% of US auto loan and lease originations (6.2% in 3Q26) in a market of about $730-800B a year; its $91.6B retail portfolio is about 5.5% of US auto balances.",
   "guidance": "In 3Q26 the 2026 NIM guide was narrowed to the lower half (3.60-3.65% from 3.60-3.70%), retail NCO is tracking the 1.8-2.0% midpoint, and earning-asset growth was raised to 5-6% from 2-4%.",
   "cashConv": "DSO, DIO, DPO and FCF do not apply to a bank. Capital generated in 9M 2026 was about $622M after RWA growth, against $756M paid out in dividends and buybacks.",
-  "dilution": "Stock pay was $153M in FY2025, 21% of net income to common. Shares fell 2.6% in 9M 2026 to 300.54M, with 3.13M issued and 11.09M added to treasury, after rising about 1.0% a year in 2023-25.",
+  "dilution": "Stock pay was $153M in FY2025, 21% of net income to common. Shares fell from 337.9M at YE21 to 300.5M in 3Q26; in 9M 2026, 3.13M shares were issued and 11.09M added to treasury ($473M of buybacks).",
   "events": {
    "2026-10-20": "3Q26: adjusted EPS $1.34 and Core ROTCE 13.1%, but provision rose to $529M and 30+ DPD rose YoY; NIM guide narrowed to the low half."
   },
   "docs": [
+   {
+    "title": "ALLY (Ally Financial): Modern MBA Case Study — 2026-12-24",
+    "url": "https://docs.google.com/presentation/d/1LCFmQsB3E-Tag0oejiHIvO-Hx4NriT5lfvkvOYRXLU4/edit?usp=drivesdk",
+    "date": "2026-12-24"
+   },
    {
     "title": "ALLY - V2 review and model fixes - 2026-12-24 (valuation update)",
     "url": "https://docs.google.com/document/d/1q34e3jevfuioKGhjyIe-HwcSYxNOxlR8nyfUjIEc30E/edit?usp=drivesdk",
@@ -2603,11 +2608,6 @@
     "title": "ALLY - Q3 financial supplement.pdf",
     "url": "https://drive.google.com/file/d/1UiOofdpM2ES5qTKweG5qGK1V74c5z3s2/view?usp=drivesdk",
     "date": "2026-11-20"
-   },
-   {
-    "title": "ALLY - Q3 earnings presentation.pdf",
-    "url": "https://drive.google.com/file/d/14Qt_Uu6w6KGJSLdfVsoJYRVPYF2Isj0L/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
   "view": "Buy, moderate conviction: base value $62 ($37 downside, $75 upside), $59 weighted vs $37.22; 0.87x tangible book implies only about a 9.2% ROTCE. Buy below $55.",
@@ -2623,29 +2623,29 @@
    "CET1 is 10.2%, but only 8.0% on a simple basis that counts unrealised losses.",
    "A proposed rule would phase those losses into CET1 over five years from 2027 and could slow buybacks.",
    "Rate hikes hurt margins for 2-3 quarters before auto loans reprice.",
-   "Growth has leaned on brokered deposits, up $7.3B YoY to 8.0% of the total."
+   "Growth has leaned on brokered deposits, up $7.3B YoY; the case study's warning line is 10-12% of liabilities if retail deposits stay flat."
   ],
   "watch": [
    "FY2027 guidance on January 22: retail charge-offs, margin path under hikes and buyback pace.",
-   "Retail auto charge-offs (1.89% in 3Q26) and 30+ day delinquency (4.02%).",
+   "Retail auto charge-offs (1.89% in 3Q26) and 30+ day delinquency (4.02%); the case study says the thesis breaks above 2.40% and 4.50%.",
    "The final Basel III rule on unrealised losses.",
    "RWA growth, which sets how much capital is left for buybacks."
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-22)",
-    "value": "$37.22"
+    "label": "Price (2026-12-24) (secondary)",
+    "value": "$38.25; review used $37.22"
    },
    {
     "label": "P/TBV (3Q26 TBVPS $42.61)",
-    "value": "0.87x"
+    "value": "0.90x at $38.25; 0.87x at $37.22"
    },
    {
-    "label": "P/E FY2026E / FY2027E",
+    "label": "P/E FY2026E / FY2027E, at $37.22",
     "value": "8.0x / 6.1x"
    },
    {
-    "label": "Market cap",
+    "label": "Market cap, at $37.22",
     "value": "$11,186M"
    },
    {
@@ -3401,12 +3401,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Visa's fiscal year ends in September."
-   ]
-  },
   "transcripts": [
    {
     "title": "AXP - Q3 2026 full earnings call transcript.md",
@@ -3441,7 +3435,13 @@
     "items": [],
     "kpi": null
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Visa's fiscal year ends in September."
+   ]
+  }
  },
  "MA": {
   "name": "Mastercard",
@@ -6036,6 +6036,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "RYN - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:30.877Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -6051,19 +6063,7 @@
     "Rayonier is a timber REIT, so FFO (net income plus depletion and depreciation) is the earnings figure that matters; the page shows it next to EPS.",
     "Land sales are lumpy and sit inside revenue."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "RYN - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:30.877Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "MLM": {
   "name": "Martin Marietta Materials",
