@@ -162,7 +162,7 @@ function restatedNote(m) {
     const yr = r.changes.filter(c => (Date.parse(c.end) - Date.parse(c.start)) / 864e5 > 350).sort((a, b) => Math.abs(b.to - b.from) - Math.abs(a.to - a.from))[0];
     const years = [...new Set(r.changes.map(c => c.end.slice(0, 4)))].sort();
     const fl = [...new Set(r.forms)].map(f => f + 's').join(' and ').replace(/(10-[KQ])s(?=$| and)/g, (x, f) => r.forms.filter(y => y === f).length > 1 ? f + 's' : f);
-    return `${r.start !== r.end ? `The ${fl} filed ${dateFmt(r.start)} to ${dateFmt(r.end)}` : `The ${fl} filed ${dateFmt(r.end)}`} restated ${years.length > 1 ? years[0] + '–' + years.at(-1) : years[0]}${yr ? `: revenue for ${yr.end.slice(0, 4)} went from ${fmt.money(yr.from)} to ${fmt.money(yr.to)}` : ''}${Math.abs((yr?.to ?? 0) - (yr?.from ?? 0)) > 0.05 * Math.abs(yr?.from || 1) ? ', most likely a business moved to discontinued operations' : ''}.`;
+    return `${r.start !== r.end ? `The ${esc(fl)} filed ${dateFmt(r.start)} to ${dateFmt(r.end)}` : `The ${esc(fl)} filed ${dateFmt(r.end)}`} restated ${esc(years.length > 1 ? years[0] + '–' + years.at(-1) : years[0])}${yr ? `: revenue for ${yr.end.slice(0, 4)} went from ${fmt.money(yr.from)} to ${fmt.money(yr.to)}` : ''}${Math.abs((yr?.to ?? 0) - (yr?.from ?? 0)) > 0.05 * Math.abs(yr?.from || 1) ? ', most likely a business moved to discontinued operations' : ''}.`;
   });
   const held = (m.held || []).filter(h => !h.fixed), fixed = (m.held || []).filter(h => h.fixed);
   const by = list => Object.entries(list.reduce((o, h) => ((o[h.line] ||= []).push(lab(h.key)), o), {})).map(([l, ks]) => `${LNAME[l] || l} for ${ks.join(', ')}`).join('; ');

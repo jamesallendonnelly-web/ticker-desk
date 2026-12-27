@@ -18,7 +18,7 @@ import {$, ago, esc, etTime, num, salesOnly, showKpis, store, tipify} from './ui
 import {st} from './state.js';
 import {watchSummary, nextResults, newSince} from './watch.js';
 // what the tabs reach back for through state.js (function declarations are hoisted)
-Object.assign(st, {redraw});
+Object.assign(st, {redraw: () => redraw(true)});   // a redraw you asked for (an edit) never waits
 
 let MODELS = {};          // ticker -> link to a hand-built model page (models.json)
 fetch('/models.json').then(r => r.ok ? r.json() : {}).then(j => { MODELS = j || {}; if (!/^#\/([tc]\/|s\b)/.test(location.hash)) showHome(); }).catch(() => {});
@@ -46,7 +46,7 @@ function renderSug() {
   sug.hidden = false; input.setAttribute('aria-expanded', 'true');
   input.setAttribute('aria-activedescendant', sel >= 0 ? 'o' + sel : '');
 }
-function hideSug() { sug.hidden = true; items = []; input.setAttribute('aria-expanded', 'false'); }
+function hideSug() { sug.hidden = true; items = []; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
 let deb;
 input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(suggest, 120); });
 input.addEventListener('keydown', e => {
@@ -80,8 +80,9 @@ function route() {
     // the same company on another tab: draw that tab from what's already worked out
     if (current?.sym === raw && onPage(raw)) { if (!pendingSec) window.scrollTo({top: 0, behavior: 'instant'}); render(current); return; }
     resolveSym(raw).catch(() => canonSym(raw)).then(sym => {
-      if (sym !== raw) location.replace(tabHref(sym, tab));   // BRK-B, BRKB -> BRK.B
-      else if (onPage(raw)) showCompany(raw);
+      if (!onPage(raw)) return;   // moved on while the name was looked up: don't pull the page back
+      if (sym !== raw) location.replace(tabHref(sym, tabNow()));   // BRK-B, BRKB -> BRK.B
+      else showCompany(raw);
     });
   }
   else if (/^#\/s\b/.test(location.hash)) showScreen();
@@ -210,7 +211,8 @@ async function runDeep(co, fresh) {
   const sym = co.sym; if (deepRunning.has(sym)) return; deepRunning.add(sym);
   setDeepNote('Reading the last 40 earnings releases, 5 years of insider filings, the proxy and past annual reports…');
   let last = 0;
-  const redraw = (force) => { if (!onPage(sym) || current?.sym !== sym) return; const t = Date.now(); if (!force && t - last < 1500) return; last = t;
+  const redraw = (force) => { if (!onPage(sym) || current?.sym !== sym) return; if (editing()) { document.activeElement.addEventListener('blur', () => redraw(true), {once: true}); return; }
+    const t = Date.now(); if (!force && t - last < 1500) return; last = t;
     const y = window.scrollY; render(current); window.scrollTo(0, y); };
   try {
     const d = await loadDeep(co, {fresh, prev: co, onStep: part => { co.deep = {...(co.deep || {}), ...part}; redraw(false); }});
@@ -300,8 +302,9 @@ function sectionsOf(ctx) {
     S('research', [(co.research || researchLock.locked) && ['mine', 'Your research']], () => researchSection(ctx)
       || `<section id="mine"><h2>Your research</h2><p class="note">No notes in your Stock Research folder for ${esc(co.sym)} yet.</p></section>`),
     S('research', [['ev', 'Events']], () => eventsSection(ctx)),
-    S('research', [ownersSection(ctx) && ['own', 'Holders']], () => ownersSection(ctx)),
-    S('research', [insidersSection(ctx) && ['ins', 'Insiders']], () => insidersSection(ctx)),
+    // (jump-bar entries whose section isn't on the page are dropped when it's drawn, so these needn't be built to ask)
+    S('research', [['own', 'Holders']], () => ownersSection(ctx)),
+    S('research', [['ins', 'Insiders']], () => insidersSection(ctx)),
     S('research', [['pay', 'Pay']], () => paySection(ctx)),
     S('sources', [ctx.checks.length && ['chk', 'Checks']], () => checksSection(ctx)),
     S('sources', [co.stm?.src && ['tags', 'Tag map']], () => tagMapSection(co)),
@@ -324,7 +327,11 @@ function goSec(id) {
 
 // Redraws asked for while one is pending are folded into one, keeping the scroll position
 let redrawQ = 0;
-function redraw() {
+// A field you're typing in (a model or DCF input): a background redraw waits until you leave it, since redrawing
+// the page would drop what you've typed and close the phone's keyboard
+const editing = () => { const a = document.activeElement; return !!(a?.closest?.('#app') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)); };
+function redraw(user) {
+  if (!user && editing()) { document.activeElement.addEventListener('blur', () => redraw(), {once: true}); return; }
   if (redrawQ) return;
   redrawQ = requestAnimationFrame(() => { redrawQ = 0; if (!current || !onPage(current.sym)) return; const y = window.scrollY; render(current); window.scrollTo(0, y); });
 }
@@ -464,11 +471,12 @@ const KEYS = [['/', 'Search for a ticker'], ['1 to 6', 'Overview, Financials, Va
   ['e', 'Download the model (Excel)'], ['h', 'Home and watchlist'], ['?', 'Show or hide this list'], ['Esc', 'Close']];
 function keyHelp(show) {
   let d = $('#keyhelp');
-  if (!show) { d?.remove(); return; }
+  if (!show) { const back = d?._back; d?.remove(); back?.focus?.(); return; }   // focus goes back where it was
   if (d) return;
   d = document.createElement('div'); d.id = 'keyhelp'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Keyboard shortcuts');
+  d.tabIndex = -1; d._back = document.activeElement;
   d.innerHTML = `<p class="dwh">Keyboard shortcuts</p><table>${KEYS.map(([k, t]) => `<tr><th scope="row"><kbd>${esc(k)}</kbd></th><td>${esc(t)}</td></tr>`).join('')}</table>`;
-  d.addEventListener('click', () => keyHelp(false)); document.body.append(d);
+  d.addEventListener('click', () => keyHelp(false)); document.body.append(d); d.focus();
 }
 document.addEventListener('keydown', e => {
   const el = e.target, typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
@@ -519,9 +527,11 @@ function watchBars() {
   if (typeof ResizeObserver === 'function') { barObs = new ResizeObserver(sizeBars); for (const el of document.querySelectorAll('.bar,.nav')) barObs.observe(el); }
 }
 // Fade the jump bar's edge wherever more tabs are past it
+let edgeOff = null;   // the window resize listener of the current jump bar (one at a time, not one per render)
 function edgeFade(row) {
   const f = () => { row.classList.toggle('ml', row.scrollLeft > 4); row.classList.toggle('mr', row.scrollLeft + row.clientWidth < row.scrollWidth - 4); };
-  row.addEventListener('scroll', f, {passive: true}); addEventListener('resize', f, {passive: true}); f();
+  if (edgeOff) removeEventListener('resize', edgeOff);
+  edgeOff = f; row.addEventListener('scroll', f, {passive: true}); addEventListener('resize', f, {passive: true}); f();
 }
 function spy() {
   if (spyOn) removeEventListener('scroll', spyOn);
