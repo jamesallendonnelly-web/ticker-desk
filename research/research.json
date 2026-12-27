@@ -1,7 +1,8 @@
 {
  "_meta": {
   "syncedAt": "2026-12-25T08:09:08.704Z",
-  "tickers": 54
+  "tickers": 54,
+  "driveCheckedAt": "2026-12-27T06:41:53.497Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -9138,6 +9139,11 @@
   },
   "newDocs": [
    {
+    "title": "FLNC - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1_L0b-e6Yl6qGXhaK2gTQz3XgYQzozvSWTDlJ3vPRH8g/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   },
+   {
     "title": "FLNC - Initiation research - 2026-12-07",
     "url": "https://docs.google.com/document/d/1c0bvKf-XbhZq8iKeNi4hfTLCdNkH7egDudZN4ATJN2Q/edit?usp=drivesdk",
     "date": "2026-12-08"
@@ -9348,7 +9354,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "TDW - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1wQN_XPzd0wMOuJQ0NMl3pggTXX1Jg2TNLKNNB-oWf2E/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "SFM": {
   "name": "Sprouts Farmers Market, Inc.",
@@ -9545,7 +9558,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "SFM - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1ttvviWiluy1NdbIgXS_3QkfKMHmYB2m5-3gfUGGaMtk/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "FPS": {
   "name": "Forgent Power Solutions, Inc.",
@@ -9726,7 +9746,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "FPS - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1u-m5PutSxW_4eKU3I7ZMAKISGy84VvZZlhqEchHJvzU/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "RICK": {
   "name": "RCI Hospitality Holdings",
@@ -10082,7 +10109,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "CLST - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/19s-_nsbwLv7T0qw7pXVl1A1FNQCBLRbKXxdwUl9LtOg/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "VVV": {
   "name": "Valvoline Inc.",
@@ -10245,7 +10279,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "VVV - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1s50IujkaR3BVGYoEXMeJoiSKl8K1n4tvrTGc0YBipUY/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "LAD": {
   "name": "Lithia Motors, Inc. (Lithia & Driveway)",
@@ -10448,7 +10489,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "LAD - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/110fQeK9BeHlg7LnFtO8ZYKL5sLS9qSW9QOGrp5T4x_Q/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "DKNG": {
   "name": "DraftKings Inc.",
@@ -10643,7 +10691,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "DKNG - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1wEd8PsbePVbrbFBMAAB4vFfUxif0Ypo-w_kDM6kkHMo/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "AMZN": {
   "name": "Amazon.com, Inc.",
@@ -10858,7 +10913,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "AMZN - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1KUZM1pkckICaKdrJ2a6AJowl5yivF9TWjDaEJhP6ORQ/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "ASO": {
   "name": "Academy Sports and Outdoors, Inc.",
@@ -11056,7 +11118,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "ASO - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1moHkXQqrZNbvxUSEbmTFR_HVRuwAyByFtZkbO890mp4/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "RDDT": {
   "name": "Reddit, Inc.",
@@ -11518,7 +11587,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "CLMT - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1ubxAf6JXxuBZMqkK4RapjsMqrXVMw1g63GlysMbBxQg/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "FHN": {
   "name": "First Horizon Corporation",
@@ -11728,7 +11804,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "FHN - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1358COBlvNN8rMyVnIfb9hymdUUBQ9-jUpCs9_0MOqdw/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "BABA": {
   "name": "Alibaba Group Holding Ltd",
@@ -11910,7 +11993,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "BABA - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1nSgIBtqzGQcEh2gDBLJamANYkIoON_z2B6nZ63TgVN0/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "SPOT": {
   "name": "Spotify Technology S.A.",
@@ -12115,7 +12205,14 @@
      ]
     }
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "SPOT - V2 gap-fill addendum - 2026-12-27",
+    "url": "https://docs.google.com/document/d/1Zu6NKSHCAv4wZEueHaqWGUoxEWZOQjDHT8Q3QIE-Fs0/edit?usp=drivesdk",
+    "date": "2026-12-27"
+   }
+  ]
  },
  "ROKU": {
   "name": "Roku, Inc.",
