@@ -22,3 +22,18 @@ test('ROE is on common equity, the same basis as net income to common and ROTCE'
   const prev = m.annual.filter(a => !a.est).at(-2).key;
   assert.ok(Math.abs(v('avgEquity') - (v('commonEquity') + v('commonEquity', prev)) / 2) < 1);
 });
+
+const parse = t => parseCompanyFacts(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`./fixtures/sec-${t}.json.gz`, import.meta.url)))));
+
+test('a June quarter end is Q2 even when the year has only two quarter ends, and no six-month "Q4" is made', () => {
+  const p = parse('ALLYQ-scale');
+  const jun = p.quarters.find(q => q.end === '2009-06-30');
+  assert.ok(jun, 'the June 2009 end is a quarter'); assert.equal(jun.q, 2);
+  const dec = p.quarters.find(q => q.end === '2009-12-31');
+  if (dec) assert.equal(p.data.netIncome?.[dec.key]?.d, undefined, 'Dec 2009 is not FY minus H1');
+});
+
+test('no temporary-equity plug when the balance sheet balances on parent equity', () => {
+  const p = parse('TPB');
+  for (const k of ['Q1-2020', 'Q2-2020', 'Q3-2020']) assert.equal(p.data.tempEquity?.[k]?.c ? p.data.tempEquity[k].v : undefined, undefined, k);
+});

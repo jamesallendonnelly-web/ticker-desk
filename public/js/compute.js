@@ -35,7 +35,9 @@ export function computeCtx(co0, o = {}) {
   const p = rec.stm, px = co.price, cur = p?.currency || px?.currency || 'USD';
   const type = co.type || 'standard';
   const fd = co.capital && px ? buildFdso(co.capital, px.last) : null;
-  const shares = fd?.total > 0 ? {value: fd.total, basis: 'fully diluted, built here', date: fd.date} : p?.shares;
+  // A traded share class (Berkshire's B) with no fully diluted count built: the filing's own count may be in another
+  // class's units (Berkshire reports Class A equivalents, 1,500 B each), so no market cap beats one 1,500x too small
+  const shares = fd?.total > 0 ? {value: fd.total, basis: 'fully diluted, built here', date: fd.date} : (cls ? null : p?.shares);
   // Period conventions, then the forecast: estimate periods added to the statements, so every section reads them
   const cv = p ? conventions(p) : null;
   const fcRun = p ? runForecast(co, p, cv, type, deep, o) : null;

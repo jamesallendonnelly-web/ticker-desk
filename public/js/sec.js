@@ -704,11 +704,14 @@ export function parseCompanyFacts(json) {
   const annual = fys.map(f => ({key: 'FY' + f.fy, label: 'FY' + String(f.fy).slice(-2), fy: f.fy, start: f.start, end: f.end}));
   const quarters = [];
   for (const y of years) {
-    const n = y.quarters.length, offset = y.partial ? 0 : 4 - n;   // a complete year with < 4 ends: the oldest are missing
+    const n = y.quarters.length, offset = y.partial ? 0 : 4 - n;   // fallback: a complete year with < 4 ends, the oldest missing
+    // Quarters numbered by days from the year start (a half-year filer's June end is Q2, not Q3), when that order holds
+    const byDays = y.quarters.map(end => Math.min(4, Math.max(1, Math.round(dur(y.start, end) / 91.3))));
+    const okDays = byDays.every((x, i) => i === 0 || x > byDays[i - 1]);
     y.quarters.forEach((end, i) => {
-      const qn = i + 1 + offset;
+      const qn = okDays ? byDays[i] : i + 1 + offset;
       quarters.push({key: `Q${qn}-${y.fy}`, label: `${qn}Q${String(y.fy).slice(-2)}`, fy: y.fy, q: qn, end,
-        yStart: y.start, prevEnd: i > 0 ? y.quarters[i - 1] : null, first: i === 0 && offset === 0});
+        yStart: y.start, prevEnd: i > 0 ? y.quarters[i - 1] : null, first: i === 0 && qn === 1});
     });
   }
 
@@ -756,7 +759,7 @@ export function parseCompanyFacts(json) {
           if (def.perShare || def.avg) return null;      // per-share and average counts can't be differenced
           const cum = q.q === 1 ? null : pick(srcs, q.yStart, q.end, true, 12);
           const prevQ = q.prevEnd ? quarters.find(x => x.fy === q.fy && x.end === q.prevEnd) : null;
-          if (cum == null || !prevQ) return null;
+          if (cum == null || !prevQ || prevQ.q !== q.q - 1) return null;   // a gap of more than one quarter is not a quarter
           const prevE = prevQ.q === 1 ? null : pickE(srcs, q.yStart, prevQ.end, true, 12);
           const prevCum = prevQ.q === 1 ? (row[prevQ.key]?.v ?? null) : prevE?.val ?? null;
           if (prevCum == null) return null;
@@ -904,6 +907,7 @@ export function parseCompanyFacts(json) {
   for (const per of [...annual, ...quarters]) {
     const k = per.key, le = data.liabAndEquity?.[k]?.v, l = data.liabilities?.[k]?.v, e = (data.equityTotal?.[k] ?? data.equity?.[k])?.v;
     if (![le, l, e].every(Number.isFinite) || data.tempEquity?.[k]) continue;
+    const pe = data.equity?.[k]?.v; if (Number.isFinite(pe) && Math.abs(le - l - pe) <= 0.005 * Math.abs(le)) continue;   // balances on parent equity: the total is off, not a missing mezzanine line
     const gap = le - l - e;
     if (gap > 0.01 * Math.abs(le)) (data.tempEquity || (data.tempEquity = {}))[k] = {v: gap, c: true};
   }
