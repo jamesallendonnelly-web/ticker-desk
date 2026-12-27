@@ -33,3 +33,10 @@ test('research goes to a signed-in person, not to a service token', async () => 
   assert.equal(personOf(enc({alg: 'RS256'}) + '.' + enc({iss, common_name: 'abc.access', email: ''}) + '.x'), null);
   assert.equal(personOf('garbage'), null);
 });
+
+test('several audience tags (production and previews) may be set; none set accepts no one', async () => {
+  const {jwt, keys} = await make({iss, aud: ['app2'], exp: now + 600});
+  assert.equal(await verifyAccess(jwt, 'team', 'app1, app2', now, keys), true);
+  assert.equal(await verifyAccess(jwt, 'team', 'app1', now, keys), false);
+  assert.equal(await verifyAccess(jwt, 'team', '', now, keys), false);
+});

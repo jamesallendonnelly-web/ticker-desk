@@ -96,7 +96,7 @@ export async function onRequestGet(ctx) {
   if (!['rf', 'chart', 'max', 'quote', 'fx', 'si'].includes(f)) return json({error: 'unknown f'}, 400);
   const L = loaders(f, s);
   if (!L.length) return json({error: 'no source for this symbol'}, 404);
-  if (p.has('debug')) return debug(L);
+  if (p.has('debug') && (ctx.data?.who === 'service' || !(ctx.env?.ACCESS_TEAM || '').trim())) return debug(L);   // the GitHub checks only
   const key = f === 'rf' ? 'px:rf' : `px:${f}:${s}`;
   // Prices change all day, so they live in the edge cache, not the KV store with its daily write allowance.
   return stored(ctx, key, f === 'rf' || f === 'fx' ? 6 * 3600 : f === 'max' || f === 'si' ? 12 * 3600 : f === 'chart' ? 2 * 3600 : 15 * 60, () => first(L), {edge: true});

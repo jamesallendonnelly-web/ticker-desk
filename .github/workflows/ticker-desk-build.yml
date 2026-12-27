@@ -38,8 +38,13 @@ jobs:
       - name: Bring in the pages built before
         run: |
           mkdir -p "$RUNNER_TEMP/co"
-          if git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages 2>/dev/null; then
+          # The save step force-pushes this folder as the whole branch, so a fetch that failed quietly would wipe
+          # every page not rebuilt in this run. ls-remote fails on a network error; empty means no branch yet.
+          refs=$(git ls-remote origin refs/heads/co-pages)
+          if [ -n "$refs" ]; then
+            git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages
             git archive origin/co-pages | tar -x -C "$RUNNER_TEMP/co"
+            echo "before=$(ls "$RUNNER_TEMP/co" | grep -c '\.json$' || true)" >> "$GITHUB_ENV"
           fi
           echo "pages so far: $(ls "$RUNNER_TEMP/co" | grep -c '\.json$' || true)"
       - name: Names opened on the site that have no page yet
@@ -86,6 +91,8 @@ jobs:
           built=$(cat "$RUNNER_TEMP/co/built.txt"); rm -f "$RUNNER_TEMP/co/built.txt"
           [ -z "$built" ] && { echo "nothing new"; exit 0; }
           cd "$RUNNER_TEMP/co"
+          now=$(ls | grep -c '\.json$' || true)
+          if [ -n "$before" ] && [ "$now" -lt $((before * 9 / 10)) ]; then echo "::error::Only $now pages against $before before; not replacing the branch"; exit 1; fi
           git init -q && git checkout -q -b co-pages && git add -A
           git -c user.name="Ticker Desk build" -c user.email=noreply@anthropic.com commit -qm "Company pages: $built"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" co-pages

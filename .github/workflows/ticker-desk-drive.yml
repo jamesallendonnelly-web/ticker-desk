@@ -72,7 +72,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/research.json
           git commit -m "Drive check: newer documents and new company folders"
-          git push origin HEAD:main
+          git pull -q --rebase origin main && git push origin HEAD:main   # anything pushed to main during the run first
           # A push made with this token doesn't start workflows, so start the deploy directly
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/ticker-desk.yml/dispatches" -f ref=main
       - name: Phone alert if this run failed (main branch only; at most one a day per workflow)

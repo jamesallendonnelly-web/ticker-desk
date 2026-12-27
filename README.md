@@ -35,7 +35,7 @@ Pushing the `main` branch runs `.github/workflows/ticker-desk.yml`: offline test
 `wrangler pages deploy public` to the Pages project `td-a36557b4`, then a smoke test of the live site.
 It reuses the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, binds the KV
 namespace `td-store` (made once in the Cloudflare account), and writes `wrangler.toml` (the KV binding and `SEC_UA`) at deploy time.
-If that binding fails, it deploys without it and the site saves copies in Cloudflare's edge cache instead.
+If the deploy fails it is retried up to three times and never redeployed without the KV binding; if all tries fail, the last good deploy stays live.
 A Monday run redeploys so the saved SEC ticker list stays current.
 
 ## Keeping it private

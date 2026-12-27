@@ -88,13 +88,24 @@ jobs:
         id: kv
         run: echo "id=3366ffb339624f2c9169ae69dc2ad96e" >> "$GITHUB_OUTPUT"
       - name: Company pages built ahead of time (co-pages branch, made by ticker-desk-build.yml)
-        continue-on-error: true
         run: |
           mkdir -p public/data/co
-          if git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages 2>/dev/null; then
+          # A failed fetch stops the deploy (the live site keeps its pages) rather than shipping none:
+          # ls-remote fails on a network error, and an empty answer means the branch doesn't exist yet
+          refs=$(git ls-remote origin refs/heads/co-pages)
+          if [ -n "$refs" ]; then
+            git fetch -q --depth=1 origin co-pages:refs/remotes/origin/co-pages
             git archive origin/co-pages | tar -x -C public/data/co
           fi
           echo "company pages: $(ls public/data/co | grep -c '\.json$' || true)"
+      - name: Carry over data files a source failed to give today (from the live site, so a deploy never drops them)
+        if: ${{ github.ref_name == 'main' }}
+        run: |
+          AH=(); if [ -n "$TD_ACCESS_ID" ]; then AH=(-H "CF-Access-Client-Id: $TD_ACCESS_ID" -H "CF-Access-Client-Secret: $TD_ACCESS_SECRET"); fi
+          for f in data/calls.json data/naic.json data/rates.json data/commodities.json data/h8.csv; do
+            [ -s "public/$f" ] && continue
+            if curl -sf "${AH[@]}" -o "public/$f" "https://${PROJECT}.pages.dev/$f" && [ -s "public/$f" ]; then echo "::warning::$f carried over from the live site"; else rm -f "public/$f"; fi
+          done
       - name: Write the Pages config
         env:
           KV_ID: ${{ steps.kv.outputs.id }}
@@ -111,11 +122,13 @@ jobs:
           cat wrangler.toml
       - name: Deploy to Cloudflare Pages
         run: |
-          if ! wrangler pages deploy --project-name="$PROJECT" --branch="${{ github.ref_name }}" --commit-dirty=true; then
-            echo "::warning::Deploy with the KV store failed; deploying without it (edge cache only)."
-            sed -i '/kv_namespaces/,$d' wrangler.toml
-            wrangler pages deploy --project-name="$PROJECT" --branch="${{ github.ref_name }}" --commit-dirty=true
-          fi
+          # Retried; never redeployed without the KV store, which would quietly switch off saved companies, the
+          # build queue and alerts. If all three tries fail the run fails and the last good deploy stays live.
+          for i in 1 2 3; do
+            wrangler pages deploy --project-name="$PROJECT" --branch="${{ github.ref_name }}" --commit-dirty=true && exit 0
+            echo "::warning::Deploy try $i failed"; sleep $((i * 20))
+          done
+          exit 1
       - name: Smoke test the live site
         if: ${{ !startsWith(github.ref_name, 'td-') }}
         run: |

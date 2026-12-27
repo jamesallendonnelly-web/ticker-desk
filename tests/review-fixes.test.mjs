@@ -37,3 +37,22 @@ test('no temporary-equity plug when the balance sheet balances on parent equity'
   const p = parse('TPB');
   for (const k of ['Q1-2020', 'Q2-2020', 'Q3-2020']) assert.equal(p.data.tempEquity?.[k]?.c ? p.data.tempEquity[k].v : undefined, undefined, k);
 });
+
+test('alerts: a failed send frees its key so the alert can go again', async () => {
+  const {sendAlert} = await import('../lib/alert.js');
+  const m = new Map(), kv = {get: async k => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, delete: async k => { m.delete(k); }};
+  const env = {TD: kv, ALERT_ENDPOINT: 'https://ntfy.sh/td-test'};
+  const now = Date.parse('2026-12-27T12:00:00Z');
+  const bad = await sendAlert(env, {kind: 'job', key: 'x', title: 't', text: 'a'}, {now, fetchFn: async () => ({ok: false, status: 502})});
+  assert.equal(bad.sent, false);
+  const good = await sendAlert(env, {kind: 'job', key: 'x', title: 't', text: 'a'}, {now, fetchFn: async () => ({ok: true, status: 200})});
+  assert.equal(good.sent, true);
+});
+
+test('data functions refuse requests with no sign-in when Access is configured', async () => {
+  const {onRequest} = await import('../functions/api/_middleware.js');
+  const mk = url => ({request: new Request(url), env: {ACCESS_TEAM: 'team', ACCESS_AUD: 'x'}, data: {}, next: async () => new Response('ok')});
+  assert.equal((await onRequest(mk('https://abc.td-a36557b4.pages.dev/api/sec?f=tickers'))).status, 403);
+  assert.equal(await (await onRequest(mk('https://abc.td-a36557b4.pages.dev/api/research'))).text(), 'ok', 'research checks itself');
+  assert.equal(await (await onRequest({...mk('https://x/api/px?f=rf'), env: {}})).text(), 'ok', 'no Access configured: unchanged');
+});
