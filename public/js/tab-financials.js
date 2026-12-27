@@ -335,7 +335,7 @@ export function sbcSection(ctx) {
   const split = ys.some(y => num(L('shIssued', y.key)));
   return `<section id="sbc"><h2>SBC and dilution</h2>${lead.length ? `<p class="lead">${lead.join(' ')}</p>` : ''}
     ${viewsBar(m)}${fin ? '' : table(m, SBC_CASH, unit)}${table(m, SBC_BRIDGE, unit, {noQ: true})}
-    <p class="formula">FCF = cash from operations − capex; FCF − SBC takes stock pay out as if it were paid in cash. EV ÷ (FCF − SBC) uses today's EV before operating leases and the latest FCF − SBC. The bridge runs from shares outstanding at the start of each fiscal year to the end: gross issuance = net change + shares bought back, so it includes every share issued, whatever the company tags it as; the lines under it are the ones the company tags in its equity statement, and "other" is what they leave out.</p>
+    <p class="formula">FCF = cash from operations − capex (levered: after interest paid, so EV over it mixes an enterprise value with an equity cash flow, and reads high for a company with much debt); FCF − SBC takes stock pay out as if it were paid in cash. EV ÷ (FCF − SBC) uses today's EV before operating leases and the latest FCF − SBC. The bridge runs from shares outstanding at the start of each fiscal year to the end: gross issuance = net change + shares bought back, so it includes every share issued, whatever the company tags it as; the lines under it are the ones the company tags in its equity statement, and "other" is what they leave out.</p>
     ${co.research?.dilution ? `<p class="note"><b>Your research:</b> ${esc(co.research.dilution)}</p>` : ''}
     ${!has('shEnd') && has('sharesDiluted') ? '<p class="note">The SEC data has no total of shares outstanding at each year end (companies with several share classes, such as Visa and Mastercard, tag each class), so there is no start-to-end bridge; the diluted weighted average below is the share count to follow.</p>' : ''}
     ${split ? '' : '<p class="note">The company doesn\'t tag the number of shares it bought back, so gross issuance can\'t be split from buybacks here; the net change and the buyback spending are shown.</p>'}</section>`;
@@ -464,14 +464,14 @@ export function typeSection({co, m}, s) {
 }
 
 export function roicSection(m) {
-  const R = [['NOPAT (EBIT × 75%)', 'nopat', 'm'], ['Average invested capital', 'avgIC', 'm'], ['ROIC', 'roic', 'pct', 'total', 'level'],
+  const R = [[`NOPAT (EBIT × ${100 - TAX * 100}%)`, 'nopat', 'm'], ['Average invested capital', 'avgIC', 'm'], ['ROIC', 'roic', 'pct', 'total', 'level'],
     ['#ROIC broken into its parts', null], ['EBIT margin', 'ebitMargin', 'pct', 'ratio', 'level'], ['× (1 − tax rate)', 'taxKeep', 'pct', 'ratio', ''], ['× asset turnover (revenue ÷ avg assets)', 'assetTurn', 'x', 'ratio', 'level'],
     ['× assets ÷ invested capital', 'capLev', 'x', 'ratio', ''], ['= ROIC (product)', 'roicProduct', 'pct', 'total', 'level'],
     ['#Lease-adjusted (operating leases in capital, lease interest out of costs)', null], ['NOPAT on EBIT + lease interest', 'nopatLeaseAdj', 'm'],
     ['Average invested capital + leases', 'avgICLeaseAdj', 'm'], ['Lease-adjusted ROIC', 'roicLeaseAdj', 'pct', 'total', 'level']];
   const k = m.latestKey, L = n => m.lines[n]?.[k]?.v;
   const dec = [L('ebitMargin'), L('assetTurn'), L('capLev'), L('roicProduct')].every(num)
-    ? `<div class="decomp"><span>${m.ltm ? 'LTM' : 'Latest year'}:</span> <b>${fmt.pct(L('ebitMargin'))}</b> EBIT margin × <b>75%</b> × <b>${f2.format(L('assetTurn'))}x</b> turnover × <b>${f2.format(L('capLev'))}x</b> assets ÷ IC = <b class="${L('roicProduct') >= 0 ? 'up' : 'dn'}">${fmt.pct(L('roicProduct'))}</b> ROIC</div>` : '';
+    ? `<div class="decomp"><span>${m.ltm ? 'LTM' : 'Latest year'}:</span> <b>${fmt.pct(L('ebitMargin'))}</b> EBIT margin × <b>${100 - TAX * 100}%</b> × <b>${f2.format(L('assetTurn'))}x</b> turnover × <b>${f2.format(L('capLev'))}x</b> assets ÷ IC = <b class="${L('roicProduct') >= 0 ? 'up' : 'dn'}">${fmt.pct(L('roicProduct'))}</b> ROIC</div>` : '';
   const cards = m.incr.map(w => `<div class="inc"><div class="il">${esc(w.label)}</div><div class="iv${num(w.v) && w.v < 0 ? ' neg' : ''}">${num(w.v) ? fmt.pct(w.v) : 'n/m'}</div><div class="is">ΔNOPAT ${fmt.m(w.dN)} · Δcapital ${fmt.m(w.dC)}</div></div>`).join('');
   return `<section id="roic"><h2>ROIC and incremental ROIC</h2>${dec}${table(m, R, st.lastCtx?.cur || 'USD', {noQ: true})}
     ${cards ? `<h3>Incremental ROIC</h3><div class="incs">${cards}</div>` : ''}

@@ -2,7 +2,8 @@
 // Year 1 starts from LTM. Revenue growth g1 holds for years 1–5 and fades in a straight line to the
 // terminal rate by year 10. Operating margin moves in a straight line from today's to the target by
 // year 5, then holds. Reinvestment = Δrevenue ÷ sales-to-capital. Terminal value assumes ROIC = WACC,
-// so terminal reinvestment rate = g ÷ WACC. Value per share = (operating value + cash − debt) ÷ shares.
+// so terminal reinvestment rate = g ÷ WACC. Value per share = (operating value − net claims) ÷ shares, where net claims are model.js claimsOf: debt,
+// preferred, minority interests and temporary equity, less cash and non-operating investments.
 
 export function dcf(inp) {
   const {rev0, margin0, g1, gT, mT, s2c, wacc, tax = 0.25, netCash, shares} = inp;
@@ -55,11 +56,11 @@ export function defaultCases(m, ctx) {
   const k = m.latestKey, L = (n, kk = k) => m.lines[n]?.[kk]?.v, B = (n, kk) => m.lines[n]?.[kk]?.b || 0;
   // Start from pro forma LTM revenue when an acquisition closed inside the LTM window and moves revenue by more
   // than 5%: the balance sheet (debt, shares) already carries the whole deal, reported LTM revenue only part of it.
+  const a = m.allAnnual;
   const pf = m.proForma, repLTM = L('revenue');
   const usePF = !!(pf && num(pf.v) && num(repLTM) && repLTM > 0 && Math.abs(pf.v / repLTM - 1) > 0.05 && (m.ltm ? pf.end === m.ltm.end : pf.end === a[a.length - 1]?.end));
   const rev0 = usePF ? pf.v : repLTM;
   const margin0 = num(L('opMargin')) ? L('opMargin') : 0;
-  const a = m.allAnnual;
   // Revenue CAGR over up to 3 years, only between years on the same basis (no span across a restatement)
   let cagr = null;
   const n = a.length;

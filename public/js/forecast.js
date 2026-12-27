@@ -294,6 +294,10 @@ function resolveDrivers(p, m0, cv, opts, {kind, bank, trail, balKey, lastQ, aPer
   for (let i = 1; i < fys.length; i++) if (src.dps?.[fys[i]] === 'C' && val.dps[fys[i - 1]] > val.dps[fys[i]]) { val.dps[fys[i]] = val.dps[fys[i - 1]]; note.dps[fys[i]] = 'carried from the year before, raised with earnings at the recent payout ratio'; }
   // An edited driver stops a target from overwriting it
   const kept = targets.filter(t => src[t.driver]?.[t.fy] !== 'U');
+  // Solved in time order, and within a year the top line before margins, so a later solve can't pull an
+  // earlier-solved target off (an EPS target solved before a revenue target in the same year would drift)
+  const TOP = new Set(['g', 'gVol', 'gPrice', 'gNpe', 'gFee', 'gLoans', 'gDep', 'yld', 'nim']);
+  kept.sort((x, y) => x.fy - y.fy || (TOP.has(y.driver) ? 1 : 0) - (TOP.has(x.driver) ? 1 : 0));
   return {val, src, note, targets: kept, build};
 }
 
@@ -417,7 +421,8 @@ function runStd(p, m0, cv, opts, ctx) {
   open.currentAssets = classified ? H('currentAssets', balKey) : null;
   const caNamed = open.cash + open.stInvest + open.receivables + open.inventory + open.otherCA;
   open.otherNCA = assets0 - caNamed - open.ppe - open.rou - open.goodwill - open.intangibles;
-  const dcShare = open.debt > 0 ? clamp(z(H('debtCurrent', balKey)) / open.debt, 0, 1) : 0;
+  // (short-term borrowings are in debt and out of other current liabilities, so they count as current)
+  const dcShare = open.debt > 0 ? clamp((z(H('debtCurrent', balKey)) + z(H('stBorrow', balKey))) / open.debt, 0, 1) : 0;
   const clNamed = open.payables + open.otherCL + open.leaseLiabCur + open.debt * dcShare;
   open.otherNCL = liab0 - clNamed - open.debt * (1 - dcShare) - open.leaseNC;
   // Seasonal offsets: how far each quarter's margins sit from the four quarters ending with it, averaged over up to
@@ -672,7 +677,9 @@ function runBank(p, m0, cv, opts, ctx) {
     B('cash', ns.cash); B('secTotal', ns.sec); B('loans', ns.loans); B('allowance', ns.acl); B('otherAssetsBank', ns.oa); B('assets', assets);
     B('deposits', ns.dep); B('debt', ns.debt); B('otherLiabBank', ns.ol); B('liabilities', liab); B('equity', ns.equity); B('nci', ns.nci); B('equityTotal', ns.equity + ns.nci);
     B('tce', tce); B('rwa', rwa); B('cet1Ratio', rwa > 0 ? tce / rwa : null); B('sharesOut', sh);
-    B('goodwill', H('goodwill', balKey)); B('intangibles', H('intangibles', balKey)); B('preferred', ns.pref);
+    // goodwill held; the amortization comes off intangibles, so the model's TCE (equity − preferred − goodwill −
+    // intangibles) matches the engine's
+    { const gw0 = z(H('goodwill', balKey)); B('goodwill', gw0); B('intangibles', Math.max(0, ns.gw - gw0)); } B('preferred', ns.pref);
     B('balanceCheck', assets - liab - ns.equity - ns.nci);
     st = ns;
   };

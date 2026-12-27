@@ -32,7 +32,9 @@ export function buildModel(p, opts = {}) {
   const lastFY = actA[actA.length - 1];
   const lastQ = actQ[actQ.length - 1];
   const ltmQs = lastQ ? actQ.slice(-4) : [];
-  const hasLTM = lastQ && lastQ.end > lastFY.end && ltmQs.length === 4;
+  // (four quarters that span a year: a gap in the filings would otherwise sum into a bogus LTM)
+  const span = ltmQs.length === 4 ? (Date.parse(ltmQs[3].end) - Date.parse(ltmQs[0].end)) / 864e5 : 0;
+  const hasLTM = !!(lastQ && lastFY && lastQ.end > lastFY.end && ltmQs.length === 4 && span > 250 && span < 300);
   const ltm = hasLTM ? {key: 'LTM', label: 'LTM ' + lastQ.label, end: lastQ.end, qs: ltmQs.map(q => q.key), isLTM: true} : null;
   // The same window a year earlier (for LTM growth and incremental ROIC)
   let ltmPrev = null;
@@ -266,7 +268,9 @@ export function buildModel(p, opts = {}) {
   def('capLev', per => { const a = L('avgAssets', per.key), c = L('avgIC', per.key); return num(a) && num(c) && c > 0 ? C(a / c) : null; });
   def('ebitMargin', per => { const o = L('opIncome', per.key), r = L('revenue', per.key); return num(o) && num(r) && r !== 0 && !isQ(per.key) ? C(o / r) : null; });
   def('roicProduct', per => { const a = L('ebitMargin', per.key), b = L('assetTurn', per.key), c = L('capLev', per.key); return [a, b, c].every(num) ? C(a * (1 - TAX) * b * c) : null; });
-  const eqAt = k => L('equity', k);
+  // ROE on common equity (preferred out), matching net income to common and ROTCE's basis
+  def('commonEquity', per => { const e = L('equity', per.key); return num(e) ? C(e - (L('preferred', per.key) || 0)) : null; });
+  const eqAt = k => L('commonEquity', k) ?? L('equity', k);
   def('avgEquity', per => { if (isQ(per.key)) return null; const a = eqAt(per.key), pk = prevBalKey(per.key), b = pk ? eqAt(pk) : null; return num(a) && num(b) ? C((a + b) / 2) : null; });
   def('roe', per => { const n = L('netIncome', per.key), c = L('avgEquity', per.key); return num(n) && num(c) && c > 0 ? C(n / c) : null; });
   // Tangible common equity = equity − preferred − goodwill − other intangibles; ROTCE = net income to common ÷ average TCE
@@ -274,7 +278,6 @@ export function buildModel(p, opts = {}) {
   def('avgTce', per => { if (isQ(per.key)) return null; const a = L('tce', per.key), pk = prevBalKey(per.key), b = pk ? L('tce', pk) : null; return num(a) && num(b) && a > 0 && b > 0 ? C((a + b) / 2) : null; });
   // Book value per share: common equity (preferred out) over the shares outstanding at the period's end, not the
   // period's weighted average, which lags a year of large issuance (Capital One's 2025, with Discover's shares)
-  def('commonEquity', per => { const e = L('equity', per.key); return num(e) ? C(e - (L('preferred', per.key) || 0)) : null; });
   def('sharesEnd', per => { const o = L('sharesOut', per.key); return num(o) && o > 0 ? C(o) : (num(L('sharesDiluted', per.key)) ? C(L('sharesDiluted', per.key)) : null); });
   def('rotce', per => { const n = L('netIncome', per.key), c = L('avgTce', per.key); return num(n) && num(c) && c > 0 ? C(n / c) : null; });
 
@@ -421,7 +424,7 @@ export function valuation(m, price, shares, financial) {
   // FCF after stock pay (House Style V2, 3.2): EV before operating leases, over FCF − SBC when positive
   out.fcfAfterSbcYield = num(L('fcfAfterSbc')) ? L('fcfAfterSbc') / out.mcap : null;
   out.evFcfAfterSbc = num(out.ev) && num(L('fcfAfterSbc')) && L('fcfAfterSbc') > 0 ? out.ev / L('fcfAfterSbc') : null;
-  out.pb = num(L('equity')) && L('equity') > 0 ? out.mcap / L('equity') : null;
+  { const ce = L('commonEquity') ?? L('equity'); out.pb = num(ce) && ce > 0 ? out.mcap / ce : null; }   // common equity: preferred out
   out.divYield = num(L('dividends')) ? L('dividends') / out.mcap : null;
   return out;
 }
