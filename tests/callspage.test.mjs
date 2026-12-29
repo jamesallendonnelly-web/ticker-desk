@@ -34,3 +34,15 @@ test('calls: distance to the buy level from today\'s price where it has come in,
   assert.ok(Math.abs(rows[0].vsBuy - (44 / 55 - 1)) < 1e-12);
   const brk = rows.find(r => r.t === 'BRK.B'); assert.equal(brk.live, false); assert.ok(Math.abs(brk.vsBuy - (590.92 / 461 - 1)) < 1e-12);
 });
+
+test('buy-level alerts: a close that crossed the buy level, once, and only for a recent close', async () => {
+  const {crossings} = await import('../scripts/buyalerts.mjs');
+  const D = s => Date.parse(s + 'T21:00:00Z');
+  const rows = [{t: 'AAA', buy: 50, call: 'Buy', weighted: 60}, {t: 'BBB', buy: 20}, {t: 'CCC', buy: 10}];
+  const closes = {AAA: [[D('2026-12-28'), 51], [D('2026-12-29'), 49.5]], BBB: [[D('2026-12-28'), 19], [D('2026-12-29'), 21]], CCC: [[D('2026-12-28'), 12], [D('2026-12-29'), 11]]};
+  const a = crossings(rows, closes, '2026-12-30');
+  assert.deepEqual(a.map(x => x.title), ['AAA below its buy level', 'BBB back above its buy level']);
+  assert.match(a[0].text, /\$49\.50 on 2026-12-29, under its \$50\.00 buy level \(-1\.0%\)/);
+  assert.equal(a[0].key, 'buy:AAA:2026-12-29');
+  assert.equal(crossings(rows, closes, '2027-01-01').length, 0, 'a Friday close is not sent again on Sunday');
+});

@@ -175,6 +175,15 @@ jobs:
           check "/api/sec?f=facts&cik=0001690820"
           check "/api/px?f=chart&s=CVNA"
           if [ "$FAIL" = 1 ]; then echo "::warning::Some data endpoints failed; see above."; fi
+      - name: Buy-level alerts (a covered name's close crossed its buy level; the daily scheduled run only, so each close once)
+        if: ${{ github.event_name == 'schedule' && github.ref_name == 'main' }}
+        continue-on-error: true
+        env: { TD_SITE: "https://${{ env.PROJECT }}.pages.dev" }
+        run: |
+          node scripts/buyalerts.mjs | while IFS= read -r a; do
+            printf '%s' "$a" | curl -s -m 20 -X POST -H "content-type: application/json" -H "cf-access-client-id: $TD_ACCESS_ID" \
+              -H "cf-access-client-secret: $TD_ACCESS_SECRET" --data @- "$TD_SITE/api/alert" > /dev/null || true
+          done
       - name: Data checks (held-back figures and failed tie-outs, filed to the "Ticker Desk data checks" issue)
         if: ${{ !startsWith(github.ref_name, 'td-') }}
         continue-on-error: true
