@@ -48,6 +48,14 @@ export function solve(f, target, lo, hi, it = 80) {
 
 // Growth in years 1–5 that makes value per share equal the price, holding the other inputs.
 export const impliedGrowth = (inp, price) => solve(g1 => dcf({...inp, g1}).perShare, price, -0.3, 0.8);
+// Target operating margin (by year 5) that makes value per share equal the price, holding growth and the rest.
+export const impliedMargin = (inp, price) => solve(mT => dcf({...inp, mT}).perShare, price, -0.2, 0.8);
+// The reverse DCF grid: the year 1–5 growth the price needs, by discount rate (rows) and target margin (columns).
+export const growthGrid = (inp, price, rates = [0.08, 0.09, 0.10, 0.11, 0.12], dm = [-0.03, -0.015, 0, 0.015, 0.03]) =>
+  ({rates, margins: dm.map(d => inp.mT + d), cells: rates.map(w => dm.map(d => impliedGrowth({...inp, wacc: w, mT: inp.mT + d}, price)))});
+// The multiples a required return justifies on next year's earnings: P/E = (1 − g ÷ ROE) ÷ (r − g), and the same on
+// NOPAT with ROIC for EV ÷ NOPAT (the growth has to be paid for out of earnings at that return).
+export const justifiedMultiple = (r, g, ret) => (Number.isFinite(ret) && ret > 0 && r > g) ? (1 - g / ret) / (r - g) : null;
 // Discount rate at which value equals the price (null if outside 6–16%).
 export const impliedRate = (inp, price) => solve(w => dcf({...inp, wacc: w}).perShare, price, Math.max(0.06, inp.gT + 0.005), 0.16);
 

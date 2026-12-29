@@ -64,3 +64,18 @@ test('DCF discount rate: the 10% hurdle, or a higher cost of equity from the res
   assert.equal(defaultCases(m, {costOfEquity: 0.115}).b.wacc, 0.115);
   assert.equal(defaultCases(m, {costOfEquity: 0.08}).b.wacc, 0.10, 'never below the hurdle');
 });
+
+test('price implies: the margin and the growth the price needs, and the multiples the hurdle justifies', async () => {
+  const {dcf, impliedMargin, growthGrid, justifiedMultiple} = await import('../public/js/dcf.js');
+  const inp = {rev0: 1000e6, margin0: 0.12, g1: 0.06, gT: 0.03, mT: 0.15, s2c: 2, wacc: 0.10, tax: 0.25, netCash: -200e6, shares: 100e6};
+  const v = dcf(inp).perShare, price = v * 1.2;
+  const mt = impliedMargin(inp, price);
+  assert.ok(mt > inp.mT, 'a higher price needs a higher margin');
+  assert.ok(Math.abs(dcf({...inp, mT: mt}).perShare - price) < 0.01);
+  const g = growthGrid(inp, price);
+  assert.equal(g.cells.length, 5); assert.equal(g.cells[0].length, 5);
+  assert.ok(Math.abs(dcf({...inp, g1: g.cells[2][2]}).perShare - price) < 0.01, 'the centre cell is Base at the hurdle');
+  assert.ok(g.cells[4][2] > g.cells[0][2], 'a higher rate needs more growth');
+  assert.ok(Math.abs(justifiedMultiple(0.10, 0.03, 0.20) - (1 - 0.15) / 0.07) < 1e-12);
+  assert.equal(justifiedMultiple(0.10, 0.10, 0.2), null);
+});

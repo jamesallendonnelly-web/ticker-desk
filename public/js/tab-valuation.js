@@ -1,7 +1,7 @@
 // The Valuation tab: value, the Value review for Berkshire, the model and its drivers, the EPS bridge and the DCF.
 import {adjustedNow} from './data.js';
 import {TAX} from './model.js';
-import {dcf, impliedGrowth, impliedRate} from './dcf.js';
+import {dcf, impliedGrowth, impliedRate, impliedMargin, growthGrid, justifiedMultiple, HURDLE} from './dcf.js';
 import {TYPE_NAME} from './layouts.js';
 import {epsBridge, bridgeSVG} from './bridge.js';
 import {MINUS, f0, f1, f2, short, fmt, dateFmt} from './fmt.js';
@@ -305,6 +305,11 @@ export function dcfUI(co, m, val, cur, dc) {
   const draw = () => {
     const c = cases[which], r = {b: dcf(cases.b), u: dcf(cases.u), r: dcf(cases.r)}, res = r[which];
     const ig = num(price) ? impliedGrowth(cases.b, price) : null, ir = num(price) ? impliedRate(cases.b, price) : null;
+    const im = num(price) ? impliedMargin(cases.b, price) : null;
+    // the operating margins the company has actually earned, for what the price needs beside them
+    const ms = m.allAnnual.filter(a => !a.est).map(a => [a.label || a.key, m.lines.opMargin?.[a.key]?.v]).filter(([, v]) => num(v)).slice(-10);
+    const grid = num(price) ? growthGrid(cases.b, price) : null;
+    const lastFY = m.allAnnual.filter(a => !a.est).at(-1)?.key, roe = m.lines.roe?.[lastFY]?.v, roic = m.lines.roic?.[lastFY]?.v;
     const up = v => num(price) && num(v) ? ` (${fmt.pct(v / price - 1)})` : '';
     const histM = m.allAnnual.map(a => m.lines.roic?.[a.key]?.v).filter(num);
     const avgRoic = histM.length ? histM.reduce((s, x) => s + x, 0) / histM.length : null;
@@ -312,7 +317,8 @@ export function dcfUI(co, m, val, cur, dc) {
     box.innerHTML = `
     <div class="seg" role="group" aria-label="Case"><span class="cl">Case</span>${'bur'.split('').map(k => `<button type="button" data-k="${k}" aria-pressed="${k === which}">${NAMES[k]}</button>`).join('')}</div>
     <div class="tiles">${'bur'.split('').map(k => `<div class="tile"><div class="tl">${NAMES[k]} value / share</div><div class="tv calc">${num(r[k].perShare) ? fmt.price(r[k].perShare, cur) : 'n/m'}</div><div class="ts">${up(r[k].perShare).replace(/[()]/g, '')}${num(price) ? ' vs price' : ''}</div></div>`).join('')}
-      <div class="tile"><div class="tl">Price implies</div><div class="tv calc">${num(ig) ? fmt.pct(ig) : 'n/m'}</div><div class="ts">yr 1–5 growth at Base margins</div></div></div>
+      <div class="tile"><div class="tl">Price implies</div><div class="tv calc">${num(ig) ? fmt.pct(ig) : 'n/m'}</div><div class="ts">yr 1–5 growth at Base margins</div></div>
+      <div class="tile"><div class="tl">Price implies</div><div class="tv calc">${num(im) ? fmt.pct(im) : 'n/m'}</div><div class="ts">yr-5 operating margin at Base growth</div></div></div>
     <h3>${NAMES[which]} inputs</h3>
     <form class="inputs" id="dcfin">${FIELDS.map(([k, l, u]) => `<label>${l} (${u})<input inputmode="decimal" name="${k}" value="${toField(k, c[k])}"></label>`).join('')}
       <label>Starting point<span class="hint">${m.ltm ? m.ltm.label : m.annual[m.annual.length - 1].label} ${defs.basis.proForma ? 'pro forma ' : ''}revenue ${fmt.money(c.rev0, cur)}, EBIT margin ${fmt.pct(c.margin0)}${defs.basis.proForma ? ` (reported ${fmt.money(defs.basis.reportedRev0, cur)}; an acquisition closed inside the period, so the start uses the company's pro forma revenue from its ${esc(defs.basis.proForma.form)} filed ${esc(defs.basis.proForma.filed)}${defs.basis.proForma.est ? `, with last year's remaining months scaled by its pro forma ÷ reported ratio (${f2.format(defs.basis.proForma.scale)}x), an estimate` : ''})` : ''}</span><button type="button" class="btnl" id="dcfreset">Reset this case</button></label></form>
@@ -342,6 +348,21 @@ export function dcfUI(co, m, val, cur, dc) {
       ${[0.08, 0.09, 0.10, 0.11, 0.12].map(w => `<tr><th scope="row">${fmt.pct(w)}</th>${'bur'.split('').map(k => { const v = dcf({...cases[k], wacc: w}).perShare; return `<td class="calc">${num(v) ? fmt.ps(v) : '—'}</td>`; }).join('')}</tr>`).join('')}
       <tr class="total"><th scope="row">Rate where value = price</th><td class="calc" colspan="3" style="text-align:left">${num(ir) ? fmt.pct(ir) + ' (Base inputs)' : 'n/m (outside 6–16%)'}</td></tr>
     </tbody></table></div>
+    ${ms.length && num(im) ? `<h3>What the price implies, beside the margins earned</h3>
+    <div class="tw"><table><thead><tr><th class="corner" scope="col">Operating margin</th>${ms.map(([l]) => `<th scope="col">${esc(l)}</th>`).join('')}<th scope="col" class="f">Price implies, yr 5</th></tr></thead><tbody>
+      <tr><th scope="row">Actual</th>${ms.map(([, v]) => `<td>${fmt.pct(v)}</td>`).join('')}<td class="calc f"><b>${fmt.pct(im)}</b></td></tr></tbody></table></div>
+    <p class="note">The year-5 margin at which Base value equals today's price, holding Base growth (${fmt.pct(cases.b.g1)}), sales-to-capital and the ${fmt.pct(cases.b.wacc)} discount rate. ${num(im) && ms.length ? (im > Math.max(...ms.map(x => x[1])) ? 'It is above every year shown.' : im < Math.min(...ms.map(x => x[1])) ? 'It is below every year shown.' : `It sits inside the range shown (${fmt.pct(Math.min(...ms.map(x => x[1])))} to ${fmt.pct(Math.max(...ms.map(x => x[1])))}).`) : ''}</p>` : ''}
+    ${grid ? `<h3>Growth the price needs (reverse DCF)</h3>
+    <div class="tw"><table><thead><tr><th class="corner" scope="col">Rate ↓ · margin →</th>${grid.margins.map(x => `<th scope="col">${fmt.pct(x)}</th>`).join('')}</tr></thead><tbody>
+      ${grid.rates.map((w, i) => `<tr${Math.abs(w - cases.b.wacc) < 1e-9 ? ' class="total"' : ''}><th scope="row">${fmt.pct(w)}</th>${grid.cells[i].map(g => `<td class="calc">${num(g) ? fmt.pct(g) : 'n/m'}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <p class="note">Year 1–5 revenue growth at which value equals today's price, by discount rate and target year-5 operating margin (Base ±1.5 and ±3 points); the rest held at Base. n/m: no growth between −30% and 80% gets there.</p>` : ''}
+    ${(num(roe) || num(roic)) ? `<h3>Multiples the ${fmt.pct(HURDLE)} hurdle justifies (a check)</h3>
+    <div class="tw"><table><thead><tr><th class="corner" scope="col">Growth</th>${[0.02, 0.03, 0.04].map(g => `<th scope="col">${fmt.pct(g)}</th>`).join('')}<th scope="col">Today</th></tr></thead><tbody>
+      ${num(roe) ? `<tr><th scope="row">P / E at ${fmt.pct(roe)} ROE</th>${[0.02, 0.03, 0.04].map(g => { const x = justifiedMultiple(HURDLE, g, roe); return `<td class="calc">${num(x) && x > 0 ? fmt.x(x) : 'n/m'}</td>`; }).join('')}<td>${num(val?.pe) && val.pe > 0 ? fmt.x(val.pe) : '—'}</td></tr>` : ''}
+      ${num(roic) ? `<tr><th scope="row">EV / NOPAT at ${fmt.pct(roic)} ROIC</th>${[0.02, 0.03, 0.04].map(g => { const x = justifiedMultiple(HURDLE, g, roic); return `<td class="calc">${num(x) && x > 0 ? fmt.x(x) : 'n/m'}</td>`; }).join('')}<td>${num(val?.evEbit) && val.evEbit > 0 ? fmt.x(val.evEbit / (1 - TAX)) : '—'}</td></tr>` : ''}
+    </tbody></table></div>
+    <p class="note">Justified multiple = (1 − growth ÷ return on capital) ÷ (${fmt.pct(HURDLE)} − growth), on next year's earnings, with the latest fiscal year's ROE or ROIC held. A check beside any exit multiple in your research, not a value: whether scenario multiples should be tied to the hurdle is still open. Today's EV / NOPAT is EV ÷ EBIT ÷ (1 − ${TAX * 100}%).</p>` : ''}
     <h3>Consistency checks</h3>
     <ul class="audit">
       ${check(res.tvShare < 0.75, `Terminal value is ${num(res.tvShare) ? fmt.pct(res.tvShare) : 'n/m'} of operating value${res.tvShare >= 0.75 ? ', so most of the value sits beyond year 10' : ''}.`)}
