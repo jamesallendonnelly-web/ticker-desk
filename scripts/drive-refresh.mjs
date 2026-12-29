@@ -16,8 +16,10 @@ import {fileURLToPath} from 'node:url';
 import {createSign} from 'node:crypto';
 import {extractOutlook} from '../public/js/text.js';
 import {extractRetailKpis} from '../public/js/retail.js';
+import {parseCsv, parseScoreboard} from './scoreboard.mjs';
 
 const FILE = join(dirname(fileURLToPath(import.meta.url)), '..', 'research', 'research.json');
+const CALLS = join(dirname(fileURLToPath(import.meta.url)), '..', 'research', 'calls.json');
 const ROOT = process.argv[2] || process.env.STOCK_RESEARCH_FOLDER || '1-G5NVyYy0vCjbn80NXYGGFZH50KB6J9O';
 const DRIVE = /^https:\/\/(docs|drive)\.google\.com\/[^\s"'<>]*$/;
 const FOLDER = 'application/vnd.google-apps.folder';
@@ -144,10 +146,20 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const before = JSON.parse(readFileSync(FILE, 'utf8'));
     const after = applyListing(before, folders);
     const nRead = await applyTranscripts(after, folders, token, fetch);
+    // The newest Coverage scoreboard sheet at the top of the folder, for the Calls page (research values only)
+    let callsChanged = false;
+    const sb = kids.filter(f => /^coverage scoreboard/i.test(f.name || '') && f.mimeType === 'application/vnd.google-apps.spreadsheet')
+      .sort((a, b) => String(b.modifiedTime).localeCompare(String(a.modifiedTime)))[0];
+    if (sb) {
+      const r = await fetch(`https://www.googleapis.com/drive/v3/files/${sb.id}/export?mimeType=text/csv`, {headers: {authorization: 'Bearer ' + token}});
+      const res = r.ok ? parseScoreboard(parseCsv(await r.text()), {title: sb.name, link: publicUrl(sb.webViewLink), modified: sb.modifiedTime}) : null;
+      if (res) { let old = ''; try { old = readFileSync(CALLS, 'utf8'); } catch { /* first time */ }
+        const next = JSON.stringify(res, null, 1) + '\n'; if (next !== old) { writeFileSync(CALLS, next); callsChanged = true; } }
+    }
     const strip = o => JSON.stringify({...o, _meta: {...o._meta, driveCheckedAt: null}});
-    const changed = strip(before) !== strip(after);
+    const changed = strip(before) !== strip(after) || callsChanged;
     after._meta.driveCheckedAt = new Date().toISOString();
-    if (changed) writeFileSync(FILE, JSON.stringify(after, null, 1) + '\n');
+    if (strip(before) !== strip(after)) writeFileSync(FILE, JSON.stringify(after, null, 1) + '\n');
     const newer = Object.values(after).filter(e => e?.newDocs?.length).length, pend = Object.values(after).filter(e => e?.pending).length;
     // Counts only: names and titles stay out of the run log
     const nT = Object.values(after).filter(e => e?.transcripts?.length).length;

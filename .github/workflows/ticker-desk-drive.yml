@@ -70,7 +70,7 @@ jobs:
           npm test
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/research.json
+          git add research/research.json research/calls.json
           git commit -m "Drive check: newer documents and new company folders"
           git pull -q --rebase origin main && git push origin HEAD:main   # anything pushed to main during the run first
           # A push made with this token doesn't start workflows, so start the deploy directly

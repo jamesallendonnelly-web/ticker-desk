@@ -3,6 +3,7 @@
 // (ACCESS_TEAM, and ACCESS_AUD for the application) as a person, never to a service token.
 // Everyone else gets {locked: true}, so a person who only has the site's address can't read it.
 import data from '../../research/research.json';
+import calls from '../../research/calls.json';   // the Coverage scoreboard, for the Calls page
 import {verifyAccess, personOf} from '../../lib/access.js';
 
 const HEAD = {'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store'};
@@ -10,7 +11,7 @@ const out = (o, status = 200) => new Response(JSON.stringify(o), {status, header
 
 export async function onRequestGet({request, env}) {
   const asOf = data._meta?.syncedAt || null;
-  const body = () => out(data);
+  const body = () => out({...data, _calls: calls});
   const team = (env.ACCESS_TEAM || '').trim();
   if (!team) return out({locked: true, why: 'access-off', asOf});
   const jwt = request.headers.get('cf-access-jwt-assertion');
