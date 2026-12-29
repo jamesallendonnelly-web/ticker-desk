@@ -162,7 +162,10 @@ function runForecast(co, p, cv, type, deep, o = {}) {
 export function dcfCases(co, m, sh, saved = null) {
   const L = n => m.lines[n]?.[m.latestKey]?.v;
   if (!num(L('revenue')) || !sh?.value) return null;
-  const ctx = {rf: co.rf, netCash: -claimsOf(m).net, shares: sh.value};
+  // A cost of equity stated in your research's valuation rows ("Cost of equity 11%"), when it's above the 10% hurdle
+  const coeRow = (co.research?.valuation || []).find(x => /cost of equity|discount rate|\bWACC\b|hurdle/i.test(x.label || ''));
+  const coeM = coeRow && String(coeRow.value).match(/(\d+(?:\.\d+)?)\s*%/);
+  const ctx = {rf: co.rf, netCash: -claimsOf(m).net, shares: sh.value, costOfEquity: coeM ? +coeM[1] / 100 : null};
   const defs = defaultCases(m, ctx);
   const cases = {b: {...defs.b, ...(saved?.b || {})}, u: {...defs.u, ...(saved?.u || {})}, r: {...defs.r, ...(saved?.r || {})}};
   for (const k of 'bur') Object.assign(cases[k], {rev0: defs.b.rev0, margin0: defs.b.margin0, netCash: ctx.netCash, shares: ctx.shares, ic0: defs.b.ic0});

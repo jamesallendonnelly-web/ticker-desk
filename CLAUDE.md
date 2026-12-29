@@ -31,10 +31,10 @@ earnings-call text and no Google account numbers (`ouid=` in Drive links) go in 
 - Quarters derived from year-to-date figures are marked computed (`d: true`); Q4 = FY − 9M.
 - When a period is restated, the latest filing wins.
 - EV = market cap + debt − cash − short-term investments (operating leases excluded).
-- Invested capital = debt + operating lease liabilities + equity − cash − short-term investments.
+- Invested capital = debt + equity − cash − short-term investments (operating leases left out, as in EV; a lease-adjusted line adds them beside it).
 - NOPAT = EBIT × (1 − 25%). ROIC uses average invested capital.
 - Financials (SIC 6000–6411, 6726, 6799): ROE instead of ROIC, no DCF.
-- DCF defaults come from the company's own history; Bull/Bear are ±5 pts growth and ±3 pts margin.
+- DCF defaults come from the company's own history; Bull/Bear are ±5 pts growth and ±3 pts margin. The discount rate is James's 10% hurdle (Dec 24 2026), or a higher cost of equity stated in his research.
 
 ## Time series: always left to right
 - James's standing rule: every time series reads left to right, oldest to newest, with periods (quarters,

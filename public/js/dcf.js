@@ -5,6 +5,10 @@
 // so terminal reinvestment rate = g ÷ WACC. Value per share = (operating value − net claims) ÷ shares, where net claims are model.js claimsOf: debt,
 // preferred, minority interests and temporary equity, less cash and non-operating investments.
 
+// James's hurdle (Dec 24 2026): one 10% rate for every name, so the site matches the research documents. A stock whose
+// research gives a higher cost of equity uses that instead (ctx.costOfEquity).
+export const HURDLE = 0.10;
+
 export function dcf(inp) {
   const {rev0, margin0, g1, gT, mT, s2c, wacc, tax = 0.25, netCash, shares} = inp;
   const yrs = [];
@@ -83,7 +87,7 @@ export function defaultCases(m, ctx) {
   s2c = clamp(num(s2c) ? s2c : 2, 0.6, 5);
   const gBase = clamp(num(cagr) ? cagr : 0.05, -0.05, 0.3);
   const gT = clamp(num(ctx.rf) ? ctx.rf : 0.04, 0.01, 0.05);
-  const wacc = 0.09;
+  const wacc = num(ctx.costOfEquity) && ctx.costOfEquity > HURDLE && ctx.costOfEquity < 0.25 ? ctx.costOfEquity : HURDLE;
   const common = {rev0, margin0, gT, wacc, tax: 0.25, netCash: ctx.netCash, shares: ctx.shares, ic0: L('investedCap')};
   return {
     b: {...common, g1: gBase, mT: mBase, s2c},

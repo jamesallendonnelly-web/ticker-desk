@@ -56,3 +56,11 @@ test('data functions refuse requests with no sign-in when Access is configured',
   assert.equal(await (await onRequest(mk('https://abc.td-a36557b4.pages.dev/api/research'))).text(), 'ok', 'research checks itself');
   assert.equal(await (await onRequest({...mk('https://x/api/px?f=rf'), env: {}})).text(), 'ok', 'no Access configured: unchanged');
 });
+
+test('DCF discount rate: the 10% hurdle, or a higher cost of equity from the research', () => {
+  const m = {latestKey: 'FY2025', ltm: null, allAnnual: [{key: 'FY2025', end: '2025-12-31'}],
+    lines: {revenue: {FY2025: {v: 100e6}}, opMargin: {FY2025: {v: 0.1}}}};
+  assert.equal(defaultCases(m, {}).b.wacc, 0.10);
+  assert.equal(defaultCases(m, {costOfEquity: 0.115}).b.wacc, 0.115);
+  assert.equal(defaultCases(m, {costOfEquity: 0.08}).b.wacc, 0.10, 'never below the hurdle');
+});
