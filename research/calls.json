@@ -1,26 +1,30 @@
 {
- "title": "Coverage scoreboard - 2026-12-29",
- "link": "https://docs.google.com/spreadsheets/d/10NpmgMz9jFJTEaxYcXV2-yU48jP5aaIcjrJQU6L0gL0/edit?usp=drivesdk",
- "modified": "2026-12-29T23:39:19.599Z",
+ "title": "Coverage scoreboard - 2026-12-30",
+ "link": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+ "modified": "2026-12-30T17:25:19.429Z",
  "pricesAsOf": "Dec 29, 2026",
  "basis": "Prices: IBKR last trade Dec 29, 2026. Buy level = price at which the weighted return equals the 10% hurdle; a Buy call needs 12% or more, so a name a little below its buy level can still be a Hold. Sorted by price vs buy level (most below first). Calls computed in Python (research-loop/). Rows marked provisional use the values and odds in each Dec 16-17 doc as written.",
  "rows": [
   {
    "t": "QURE",
    "price": 18.64,
-   "down": null,
-   "base": null,
-   "up": null,
-   "odds": null,
-   "weighted": 34.26,
-   "weightedCalc": null,
+   "down": 8.27,
+   "base": 39.25,
+   "up": 88.66,
+   "odds": [
+    0.4,
+    0.45,
+    0.15
+   ],
+   "weighted": 34.27,
+   "weightedCalc": 34.27,
    "mismatch": false,
    "buy": 31.15,
    "ret12": 0.838,
    "ret3y": null,
-   "call": "Buy (provisional)",
+   "call": "Buy",
    "src": "QURE - Initiation & V2 upgrade - 2026-12-17",
-   "note": "binary: PDUFA May 1 2027; 60% approval odds; CRL floor $8.26; values from the doc, not re-checked in code"
+   "note": "Rebuilt from the doc's SOTP (ties). Stays Buy while approval odds are above ~29%; 40% chance of -56%. Doc uses 60% approval odds"
   },
   {
    "t": "PLBY",
@@ -39,9 +43,9 @@
    "buy": 0.95,
    "ret12": 0.64,
    "ret3y": null,
-   "call": "Buy (provisional)",
+   "call": "Buy",
    "src": "PLBY - Sweep & V2 upgrade - 2026-12-16",
-   "note": "values from the doc, not re-checked in code"
+   "note": "Rebuilt in code: SOTP $0.98, DCF $1.17 and weighted $1.05 tie; downside kept at the doc's $0.25 though its SOTP gives $0 (with $0, weighted $0.96, still Buy)"
   },
   {
    "t": "ALLY",
@@ -65,6 +69,48 @@
    "note": "Downside now 8% ROTCE; stays Buy unless base ROTCE < 7.9%. 3-yr path ~18.9%/yr"
   },
   {
+   "t": "EVC",
+   "price": 10.145,
+   "down": 6.69,
+   "base": 13.72,
+   "up": 21.54,
+   "odds": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "weighted": 13.92,
+   "weightedCalc": 13.92,
+   "mismatch": false,
+   "buy": 13.92,
+   "ret12": 0.509,
+   "ret3y": 0.222,
+   "call": "Buy",
+   "src": "EVC - Initiation research - 2026-12-17",
+   "note": "10% hurdle (Dec 30): base is the doc's own 11% DCF with SBC as a cost ($13.72); bear/bull keep the doc's EV spread; Rebuilt in code: base SOTP ties to the cent; bear/bull need the Hong Kong client at about $20M/$55M operating profit (doc does not say)"
+  },
+  {
+   "t": "RDDT",
+   "price": 107.25,
+   "down": 46.57,
+   "base": 157.99,
+   "up": 265.42,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "weighted": 146.05,
+   "weightedCalc": 146.05,
+   "mismatch": false,
+   "buy": 146.05,
+   "ret12": 0.498,
+   "ret3y": 0.21899999999999997,
+   "call": "Buy",
+   "src": "RDDT - Initiation research - 2026-12-07 (Claude)",
+   "note": "DCF rebuilt in code at 10% (matches the doc). Odds tilted to 30/50/20 by Claude for the traffic risk; doc's 25/50/25 gives $157. Price above Dec 7 doc price"
+  },
+  {
    "t": "SFM",
    "price": 48.36,
    "down": 44.6,
@@ -84,6 +130,27 @@
    "call": "Buy",
    "src": "Outlier audit 2026-12-29",
    "note": "Buy unless long-run EBIT margin < 4.3%; FY27 guide late Feb"
+  },
+  {
+   "t": "COF",
+   "price": 169.58,
+   "down": 110.47,
+   "base": 261.03,
+   "up": 360.18,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "weighted": 235.69,
+   "weightedCalc": 235.69,
+   "mismatch": false,
+   "buy": 217.27,
+   "ret12": 0.409,
+   "ret3y": null,
+   "call": "Buy",
+   "src": "Hurdle re-base 2026-12-30 (10% hurdle)",
+   "note": "Justified P/TBV at 10%: 0.98x (1.0x floor kept, James's Dec 24 decision)/2.23x/3.06x; upside no longer capped at 2.4x (with the cap: buy level $203, still Buy)"
   },
   {
    "t": "LAD",
@@ -149,27 +216,6 @@
    "note": "Values on FY2028E EBITDA pulled back to 12 months. Odds are Claude's (none in the note)."
   },
   {
-   "t": "COF",
-   "price": 169.58,
-   "down": 110,
-   "base": 257,
-   "up": 283,
-   "odds": [
-    0.3,
-    0.5,
-    0.2
-   ],
-   "weighted": 218.1,
-   "weightedCalc": 218.1,
-   "mismatch": false,
-   "buy": 201,
-   "ret12": 0.302,
-   "ret3y": null,
-   "call": "Buy",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "12-month values incl. dividends; buy level from Dec 24 docs"
-  },
-  {
    "t": "YOU",
    "price": 254.2,
    "down": 175,
@@ -186,9 +232,30 @@
    "buy": 298.86,
    "ret12": 0.293,
    "ret3y": null,
-   "call": "Buy (provisional)",
+   "call": "Buy",
    "src": "YOU.L - Initiation & V2 upgrade - 2026-12-16",
-   "note": "buyback replaces final dividend; values from the doc, not re-checked in code"
+   "note": "buyback replaces final dividend; Rebuilt in code: downside and base EV/EBITDA bridges tie within 1.2%; upside not re-derived"
+  },
+  {
+   "t": "GFL",
+   "price": 39.61,
+   "down": 23.49,
+   "base": 45.76,
+   "up": 69.21,
+   "odds": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "weighted": 46.05,
+   "weightedCalc": 46.05,
+   "mismatch": false,
+   "buy": 46.05,
+   "ret12": 0.27899999999999997,
+   "ret3y": 0.157,
+   "call": "Hold (values below 10% rate)",
+   "src": "GFL - Deep Research Report - 2026-12-12",
+   "note": "Odds 25/50/25 are Claude's placeholder. The doc's own reverse DCF says the price already implies a 7.6% CAD WACC, so at the 10% hurdle value sits below the price: call held at Hold until re-run at 10%"
   },
   {
    "t": "MPB",
@@ -207,9 +274,30 @@
    "buy": 34.06,
    "ret12": 0.264,
    "ret3y": null,
-   "call": "Buy (provisional)",
+   "call": "Buy",
    "src": "MPB - Initiation research - 2026-12-16",
-   "note": "values from the doc, not re-checked in code"
+   "note": "Rebuilt in code: P/TBV x Dec 2027E TBV ties within 0.3%"
+  },
+  {
+   "t": "AXP",
+   "price": 305.93,
+   "down": 269.29,
+   "base": 399.17,
+   "up": 474.75,
+   "odds": [
+    0.25,
+    0.55,
+    0.2
+   ],
+   "weighted": 381.82,
+   "weightedCalc": 381.82,
+   "mismatch": false,
+   "buy": 350.93,
+   "ret12": 0.262,
+   "ret3y": null,
+   "call": "Buy",
+   "src": "Hurdle re-base 2026-12-30 (10% hurdle)",
+   "note": "Justified forward P/E at 10%: 13.8x/17.5x/19.4x (ROTCE 34%/40%/43%, growth 3.5%/5%/5.5%, Claude) vs the doc's 12.5x/15.5x/19.0x"
   },
   {
    "t": "ASO",
@@ -275,25 +363,25 @@
    "note": "Bear fixed to its own multiple: 1.1x x $15.50 TBVPS = $17.05 (note: $16). Cost of equity 10.5-11% > hurdle."
   },
   {
-   "t": "CLPT",
-   "price": 6.38,
-   "down": 3.5,
-   "base": 7.25,
-   "up": 14,
+   "t": "HAYPP",
+   "price": 155.4,
+   "down": 115,
+   "base": 195,
+   "up": 245,
    "odds": [
-    0.3,
-    0.45,
+    0.25,
+    0.5,
     0.25
    ],
-   "weighted": 7.81,
-   "weightedCalc": 7.81,
+   "weighted": 187.5,
+   "weightedCalc": 187.5,
    "mismatch": false,
-   "buy": 7.1,
-   "ret12": 0.225,
+   "buy": 170.45,
+   "ret12": 0.207,
    "ret3y": null,
-   "call": "Buy (provisional)",
-   "src": "CLPT - Initiation & V2 upgrade - 2026-12-16",
-   "note": "Nov 26 Claude value review: intrinsic ~$5-8, central $6.50, pass above ~$4.50; values from the doc, not re-checked in code"
+   "call": "Buy",
+   "src": "HAYPP.ST - Initiation research - 2026-12-16",
+   "note": "price SEK 155.40 Dec 29 from investing.com (IBKR has no Stockholm data); Rebuilt in code: base ties to 12.2x the model's FY28E pre-IFRS 16 EBITDA within 1%; price from investing.com"
   },
   {
    "t": "WRBY",
@@ -312,102 +400,114 @@
    "buy": 20.24,
    "ret12": 0.19399999999999998,
    "ret3y": 0.13,
-   "call": "Buy (provisional)",
+   "call": "Buy",
    "src": "WRBY - Sweep & V2 upgrade - 2026-12-16",
-   "note": "values from the doc, not re-checked in code"
+   "note": "Rebuilt in code: 10-yr DCF ties to the cent"
   },
   {
-   "t": "NRP",
-   "price": 124.1,
-   "down": null,
-   "base": null,
-   "up": null,
-   "odds": null,
-   "weighted": 134,
-   "weightedCalc": null,
-   "mismatch": false,
-   "buy": 132.14,
-   "ret12": 0.171,
-   "ret3y": null,
-   "call": "Buy (provisional)",
-   "src": "NRP - Initiation research - 2026-12-17",
-   "note": "values from the doc, not re-checked in code"
-  },
-  {
-   "t": "HAYPP",
-   "price": 161.6,
-   "down": 115,
-   "base": 195,
-   "up": 245,
+   "t": "TPB",
+   "price": 52.43,
+   "down": 16.1,
+   "base": 50.89,
+   "up": 108.2,
    "odds": [
     0.25,
     0.5,
     0.25
    ],
-   "weighted": 187.5,
-   "weightedCalc": 187.5,
+   "weighted": 56.52,
+   "weightedCalc": 56.52,
    "mismatch": false,
-   "buy": 170.45,
-   "ret12": 0.16,
-   "ret3y": null,
-   "call": "Buy (provisional)",
-   "src": "HAYPP.ST - Initiation research - 2026-12-16",
-   "note": "Price no IBKR quote; doc price Dec 16 (SEK); values from the doc, not re-checked in code"
+   "buy": 56.52,
+   "ret12": 0.18600000000000003,
+   "ret3y": 0.128,
+   "call": "Buy",
+   "src": "TPB - Sweep & V2 upgrade - 2026-12-16",
+   "note": "10% hurdle (Dec 30): the doc's own 10% DCF for all three cases (values today); the SOTP used market multiples; Doc's DCF counts only TPB's share of ALP; the market-multiple SOTP took 25% of pouch value for the ALP partner"
   },
   {
-   "t": "AXP",
-   "price": 305.93,
-   "down": 244,
-   "base": 354,
-   "up": 466,
+   "t": "CRON",
+   "price": 2.915,
+   "down": 2.26,
+   "base": 3.28,
+   "up": 4.35,
+   "odds": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "weighted": 3.29,
+   "weightedCalc": 3.29,
+   "mismatch": false,
+   "buy": 2.99,
+   "ret12": 0.13,
+   "ret3y": null,
+   "call": "Buy",
+   "src": "CRON - Initiation & V2 upgrade - 2026-12-17",
+   "note": "10% hurdle (Dec 30): operating multiple set by the doc's own 10.5% DCF (9.3x FY27E EBITDA vs the doc's 8.5x market multiple); bear/bull keep the doc's spread (6.5x/12.0x); Upside cut from the doc's $4.40 to $4.17 (Claude) so it deducts partner stakes the same way as the base case; Market-multiple SO"
+  },
+  {
+   "t": "CLPT",
+   "price": 6.38,
+   "down": 3.5,
+   "base": 7.25,
+   "up": 14,
+   "odds": [
+    0.4,
+    0.39,
+    0.21
+   ],
+   "weighted": 7.2,
+   "weightedCalc": 7.17,
+   "mismatch": false,
+   "buy": 6.54,
+   "ret12": 0.128,
+   "ret3y": null,
+   "call": "Buy (borderline)",
+   "src": "CLPT - Initiation & V2 upgrade - 2026-12-16",
+   "note": "Odds re-set so an AMT-130 rejection carries 40%, as in the QURE doc (CLPT doc had 30%). Buy only while rejection odds stay under ~41%. Doc said Hold because it used a 15-20% hurdle"
+  },
+  {
+   "t": "NRP",
+   "price": 124.1,
+   "down": 91,
+   "base": 123.88,
+   "up": 175,
+   "odds": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "weighted": 128.44,
+   "weightedCalc": 128.44,
+   "mismatch": false,
+   "buy": 126.9,
+   "ret12": 0.125,
+   "ret3y": null,
+   "call": "Buy",
+   "src": "NRP - Initiation research - 2026-12-17",
+   "note": "Distributions weighted by case ($8.40/$11.35/$13.50). Base on the 10% hurdle (Claude, Dec 30): royalties shrinking 2%/yr at 8.3x FCF, averaged with the doc's DCF ($123.60); the doc's 9.5x gave $135; Rebuilt in code: SOTP cases tie within $0.50; base $135 leans to the SOTP ($138.6) over the DCF ($123"
+  },
+  {
+   "t": "RIG",
+   "price": 4.78,
+   "down": 2.31,
+   "base": 5.15,
+   "up": 7.19,
    "odds": [
     0.25,
     0.55,
     0.2
    ],
-   "weighted": 348.9,
-   "weightedCalc": 348.9,
+   "weighted": 4.85,
+   "weightedCalc": 4.85,
    "mismatch": false,
-   "buy": 321,
-   "ret12": 0.153,
-   "ret3y": null,
-   "call": "Buy",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "12-month values incl. dividends; buy level from Dec 24 docs"
-  },
-  {
-   "t": "EVC",
-   "price": 10.145,
-   "down": null,
-   "base": null,
-   "up": null,
-   "odds": null,
-   "weighted": 11.24,
-   "weightedCalc": null,
-   "mismatch": false,
-   "buy": 10.4,
-   "ret12": 0.128,
-   "ret3y": null,
-   "call": "Buy (provisional)",
-   "src": "EVC - Initiation research - 2026-12-17",
-   "note": "values from the doc, not re-checked in code"
-  },
-  {
-   "t": "CRON",
-   "price": 2.915,
-   "down": null,
-   "base": null,
-   "up": null,
-   "odds": null,
-   "weighted": 3.25,
-   "weightedCalc": null,
-   "mismatch": false,
-   "buy": 2.95,
-   "ret12": 0.115,
-   "ret3y": null,
-   "call": "Hold (provisional)",
-   "src": "CRON - Initiation & V2 upgrade - 2026-12-17",
-   "note": "values from the doc, not re-checked in code"
+   "buy": 4.85,
+   "ret12": 0.11599999999999999,
+   "ret3y": 0.105,
+   "call": "Hold",
+   "src": "RIG - Initiation research - 2026-12-16",
+   "note": "Cases are DCF values today at 10%, so put on the pv basis (Claude); doc leaves a $220M finance lease and ~$105M of pensions out of net debt (about -$0.04 a share net of $230M reserve cash); Rebuilt in code: base DCF bridge ties ($5.15)"
   },
   {
    "t": "JPM",
@@ -428,70 +528,28 @@
    "ret3y": null,
    "call": "Hold (was Buy Dec 24; price rose)",
    "src": "Run 6 valuation update 2026-12-24",
-   "note": "12-month values incl. dividends; price now above the Dec 24 buy level"
-  },
-  {
-   "t": "RYN",
-   "price": 19.14,
-   "down": 13.56,
-   "base": 21.15,
-   "up": 27.45,
-   "odds": [
-    0.3,
-    0.5,
-    0.2
-   ],
-   "weighted": 20.13,
-   "weightedCalc": 20.13,
-   "mismatch": false,
-   "buy": 19.17,
-   "ret12": 0.102,
-   "ret3y": null,
-   "call": "Hold (was Buy Dec 24; price rose)",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "12-month values incl. dividends; price at the Dec 24 buy level"
-  },
-  {
-   "t": "TPB",
-   "price": 52.43,
-   "down": 26,
-   "base": 51,
-   "up": 97,
-   "odds": [
-    0.25,
-    0.5,
-    0.25
-   ],
-   "weighted": 56.25,
-   "weightedCalc": 56.25,
-   "mismatch": false,
-   "buy": 51.45,
-   "ret12": 0.079,
-   "ret3y": null,
-   "call": "Hold (provisional)",
-   "src": "TPB - Sweep & V2 upgrade - 2026-12-16",
-   "note": "doc PW 56.31 vs 56.25 from its own odds; values from the doc, not re-checked in code"
+   "note": "Already on the hurdle: justified P/TBV at 10% in every case (Dec 24 doc)"
   },
   {
    "t": "PGR",
    "price": 232.39,
-   "down": 161,
-   "base": 256,
-   "up": 342,
+   "down": 140.94,
+   "base": 252.66,
+   "up": 380.84,
    "odds": [
     0.3,
     0.5,
     0.2
    ],
-   "weighted": 244.7,
-   "weightedCalc": 244.7,
+   "weighted": 244.78,
+   "weightedCalc": 244.78,
    "mismatch": false,
-   "buy": 222,
-   "ret12": 0.053,
+   "buy": 232.53,
+   "ret12": 0.10099999999999999,
    "ret3y": null,
    "call": "Hold",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "12-month values incl. dividends; buy level from Dec 24 docs"
+   "src": "Hurdle re-base 2026-12-30 (10% hurdle)",
+   "note": "Justified forward P/E at 10%: 12.2x/14.4x/17.3x (ROE 21%/30%/36%, growth 3%/4%/5%, Claude) vs the doc's 13x/14x/15x"
   },
   {
    "t": "CLST",
@@ -515,48 +573,6 @@
    "note": "Base re-set to the note's own justified multiple: 0.81x TBV at 9.5% ROTCE and 11% cost of equity ($15.93, note: $18.60 at 0.95x)."
   },
   {
-   "t": "MIAX",
-   "price": 39.84,
-   "down": 24,
-   "base": 44,
-   "up": 56,
-   "odds": [
-    0.25,
-    0.55,
-    0.2
-   ],
-   "weighted": 41.4,
-   "weightedCalc": 41.4,
-   "mismatch": false,
-   "buy": 37.64,
-   "ret12": 0.039,
-   "ret3y": null,
-   "call": "Hold (provisional)",
-   "src": "MIAX - Initiation research - 2026-12-16",
-   "note": "values from the doc, not re-checked in code"
-  },
-  {
-   "t": "MA",
-   "price": 683.2,
-   "down": 506,
-   "base": 727,
-   "up": 852,
-   "odds": [
-    0.25,
-    0.55,
-    0.2
-   ],
-   "weighted": 696.75,
-   "weightedCalc": 696.75,
-   "mismatch": false,
-   "buy": 638,
-   "ret12": 0.027000000000000003,
-   "ret3y": null,
-   "call": "Hold",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "Reverse DCF at 10%: price needs ~15% a year growth for 10 years; DCF at 11% growth ~$496 (Run 6 open items 2026-12-29)"
-  },
-  {
    "t": "TDW",
    "price": 72.79,
    "down": 34,
@@ -578,46 +594,25 @@
    "note": "Cost of equity 10.9% > hurdle; values stand. Odds are the note's."
   },
   {
-   "t": "RIG",
-   "price": 4.78,
-   "down": 2.31,
-   "base": 5.15,
-   "up": 7.19,
+   "t": "LFTO",
+   "price": 33.75,
+   "down": 21.88,
+   "base": 34.71,
+   "up": 43.98,
    "odds": [
     0.25,
-    0.55,
-    0.2
+    0.5,
+    0.25
    ],
-   "weighted": 4.85,
-   "weightedCalc": 4.85,
+   "weighted": 33.82,
+   "weightedCalc": 33.82,
    "mismatch": false,
-   "buy": 4.41,
-   "ret12": 0.013999999999999999,
-   "ret3y": null,
-   "call": "Hold (provisional)",
-   "src": "RIG - Initiation research - 2026-12-16",
-   "note": "values from the doc, not re-checked in code"
-  },
-  {
-   "t": "V",
-   "price": 446.9,
-   "down": 322,
-   "base": 461,
-   "up": 555,
-   "odds": [
-    0.25,
-    0.55,
-    0.2
-   ],
-   "weighted": 445.05,
-   "weightedCalc": 445.05,
-   "mismatch": false,
-   "buy": 407,
-   "ret12": 0.003,
+   "buy": 30.75,
+   "ret12": 0.002,
    "ret3y": null,
    "call": "Hold",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "12-month values incl. dividends; buy level from Dec 24 docs"
+   "src": "LFTO - Sweep & V2 upgrade - 2026-12-16",
+   "note": "Cases re-derived on one basis (Claude): end-2027 net debt and option dilution at each price; the doc's upside used end-2027 debt but its downside used today's; Rebuilt in code: cases re-derived on one net-debt basis ($21.88/$34.71/$43.98); still Hold"
   },
   {
    "t": "FCNCA",
@@ -635,44 +630,6 @@
    "call": "Hold",
    "src": "FCNCA Value review 2026-12-16 (Claude)",
    "note": "Two cases from the doc's own justified P/TBV (10% COE, 4% growth, TBVPS $1,687.41); 50/50 odds are Claude's; dividend left out; doc verdict Hold, buy below ~$1,700"
-  },
-  {
-   "t": "LFTO",
-   "price": 33.75,
-   "down": 20,
-   "base": 34,
-   "up": 44,
-   "odds": [
-    0.25,
-    0.5,
-    0.25
-   ],
-   "weighted": 33,
-   "weightedCalc": 33,
-   "mismatch": false,
-   "buy": 30,
-   "ret12": -0.022000000000000002,
-   "ret3y": null,
-   "call": "Hold (provisional)",
-   "src": "LFTO - Sweep & V2 upgrade - 2026-12-16",
-   "note": "values from the doc, not re-checked in code"
-  },
-  {
-   "t": "PBT",
-   "price": 29.01,
-   "down": null,
-   "base": null,
-   "up": null,
-   "odds": null,
-   "weighted": 28.02,
-   "weightedCalc": null,
-   "mismatch": false,
-   "buy": 25.47,
-   "ret12": -0.034,
-   "ret3y": null,
-   "call": "Hold (provisional)",
-   "src": "PBT - Initiation & V2 upgrade - 2026-12-17",
-   "note": "values from the doc, not re-checked in code"
   },
   {
    "t": "AMZN",
@@ -694,6 +651,27 @@
    "call": "Hold",
    "src": "Dec 7 names on 10% hurdle 2026-12-29",
    "note": "Average of the DCF (WACC corrected to the note's own 9.84%) and the P/E method with the after-tax AI stakes the note said it included but left out (+$22.8/share)."
+  },
+  {
+   "t": "MIAX",
+   "price": 39.84,
+   "down": 21.33,
+   "base": 34.76,
+   "up": 50.53,
+   "odds": [
+    0.25,
+    0.55,
+    0.2
+   ],
+   "weighted": 34.56,
+   "weightedCalc": 34.56,
+   "mismatch": false,
+   "buy": 34.56,
+   "ret12": -0.046,
+   "ret3y": 0.049,
+   "call": "Hold",
+   "src": "MIAX - Initiation research - 2026-12-16",
+   "note": "10% hurdle (Dec 30): the doc's own 10.4% DCF for all three cases (values today); the base had leaned on market-multiple SOTP; Market-multiple base ($43.98) and SOTP ($47.84) tied in code before the re-base"
   },
   {
    "t": "VVV",
@@ -740,23 +718,65 @@
   {
    "t": "BRK.B",
    "price": 590.92,
-   "down": 427,
-   "base": 479,
-   "up": 527,
+   "down": 420.4,
+   "base": 467.1,
+   "up": 511.4,
    "odds": [
     0.25,
     0.5,
     0.25
    ],
-   "weighted": 478,
-   "weightedCalc": 478,
+   "weighted": 466.5,
+   "weightedCalc": 466.5,
    "mismatch": false,
-   "buy": 461,
-   "ret12": -0.142,
+   "buy": 449.54,
+   "ret12": -0.163,
    "ret3y": null,
    "call": "Hold",
-   "src": "Run 6 valuation update 2026-12-24",
-   "note": "With a hurdle-based BNSF multiple (14.8x base) the buy level is $449.54 (Run 6 open items 2026-12-29)"
+   "src": "Run 6 open items 2026-12-29 (10% hurdle)",
+   "note": "BNSF valued at hurdle-justified 13.5x/14.8x/16.4x earnings (was the doc's market multiple; buy level was $461)"
+  },
+  {
+   "t": "MA",
+   "price": 683.2,
+   "down": 425.4,
+   "base": 496.1,
+   "up": 578,
+   "odds": [
+    0.25,
+    0.55,
+    0.2
+   ],
+   "weighted": 494.81,
+   "weightedCalc": 494.81,
+   "mismatch": false,
+   "buy": 494.81,
+   "ret12": -0.203,
+   "ret3y": -0.012,
+   "call": "Hold",
+   "src": "Run 6 open items 2026-12-29 (10% hurdle)",
+   "note": "DCF at 10% with 9%/11%/13% growth for 10 years, values today (was the doc's P/E view; buy level was $638)"
+  },
+  {
+   "t": "V",
+   "price": 446.9,
+   "down": 268.32,
+   "base": 312.06,
+   "up": 362.8,
+   "odds": [
+    0.25,
+    0.55,
+    0.2
+   ],
+   "weighted": 311.27,
+   "weightedCalc": 311.27,
+   "mismatch": false,
+   "buy": 311.27,
+   "ret12": -0.23399999999999999,
+   "ret3y": -0.025,
+   "call": "Hold",
+   "src": "Hurdle re-base 2026-12-30 (10% hurdle)",
+   "note": "DCF at 10% with 8%/10%/12% growth for 10 years, values today (same build as Mastercard; was the doc's 21x/27x/31x P/E)"
   },
   {
    "t": "FPS",
@@ -799,15 +819,55 @@
    "call": "Hold (Underweight)",
    "src": "Outlier audit 2026-12-29",
    "note": "$303M RINs bill deducted; Investor Day Jan 26"
+  },
+  {
+   "t": "RYN",
+   "price": 19.14,
+   "down": 10.13,
+   "base": 11.03,
+   "up": 12.27,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "weighted": 11.01,
+   "weightedCalc": 11.01,
+   "mismatch": false,
+   "buy": 11.01,
+   "ret12": -0.36700000000000005,
+   "ret3y": -0.085,
+   "call": "Hold",
+   "src": "Hurdle re-base 2026-12-30 (10% hurdle)",
+   "note": "10% DCF $11.03 (doc); downside = $0.76 cut dividend at 10%-2.5%; upside = DCF at 3% growth (Claude approx.). The NAV view (private timberland prices) gave $20.13 weighted"
+  },
+  {
+   "t": "PBT",
+   "price": 29.01,
+   "down": 9.21,
+   "base": 18.36,
+   "up": 28.31,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "weighted": 17.61,
+   "weightedCalc": 17.6,
+   "mismatch": false,
+   "buy": 16,
+   "ret12": -0.39299999999999996,
+   "ret3y": null,
+   "call": "Hold",
+   "src": "PBT - Initiation & V2 upgrade - 2026-12-17",
+   "note": "10% hurdle (Dec 30): justified EV/EBITDA = 0.85 cash conversion x (1+g)/(10%-g), g -5%/0%/+2% (Claude): 5.4x/8.5x/10.8x vs the doc's 11.0x/13.5x/16.5x; base FCF $1.67 from the doc's model; Rebuilt in code: cases tie; base adds $1.80 of FCF a share where the doc's own model has $1.67"
   }
  ],
  "pending": [
-  "BDC",
-  "ARCC",
   "BXSL",
   "GBDC",
   "HTGC",
   "OBDC",
-  "TSLX"
+  "BDC"
  ]
 }
