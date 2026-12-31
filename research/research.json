@@ -2,7 +2,7 @@
  "_meta": {
   "syncedAt": "2026-12-31T08:10:31.974Z",
   "tickers": 54,
-  "driveCheckedAt": "2026-12-28T21:28:11.107Z"
+  "driveCheckedAt": "2026-12-31T18:39:40.048Z"
  },
  "WRBY": {
   "name": "Warby Parker Inc.",
@@ -1041,13 +1041,6 @@
     "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Entravision's reported figure."
    ]
   },
-  "newDocs": [
-   {
-    "title": "EVC - Initiation research - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1k4bPedafcuuEDCmbGvCRsMGZBP60BiX-xcBzP5v20YI/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ],
   "transcripts": [
    {
     "title": "EVC_transcript_2026Q2.md",
@@ -1351,13 +1344,6 @@
     "MIAX reports a restricted-cash amount that its own cash flow statement doesn't fully reconcile in some years; the page shows that gap separately rather than hiding it."
    ]
   },
-  "newDocs": [
-   {
-    "title": "MIAX - Initiation research - 2026-12-16",
-    "url": "https://docs.google.com/document/d/10VDgL17IOJ43jpE9tG7r9Nm40WYIwvE2t4dr119hNFU/edit?usp=drivesdk",
-    "date": "2026-12-17"
-   }
-  ],
   "transcripts": [
    {
     "title": "MIAX - Q3 2026 full earnings call transcript.md",
@@ -1567,13 +1553,6 @@
     }
    ]
   },
-  "newDocs": [
-   {
-    "title": "NRP - Initiation research - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1hucvteRw0tC074vCE_OJO8l3UtgIQs1sIDFym5UrpJc/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ],
   "transcripts": [
    {
     "title": "NRP - Q3 2026 full earnings call transcript.md",
@@ -1802,13 +1781,6 @@
     "Nearly all the value rests on the FDA decision for AMT-130 in Huntington's disease (due 1 May 2027), so the forecast matters less here than that outcome."
    ]
   },
-  "newDocs": [
-   {
-    "title": "QURE - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1DWA7LSwhkIhGSnFnr20rcRDiob5ItIuwgE0VZZlbhOQ/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ],
   "transcripts": [
    {
     "title": "QURE - Q3 2026 full earnings call transcript.md",
@@ -7551,14 +7523,7 @@
    "notes": [
     "ClearPoint reports restricted cash that doesn't fully reconcile in some years; the page shows that gap separately."
    ]
-  },
-  "newDocs": [
-   {
-    "title": "CLPT - Initiation & V2 upgrade - 2026-12-16",
-    "url": "https://docs.google.com/document/d/1QGxOD_OCrVuMCVktKJkeKeKip7Z2cKv-YacX-xaJv6k/edit?usp=drivesdk",
-    "date": "2026-12-17"
-   }
-  ]
+  }
  },
  "BRK.B": {
   "name": "Berkshire Hathaway (Class B)",
@@ -8041,14 +8006,7 @@
      ]
     }
    ]
-  },
-  "newDocs": [
-   {
-    "title": "TPB - Sweep & V2 upgrade - 2026-12-16",
-    "url": "https://docs.google.com/document/d/12GTOroLxuBztTMYNgui2-SgRTwrjBdsljyH-EQCyYlk/edit?usp=drivesdk",
-    "date": "2026-12-17"
-   }
-  ]
+  }
  },
  "LFTO": {
   "name": "Liftoff Mobile, Inc.",
@@ -8694,14 +8652,7 @@
      ]
     }
    ]
-  },
-  "newDocs": [
-   {
-    "title": "RIG - Initiation research - 2026-12-16",
-    "url": "https://docs.google.com/document/d/1EV3sxjPh4oKBKkg2w5J8Td-gTzSDqZgOz596KXJtPb8/edit?usp=drivesdk",
-    "date": "2026-12-17"
-   }
-  ]
+  }
  },
  "MPB": {
   "name": "Mid Penn Bancorp, Inc.",
@@ -12911,13 +12862,6 @@
      ]
     }
    ]
-  },
-  "newDocs": [
-   {
-    "title": "PBT - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/19ysYKbwPXmYwSHAsjcfpxnNnGrZ57MfjIoxj1OvBS5A/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ]
+  }
  }
 }
