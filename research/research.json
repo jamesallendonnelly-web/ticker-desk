@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "syncedAt": "2026-12-30T08:11:04.884Z",
+  "syncedAt": "2026-12-31T08:10:31.974Z",
   "tickers": 54,
   "driveCheckedAt": "2026-12-28T21:28:11.107Z"
  },
@@ -542,16 +542,16 @@
  "CRON": {
   "name": "Cronos Group Inc.",
   "folder": "https://drive.google.com/drive/folders/1O5IZeIL6GfUoZBwj0InWRhEox-pgfcpm",
-  "asOf": "2026-12-29",
-  "summary": "The documents rate Cronos a Hold. The Dec 29 scoreboard trims the upside to $4.17 from $4.40 so partner stakes are deducted as in the base case, giving a weighted $3.19 (base $3.19, downside $2.20) against $2.915. The case rests on a cash-heavy balance sheet (about $2.02 a share of pro forma net cash) plus a now-profitable brand business with 50%+ gross margins. Israel's 140.3% provisional anti-dumping guarantee and the unresolved Dutch Bibob review of CanAdelaar cap the upside.",
+  "asOf": "2026-12-30",
+  "summary": "The Dec 30 scoreboard moves Cronos from Hold to Buy, close to the 12% line. The operating multiple is now set by the review's own 10.5% DCF (9.3x FY27E EBITDA, from a market 8.5x), giving a weighted $3.29 against $2.915. The case rests on a cash-heavy balance sheet (about $2.02 a share of pro forma net cash) plus a now-profitable brand business. Israel's 140.3% provisional anti-dumping guarantee and the unresolved Dutch Bibob review of CanAdelaar cap the upside.",
   "value": {
-   "base": 3.19,
-   "bull": 4.17,
-   "bear": 2.2,
+   "base": 3.28,
+   "bull": 4.35,
+   "bear": 2.26,
    "currency": "USD",
    "unit": "per share",
-   "doc": "Coverage scoreboard - 2026-12-29",
-   "date": "2026-12-29"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 265000000,
@@ -572,9 +572,9 @@
   },
   "docs": [
    {
-    "title": "Coverage scoreboard - 2026-12-29",
-    "url": "https://docs.google.com/spreadsheets/d/14LphGlkcRB0-LT0yJkWIVRBNwt0y3Vb-GmI4J7XrLwM/edit?usp=drivesdk",
-    "date": "2026-12-29"
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
    },
    {
     "title": "CRON - Initiation & V2 upgrade - 2026-12-17",
@@ -607,7 +607,7 @@
     "date": "2026-11-19"
    }
   ],
-  "view": "Hold at $2.915: weighted 12-month value $3.19 (downside $2.20, base $3.19, upside $4.17); net cash limits the downside but Israel and Dutch rulings cap upside.",
+  "view": "Buy at $2.915 (was Hold): weighted 12-month value $3.29 (downside $2.26, base $3.28, upside $4.35); buy level $2.99, so the margin is thin.",
   "thesis": [
    "Pro forma net cash of $744M is about $2.02 a share, roughly 68% of the $2.96 price.",
    "Gross margin rose from 13.7% in FY23 to 50.9% in Q3 2026 as the business turned profitable.",
@@ -634,16 +634,20 @@
     "value": "$2.915"
    },
    {
-    "label": "Weighted value, 12 months (25/50/25)",
-    "value": "$3.19"
+    "label": "Weighted value (odds 25/50/25)",
+    "value": "$3.29"
    },
    {
     "label": "Buy level",
-    "value": "$2.90"
+    "value": "$2.99"
    },
    {
     "label": "12-month return",
-    "value": "+9.3%"
+    "value": "+13.0%"
+   },
+   {
+    "label": "Base EV / EBITDA FY27E, from the 10.5% DCF",
+    "value": "9.3x"
    },
    {
     "label": "Diluted market cap, at $2.96",
@@ -656,10 +660,6 @@
    {
     "label": "EV / FY27E adj. EBITDA, at $2.96",
     "value": "7.1x"
-   },
-   {
-    "label": "EV / FY27E operating FCF ex-SBC, at $2.96",
-    "value": "12.9x"
    }
   ],
   "catalysts": [
@@ -798,16 +798,16 @@
  "EVC": {
   "name": "Entravision Communications Corporation",
   "folder": "https://drive.google.com/drive/folders/1Wn7UAQrhkvBn1KdGxoqcUxC1owKLlJE8",
-  "asOf": "2026-12-17",
-  "summary": "The documents initiate EVC at BUY with an $11.24 probability-weighted target (base $11.08, bull $17.44, bear $5.36) from a sum of the parts that values core ad-tech at 9.5x operating profit and the Hong Kong whale at only 3.5x. The view is that the market still prices a broadcaster-plus-one-customer discount even as ex-whale ad-tech compounds. The main risks are the 30% revenue whale, a TelevisaUnivision exit after March 2027 and the Santa Monica lease lawsuit.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates EVC a Buy. The Dec 30 scoreboard moves the base case to the initiation's own 11% DCF with stock pay as a cost, $13.72, from a market-multiple sum of the parts; the weighted value is $13.92 against $10.145. The view is that the market still prices a broadcaster-plus-one-customer discount even as ad-tech outside its largest client compounds. The main risks are the Hong Kong client at 30% of revenue, a TelevisaUnivision exit after March 2027 and the Santa Monica lease lawsuit.",
   "value": {
-   "base": 11.08,
-   "bull": 17.44,
-   "bear": 5.36,
+   "base": 13.72,
+   "bull": 21.54,
+   "bear": 6.69,
    "currency": "USD",
    "unit": "per share",
-   "doc": "EVC - Initiation research - 2026-12-17",
-   "date": "2026-12-17"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 933000000,
@@ -828,6 +828,11 @@
    "2026-11-16": "American Century disclosed a 15.4% Class A stake; Gate City Capital trimmed 20% in Q3."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "EVC - Initiation research - 2026-12-17",
     "url": "https://docs.google.com/document/d/1k4bPedafcuuEDCmbGvCRsMGZBP60BiX-xcBzP5v20YI/edit?usp=drivesdk",
@@ -859,7 +864,7 @@
     "date": "2026-11-19"
    }
   ],
-  "view": "BUY: 12-month probability-weighted target $11.24 vs $9.74 (+15.4%, +17.5% with the dividend); ad-tech is still priced at a concentration discount.",
+  "view": "Buy at $10.145: weighted value $13.92 on the 10% hurdle basis (downside $6.69, base $13.72, upside $21.54); ad-tech is still priced at a concentration discount.",
   "thesis": [
    "Ad-tech (ATS) is now 78% of revenue; Q3 2026 ATS revenue rose 133% to $177M.",
    "Ex-whale ATS revenue grew 19% QoQ to about $109M (+68% YoY), so growth is broadening.",
@@ -882,36 +887,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (Dec 17, 2026)",
-    "value": "$9.74"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$10.145"
    },
    {
-    "label": "12M probability-weighted target",
-    "value": "$11.24 (+15.4%)"
+    "label": "Weighted value (odds 25/50/25)",
+    "value": "$13.92"
    },
    {
-    "label": "Diluted market cap",
+    "label": "Buy level",
+    "value": "$13.92"
+   },
+   {
+    "label": "12-month return",
+    "value": "+50.9%"
+   },
+   {
+    "label": "Diluted market cap, at $9.74",
     "value": "$1,032M"
    },
    {
-    "label": "Diluted EV (ex-leases)",
+    "label": "Diluted EV (ex-leases), at $9.74",
     "value": "$1,095M"
    },
    {
-    "label": "EV / adj. EBITDA FY26E / FY27E",
+    "label": "EV / adj. EBITDA FY26E / FY27E, at $9.74",
     "value": "7.8x / 7.1x"
    },
    {
-    "label": "EV / (FCF - SBC) FY27E",
+    "label": "EV / (FCF - SBC) FY27E, at $9.74",
     "value": "12.6x"
-   },
-   {
-    "label": "Operating P/E FY27E",
-    "value": "11.6x"
-   },
-   {
-    "label": "Net debt / EBITDA LTM (ex-leases)",
-    "value": "0.6x"
    }
   ],
   "catalysts": [
@@ -1016,6 +1021,33 @@
     }
    ]
   },
+  "model": {
+   "asOf": "2026-12-01",
+   "targets": [
+    {
+     "metric": "adjEbitda",
+     "fy": 2027,
+     "v": 129600000,
+     "s": "Y",
+     "note": "your run rate: first-half adjusted EBITDA times two"
+    }
+   ],
+   "adjKpi": "Adjusted EBITDA",
+   "adjEbitdaAdds": [
+    "da",
+    "sbc"
+   ],
+   "notes": [
+    "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Entravision's reported figure."
+   ]
+  },
+  "newDocs": [
+   {
+    "title": "EVC - Initiation research - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1k4bPedafcuuEDCmbGvCRsMGZBP60BiX-xcBzP5v20YI/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "transcripts": [
    {
     "title": "EVC_transcript_2026Q2.md",
@@ -1097,48 +1129,21 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "newDocs": [
-   {
-    "title": "EVC - Initiation research - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1k4bPedafcuuEDCmbGvCRsMGZBP60BiX-xcBzP5v20YI/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "targets": [
-    {
-     "metric": "adjEbitda",
-     "fy": 2027,
-     "v": 129600000,
-     "s": "Y",
-     "note": "your run rate: first-half adjusted EBITDA times two"
-    }
-   ],
-   "adjKpi": "Adjusted EBITDA",
-   "adjEbitdaAdds": [
-    "da",
-    "sbc"
-   ],
-   "notes": [
-    "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to Entravision's reported figure."
-   ]
-  }
+  ]
  },
  "MIAX": {
   "name": "Miami International Holdings, Inc.",
   "folder": "https://drive.google.com/drive/folders/1m4JBi5DYuDyiLjxHkJ__16ibpImz3IxD",
-  "asOf": "2026-12-16",
-  "summary": "The documents rate MIAX a buy: a debt-free options exchange operator with very high incremental margins, trading at a large discount to exchange peers. Base value is $44 a share ($41.40 probability-weighted), blending an SBC-as-cash DCF of $34.76 with a SOTP of $47.84. The main risk is that 2026 options volumes are a cyclical peak and that multi-listed options pricing erodes without a proprietary product to fall back on.",
+  "asOf": "2026-12-30",
+  "summary": "The scoreboard now has MIAX at Hold. The Dec 30 re-base uses the initiation's own 10.4% DCF for all three cases instead of leaning on a market-multiple sum of the parts, which cuts the base to $34.76 from $44 and the weighted value to $34.56 against $39.84. The documents still see a debt-free options exchange with very high incremental margins. The main risk is that 2026 options volumes are a cyclical peak and that multi-listed options pricing erodes without a proprietary product to fall back on.",
   "value": {
-   "base": 44,
-   "bull": 56,
-   "bear": 24,
+   "base": 34.76,
+   "bull": 50.53,
+   "bear": 21.33,
    "currency": "USD",
    "unit": "per share",
-   "doc": "MIAX - Initiation research - 2026-12-16",
-   "date": "2026-12-16"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 586000000,
@@ -1160,6 +1165,11 @@
    "2026-12-11": "Dorman Trading leadership change to push distribution of Bloomberg index futures."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "MIAX - Initiation research - 2026-12-16",
     "url": "https://docs.google.com/document/d/10VDgL17IOJ43jpE9tG7r9Nm40WYIwvE2t4dr119hNFU/edit?usp=drivesdk",
@@ -1186,7 +1196,7 @@
     "date": "2026-11-05"
    }
   ],
-  "view": "Buy at $36.31: base value $44 (probability-weighted $41.40), with a 12.1x TTM EV/EBITDA versus a 19.0x exchange-peer median.",
+  "view": "Hold at $39.84 (was Buy): weighted DCF value $34.56 (downside $21.33, base $34.76, upside $50.53), below the price once market multiples are dropped.",
   "thesis": [
    "Options carry a 76.8% segment Adj. EBITDA margin, and extra net revenue converts to Adj. EBITDA at about 70% to 75%.",
    "Options share recovered to 18.1% in Nov 2026 (+120 bps MoM), after 16.7% in Sep, on the Sapphire floor ramp.",
@@ -1209,36 +1219,36 @@
   ],
   "valuation": [
    {
-    "label": "Share price (2026-12-16)",
-    "value": "$36.31"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$39.84"
    },
    {
-    "label": "Market cap (111.3M TSM diluted shares)",
+    "label": "Weighted value (odds 25/55/20)",
+    "value": "$34.56"
+   },
+   {
+    "label": "Buy level",
+    "value": "$34.56"
+   },
+   {
+    "label": "12-month return",
+    "value": "−4.6%"
+   },
+   {
+    "label": "Market cap (111.3M TSM shares), at $36.31",
     "value": "$4,042M"
    },
    {
-    "label": "EV (ex-leases)",
+    "label": "EV (ex-leases), at $36.31",
     "value": "$3,345M"
    },
    {
-    "label": "EV / Adj. EBITDA TTM",
+    "label": "EV / Adj. EBITDA TTM, at $36.31",
     "value": "12.1x"
    },
    {
-    "label": "EV / Adj. EBITDA FY27E",
+    "label": "EV / Adj. EBITDA FY27E, at $36.31",
     "value": "10.5x"
-   },
-   {
-    "label": "Lease-adjusted EV / EBITDAR TTM",
-    "value": "11.4x"
-   },
-   {
-    "label": "EV / (FCF - SBC) FY27E",
-    "value": "15.3x"
-   },
-   {
-    "label": "Net cash (ex-leases)",
-    "value": "$697M"
    }
   ],
   "catalysts": [
@@ -1320,6 +1330,34 @@
     }
    ]
   },
+  "model": {
+   "asOf": "2026-12-01",
+   "targets": [
+    {
+     "metric": "adjEbitda",
+     "fy": 2027,
+     "v": 277000000,
+     "s": "Y",
+     "note": "your FY27 adjusted EBITDA estimate"
+    }
+   ],
+   "adjKpi": "Adjusted EBITDA",
+   "adjEbitdaAdds": [
+    "da",
+    "sbc"
+   ],
+   "notes": [
+    "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to MIAX's reported figure.",
+    "MIAX reports a restricted-cash amount that its own cash flow statement doesn't fully reconcile in some years; the page shows that gap separately rather than hiding it."
+   ]
+  },
+  "newDocs": [
+   {
+    "title": "MIAX - Initiation research - 2026-12-16",
+    "url": "https://docs.google.com/document/d/10VDgL17IOJ43jpE9tG7r9Nm40WYIwvE2t4dr119hNFU/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ],
   "transcripts": [
    {
     "title": "MIAX - Q3 2026 full earnings call transcript.md",
@@ -1345,49 +1383,21 @@
     ],
     "kpi": null
    }
-  ],
-  "newDocs": [
-   {
-    "title": "MIAX - Initiation research - 2026-12-16",
-    "url": "https://docs.google.com/document/d/10VDgL17IOJ43jpE9tG7r9Nm40WYIwvE2t4dr119hNFU/edit?usp=drivesdk",
-    "date": "2026-12-17"
-   }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "targets": [
-    {
-     "metric": "adjEbitda",
-     "fy": 2027,
-     "v": 277000000,
-     "s": "Y",
-     "note": "your FY27 adjusted EBITDA estimate"
-    }
-   ],
-   "adjKpi": "Adjusted EBITDA",
-   "adjEbitdaAdds": [
-    "da",
-    "sbc"
-   ],
-   "notes": [
-    "Adjusted EBITDA is operating income plus D&A and stock comp, calibrated to MIAX's reported figure.",
-    "MIAX reports a restricted-cash amount that its own cash flow statement doesn't fully reconcile in some years; the page shows that gap separately rather than hiding it."
-   ]
-  }
+  ]
  },
  "NRP": {
   "name": "Natural Resource Partners L.P.",
   "folder": "https://drive.google.com/drive/folders/1nPDJY286ImQEMCjQ5ZOzHSf46oUUGT9K",
-  "asOf": "2026-12-17",
-  "summary": "The documents initiate NRP at Buy: with debt gone by year-end 2026, a zero-capex royalty business can pay out almost all of its cash, and the stock gives no credit for a soda ash recovery. The weighted 12-month target is $134.00 (base $135, bull $175, bear $91), from a blend of DCF ($123.60) and sum-of-the-parts ($138.63). The main risks are lessee concentration, more Sisecam Wyoming capital calls, and coal prices.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates NRP a Buy, now with little room. The Dec 30 re-base values royalties shrinking 2% a year at 8.3x FCF and averages that with the initiation's DCF, cutting the base to $123.88 from $135; the weighted value is $128.44 before distributions, against $124.10. With debt gone by year-end 2026, a zero-capex royalty business can pay out almost all of its cash. The main risks are lessee concentration, more Sisecam Wyoming capital calls, and coal prices.",
   "value": {
-   "base": 135,
+   "base": 123.88,
    "bull": 175,
    "bear": 91,
    "currency": "USD",
    "unit": "per unit",
-   "doc": "NRP - Initiation research - 2026-12-17",
-   "date": "2026-12-17"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 186000000,
@@ -1405,6 +1415,11 @@
   },
   "docs": [
    {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
+   {
     "title": "NRP - Initiation research - 2026-12-17",
     "url": "https://docs.google.com/document/d/1hucvteRw0tC074vCE_OJO8l3UtgIQs1sIDFym5UrpJc/edit?usp=drivesdk",
     "date": "2026-12-17"
@@ -1415,7 +1430,7 @@
     "date": "2026-11-21"
    }
   ],
-  "view": "Buy at $117.12: 12-month weighted target $134.00 (+14.4% price, +24.1% total return), at 9.0x FY27E EV / FCF.",
+  "view": "Buy at $124.10, just over the 12% line: weighted value $128.44 plus distributions (downside $91, base $123.88, upside $175); buy level $126.90.",
   "thesis": [
    "Debt goes to zero in December 2026, freeing nearly all FCF for distributions ($11.35/unit modeled for FY27E).",
    "Q3 2026 distribution stepped up to $2.34/unit from the $0.75 regular rate.",
@@ -1438,36 +1453,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-17)",
-    "value": "$117.12"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$124.10"
    },
    {
-    "label": "Enterprise value (GP-adjusted)",
+    "label": "Weighted value (odds 25/50/25)",
+    "value": "$128.44"
+   },
+   {
+    "label": "Buy level",
+    "value": "$126.90"
+   },
+   {
+    "label": "12-month return",
+    "value": "+12.5%"
+   },
+   {
+    "label": "Base FCF multiple at the 10% hurdle",
+    "value": "8.3x"
+   },
+   {
+    "label": "Enterprise value (GP-adjusted), at $117.12",
     "value": "$1,546M"
    },
    {
-    "label": "EV / Adj. EBITDA FY27E",
+    "label": "EV / Adj. EBITDA FY27E, at $117.12",
     "value": "9.7x"
    },
    {
-    "label": "EV / FCF FY27E",
+    "label": "EV / FCF FY27E, at $117.12",
     "value": "9.0x"
-   },
-   {
-    "label": "EV / (FCF - SBC) FY27E",
-    "value": "9.5x"
-   },
-   {
-    "label": "FCF yield FY27E",
-    "value": "10.8%"
-   },
-   {
-    "label": "Distribution yield FY27E",
-    "value": "9.7%"
-   },
-   {
-    "label": "Net debt / EBITDA (Q3 2026)",
-    "value": "-0.2x"
    }
   ],
   "kpis": {
@@ -1552,6 +1567,13 @@
     }
    ]
   },
+  "newDocs": [
+   {
+    "title": "NRP - Initiation research - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1hucvteRw0tC074vCE_OJO8l3UtgIQs1sIDFym5UrpJc/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "transcripts": [
    {
     "title": "NRP - Q3 2026 full earnings call transcript.md",
@@ -1563,28 +1585,21 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "newDocs": [
-   {
-    "title": "NRP - Initiation research - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1hucvteRw0tC074vCE_OJO8l3UtgIQs1sIDFym5UrpJc/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
   ]
  },
  "QURE": {
   "name": "uniQure N.V.",
   "folder": "https://drive.google.com/drive/folders/1AXfqd1KuFU6w3shT8ACmhzxTFgSjOgeI",
-  "asOf": "2026-12-17",
-  "summary": "The documents upgrade QURE to a Speculative Buy as an event-driven bet on the May 1, 2027 FDA decision for AMT-130, with a $34.26 probability-weighted target (bear $8.26 at 40%, base $39.25 at 45%, bull $88.66 at 15%). Approval odds were raised from 55% to 60% after the Lancet Neurology publication, while the price implies about 36%. The main risk is a CRL over the external-control data or manufacturing, and the 48-month cUHDRS result is a known weak spot.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates QURE a Buy as an event-driven bet on the May 1, 2027 FDA decision for AMT-130. The scoreboard rebuilt the review's sum of the parts and it ties: $34.27 weighted (downside $8.27 at 40%, base $39.25 at 45%, upside $88.66 at 15%) against $18.64. The review uses 60% approval odds; the call holds above about 29%. The main risk is a rejection over the external-control data or manufacturing, worth a 56% loss at 40% odds, and the 48-month cUHDRS result is a known weak spot.",
   "value": {
    "base": 39.25,
    "bull": 88.66,
-   "bear": 8.26,
+   "bear": 8.27,
    "currency": "USD",
    "unit": "per share",
-   "doc": "QURE - Initiation & V2 upgrade - 2026-12-17",
-   "date": "2026-12-17"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 40000000,
@@ -1604,6 +1619,11 @@
    "2026-12-15": "Lancet Neurology published 36-month AMT-130 data; approval odds raised from 55% to 60%."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "QURE - Initiation & V2 upgrade - 2026-12-17",
     "url": "https://docs.google.com/document/d/1DWA7LSwhkIhGSnFnr20rcRDiob5ItIuwgE0VZZlbhOQ/edit?usp=drivesdk",
@@ -1635,7 +1655,7 @@
     "date": "2026-11-19"
    }
   ],
-  "view": "Speculative Buy: 12-month probability-weighted target $34.26 vs $20.65 (+65.9%); the price implies ~36% approval odds for AMT-130 against the author's 60%.",
+  "view": "Buy at $18.64: weighted 12-month value $34.27 (downside $8.27, base $39.25, upside $88.66); stays a Buy while AMT-130 approval odds are above about 29%.",
   "thesis": [
    "AMT-130 for Huntington's has Priority Review with a May 1, 2027 PDUFA date and UK MHRA filing validated.",
    "Lancet Neurology published 36-month data: 75% slowing on cUHDRS (p=0.0033) and 60% on TFC.",
@@ -1658,36 +1678,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (Dec 17, 2026)",
-    "value": "$20.65"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$18.64"
    },
    {
-    "label": "12M probability-weighted target",
-    "value": "$34.26 (+65.9%)"
+    "label": "Weighted value (odds 40/45/15)",
+    "value": "$34.27"
+   },
+   {
+    "label": "Buy level",
+    "value": "$31.15"
+   },
+   {
+    "label": "12-month return",
+    "value": "+83.8%"
    },
    {
     "label": "Risk-adjusted SOTP (ex bull tail)",
     "value": "$28.89"
    },
    {
-    "label": "Diluted market cap",
+    "label": "Diluted market cap, at $20.65",
     "value": "$1,524M"
    },
    {
-    "label": "Core EV",
+    "label": "Core EV, at $20.65",
     "value": "$824M"
    },
    {
     "label": "Cash and investments (Q3 2026)",
     "value": "$768M"
-   },
-   {
-    "label": "Market-implied AMT-130 approval odds",
-    "value": "36.1%"
-   },
-   {
-    "label": "WACC",
-    "value": "11.3%"
    }
   ],
   "catalysts": [
@@ -1776,6 +1796,19 @@
     }
    ]
   },
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Nearly all the value rests on the FDA decision for AMT-130 in Huntington's disease (due 1 May 2027), so the forecast matters less here than that outcome."
+   ]
+  },
+  "newDocs": [
+   {
+    "title": "QURE - Initiation & V2 upgrade - 2026-12-17",
+    "url": "https://docs.google.com/document/d/1DWA7LSwhkIhGSnFnr20rcRDiob5ItIuwgE0VZZlbhOQ/edit?usp=drivesdk",
+    "date": "2026-12-18"
+   }
+  ],
   "transcripts": [
    {
     "title": "QURE - Q3 2026 full earnings call transcript.md",
@@ -1787,34 +1820,21 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "newDocs": [
-   {
-    "title": "QURE - Initiation & V2 upgrade - 2026-12-17",
-    "url": "https://docs.google.com/document/d/1DWA7LSwhkIhGSnFnr20rcRDiob5ItIuwgE0VZZlbhOQ/edit?usp=drivesdk",
-    "date": "2026-12-18"
-   }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Nearly all the value rests on the FDA decision for AMT-130 in Huntington's disease (due 1 May 2027), so the forecast matters less here than that outcome."
-   ]
-  }
+  ]
  },
  "PGR": {
   "name": "Progressive",
   "folder": "https://drive.google.com/drive/folders/1T-feC5w1cCAo-A3Zk3ibN3je3vdH_o43",
-  "asOf": "2026-12-24",
-  "summary": "The review rates Progressive a hold: an exceptional franchise with a ~34% ROE, but underwriting margins have peaked. Its base case has the combined ratio normalising to 91 and values the shares at $245 before $11 of dividends, for a weighted 12-month return of about 7.6%, short of the 10% hurdle now used for every name. The main risk is a soft market in which claim costs outrun pricing and reserve releases reverse.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates Progressive a Hold: an exceptional franchise with a ~34% ROE, but underwriting margins have peaked. The Dec 30 re-base uses the P/Es a 10% hurdle justifies (14.4x in the base case), giving a weighted $244.78 against $232.39, a 10.1% return where a Buy needs 12%. ROE and growth inputs behind those multiples are Claude's. The main risk is a soft market in which claim costs outrun pricing and reserve releases reverse.",
   "value": {
-   "base": 245,
-   "bull": 331,
-   "bear": 150,
+   "base": 252.66,
+   "bull": 380.84,
+   "bear": 140.94,
    "currency": "USD",
    "unit": "per share",
-   "doc": "PGR - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "eps": 16.45
@@ -1831,6 +1851,11 @@
    "2026-10-14": "Q3 2026: combined ratio 88.7, NPW +4%, EPS $4.37; accident-year loss ratio 70.5 vs 66.6 on severity."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "PGR - V2 review and model fixes - 2026-12-24 (valuation update)",
     "url": "https://docs.google.com/document/d/14E_jlBmEfXevHHO3CZOIgnc-avDh9lg0j_SUEesz9KM/edit?usp=drivesdk",
@@ -1865,14 +1890,9 @@
     "title": "PGR - October monthly earnings release.pdf",
     "url": "https://drive.google.com/file/d/1yD-0Y4s8uQin54cfT4ZkUTKCUcD9ItTE/view?usp=drivesdk",
     "date": "2026-11-20"
-   },
-   {
-    "title": "PGR - September and Q3 earnings release.html",
-    "url": "https://drive.google.com/file/d/1QD4cvYOfEMLZivUDLu0ojM1Ai29vLwfA/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
-  "view": "Hold at $227.43: base value is $245 plus $11 of dividends ($150 downside, $331 upside), a +7.6% weighted return, below the 10% hurdle; buy below about $222.",
+  "view": "Hold at $232.39: base value $252.66 ($140.94 downside, $380.84 upside), $244.78 weighted, a +10.1% return; buy level $232.53.",
   "thesis": [
    "Underwriting costs run about 5 points below the industry, and float has cost less than nothing in every year shown.",
    "Policies in force reached 40.6M in November 2026, still up 6% YoY.",
@@ -1895,40 +1915,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-22, with dividend)",
-    "value": "$227.43"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$232.39"
    },
    {
-    "label": "P/E LTM to November",
+    "label": "Weighted value (odds 30/50/20)",
+    "value": "$244.78"
+   },
+   {
+    "label": "Buy level",
+    "value": "$232.53"
+   },
+   {
+    "label": "12-month return",
+    "value": "+10.1%"
+   },
+   {
+    "label": "Justified forward P/E at 10% (down/base/up)",
+    "value": "12.2x / 14.4x / 17.3x"
+   },
+   {
+    "label": "P/E LTM to November, at $227.43",
     "value": "11.8x"
    },
    {
-    "label": "P/E FY2027E",
+    "label": "P/E FY2027E, at $227.43",
     "value": "13.8x"
    },
    {
-    "label": "P/B (Sep 2026)",
+    "label": "P/B (Sep 2026), at $227.43",
     "value": "3.8x"
-   },
-   {
-    "label": "Probability-weighted value, incl. dividends",
-    "value": "$245"
-   },
-   {
-    "label": "Base multiple on FY2028E EPS",
-    "value": "14.0x"
-   },
-   {
-    "label": "Debt / total capital (Sep 2026)",
-    "value": "19.6%"
-   },
-   {
-    "label": "Weighted-average coupon",
-    "value": "4.15%"
-   },
-   {
-    "label": "Buy level, with / without Jan. dividend",
-    "value": "$222 / $212"
    }
   ],
   "catalysts": [
@@ -2200,6 +2216,13 @@
     }
    ]
   },
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Progressive targets a 96% combined ratio and returns excess capital through an annual variable dividend, paid in the first quarter.",
+    "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
+   ]
+  },
   "transcripts": [
    {
     "title": "PGR - Q3 2026 full earnings call transcript.md",
@@ -2221,28 +2244,21 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Progressive targets a 96% combined ratio and returns excess capital through an annual variable dividend, paid in the first quarter.",
-    "Premiums grow off the same quarter a year earlier; buybacks hold premiums to equity at the latest ratio."
-   ]
-  }
+  ]
  },
  "COF": {
   "name": "Capital One Financial",
   "folder": "https://drive.google.com/drive/folders/1oDse0Rc3Yy3Sm9gGrXTT791Pff1W_e9D",
-  "asOf": "2026-12-24",
-  "summary": "The review rates Capital One a buy with moderate conviction. At $169.88 the price implies roughly a 14% through-cycle ROTCE, while the base case reaches 16.2% in FY27E and 18.6% in FY28E. Moving to a single 10% cost of equity lifts the weighted value to $218 from $207. That depends on Discover synergies landing and buybacks taking CET1 to 12.5%. The main risk is card credit: a downside with charge-offs above 4% is worth $110.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates Capital One a Buy. The Dec 30 re-base sets every case at the tangible-book multiple a 10% hurdle justifies and drops the old 2.4x cap on the upside, so the weighted value rises to $235.69 against $169.58; with the cap the buy level would be $203, still a Buy. The case depends on Discover synergies landing and buybacks bringing CET1 down to 12.5%. The main risk is card credit: the downside is worth $110.47.",
   "value": {
-   "base": 257,
-   "bull": 283,
-   "bear": 110,
+   "base": 261.03,
+   "bull": 360.18,
+   "bear": 110.47,
    "currency": "USD",
    "unit": "per share",
-   "doc": "COF - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 67006000000,
@@ -2258,6 +2274,11 @@
    "2026-10-20": "Q3 2026: adjusted EPS $6.69 (+12% YoY), NIM 8.41% (+40 bp QoQ), CET1 13.8%, TBVPS $102.72 after a $3.7B AOCI hit."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "COF - V2 review and model fixes - 2026-12-24 (valuation update)",
     "url": "https://docs.google.com/document/d/1FfJpIO1XvGfPNb_DLcgVf3yb2QfiDmc_c3VBEerj1Uk/edit?usp=drivesdk",
@@ -2292,14 +2313,9 @@
     "title": "valuation.md",
     "url": "https://drive.google.com/file/d/1dWIwFQe73OpSVSdMKDhSIaKWdOFCcpSF/view?usp=drivesdk",
     "date": "2026-11-05"
-   },
-   {
-    "title": "EPS_TBVPS_ROTCE_projections.md",
-    "url": "https://drive.google.com/file/d/1USGPCJvcqPX95iSqNXAWyNXYa6pm4Dpy/view?usp=drivesdk",
-    "date": "2026-11-05"
    }
   ],
-  "view": "Buy, moderate conviction: base value $257 ($110 downside, $283 upside) and $218 weighted vs $169.88, about a 30% expected return against a 10% hurdle; buy below $201.",
+  "view": "Buy at $169.58: base value $261.03 ($110.47 downside, $360.18 upside), $235.69 weighted; buy level $217.27 on the 10% hurdle.",
   "thesis": [
    "At 1.7x tangible book and 10.0x LTM GAAP EPS, the price implies roughly a 14% through-cycle ROTCE.",
    "Base case ROTCE is 16.2% in FY27E and 18.6% in FY28E, even with a 3.30% net charge-off rate.",
@@ -2322,40 +2338,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-22)",
-    "value": "$169.88"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$169.58"
    },
    {
-    "label": "P/TBV (Q3 2026 TBVPS $102.72)",
-    "value": "1.7x"
-   },
-   {
-    "label": "P/E LTM GAAP",
-    "value": "10.0x"
-   },
-   {
-    "label": "Market cap",
-    "value": "$102.2B"
-   },
-   {
-    "label": "Probability-weighted value",
-    "value": "$218"
-   },
-   {
-    "label": "Base multiple of tangible book",
-    "value": "2.2x"
-   },
-   {
-    "label": "Cost of equity (hurdle)",
-    "value": "10%"
-   },
-   {
-    "label": "Stated rate, long-term debt",
-    "value": "4.85%"
+    "label": "Weighted value (odds 30/50/20)",
+    "value": "$235.69"
    },
    {
     "label": "Buy level",
-    "value": "$201"
+    "value": "$217.27"
+   },
+   {
+    "label": "12-month return",
+    "value": "+40.9%"
+   },
+   {
+    "label": "Justified P/TBV at 10% (down/base/up)",
+    "value": "0.98x / 2.23x / 3.06x"
+   },
+   {
+    "label": "P/TBV (Q3 2026 TBVPS $102.72), at $169.88",
+    "value": "1.7x"
+   },
+   {
+    "label": "P/E LTM GAAP, at $169.88",
+    "value": "10.0x"
+   },
+   {
+    "label": "Market cap, at $169.88",
+    "value": "$102.2B"
    }
   ],
   "catalysts": [
@@ -2487,18 +2499,6 @@
     }
    ]
   },
-  "transcripts": [
-   {
-    "title": "COF - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:33.436Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
   "model": {
    "asOf": "2026-12-01",
    "targets": [
@@ -2535,7 +2535,19 @@
     "Your EPS path sets the efficiency ratio each year; loan growth, margin and credit costs are Claude's, from the latest quarters.",
     "Capital One now includes Discover, so year-over-year growth in 2025 and 2026 is inflated by the deal; the model starts from the combined run rate."
    ]
-  }
+  },
+  "transcripts": [
+   {
+    "title": "COF - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1ruXlDAdKTI94XJBzvf21txbg46CVFCf0/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:33.436Z",
+    "items": [],
+    "kpi": null
+   }
+  ]
  },
  "ALLY": {
   "name": "Ally Financial",
@@ -2786,6 +2798,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "ALLY - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1uowEYO8I6skEr0lzhhBtSi-rhfwdAeoJ/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:35.121Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -2827,19 +2851,7 @@
     "Ally's filings don't tag net interest income on its own, so the page takes total revenue less non-interest income.",
     "Retail auto charge-offs drive most of the credit cost; the model holds the charge-off rate at the outlook after 2026."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "ALLY - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1uowEYO8I6skEr0lzhhBtSi-rhfwdAeoJ/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:35.121Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "JPM": {
   "name": "JPMorgan Chase & Co.",
@@ -3142,16 +3154,16 @@
  "V": {
   "name": "Visa",
   "folder": "https://drive.google.com/drive/folders/1ruo9OhI5PIRXTf9QLUF5uiHWZQDYi6JG",
-  "asOf": "2026-12-24",
-  "summary": "The review rates Visa a hold: the best-quality network in the set, but at 30.1x FY2027E EPS the weighted 12-month value of $445 offers only about a 2% return against a 10% hurdle. EPS now leaves out only US interchange litigation, which class B holders fund, and counts other litigation as a recurring cost. The main risks are a routing mandate or adverse interchange ruling, and contract renewals pushing client incentives above 30% of gross revenue.",
+  "asOf": "2026-12-30",
+  "summary": "The research keeps Visa at Hold. The Dec 30 re-base replaces exit P/Es with a DCF at 10% and cash flow growing 8%, 10% or 12% a year for 10 years, the same build as Mastercard, which cuts the base to $312.06 from $461 and the weighted value to $311.27 against $446.90. It is still seen as the best-quality network in the set. The main risks are a routing mandate or adverse interchange ruling, and contract renewals pushing client incentives above 30% of gross revenue.",
   "value": {
-   "base": 461,
-   "bull": 555,
-   "bear": 322,
+   "base": 312.06,
+   "bull": 362.8,
+   "bear": 268.32,
    "currency": "USD",
    "unit": "per share",
-   "doc": "V - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 51090000000,
@@ -3170,6 +3182,11 @@
    "2026-10-27": "Q4 FY2026: net revenue $12.139B (+13%), non-GAAP EPS $3.48 (+17%); FY2027 low-double-digit revenue guide."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "V - V2 review and model fixes - 2026-12-24 (valuation update)",
     "url": "https://docs.google.com/document/d/1jkk9O-osfAvfRQpYK54t6kUcYsuDZBx0QJG3F99ida0/edit?usp=drivesdk",
@@ -3204,14 +3221,9 @@
     "title": "PAYMENTS_moat_share_stability.md",
     "url": "https://drive.google.com/file/d/1zdmuhelJDkT3jpRaN54djJDqJ_7r3B1K/view?usp=drivesdk",
     "date": "2026-11-19"
-   },
-   {
-    "title": "PAYMENTS_issuer_payments.md",
-    "url": "https://drive.google.com/file/d/1DXk-184sEuoT72v4b5SjXhe-jvtkO072/view?usp=drivesdk",
-    "date": "2026-11-19"
    }
   ],
-  "view": "Hold at $438.72: base value $461 ($322 downside, $555 upside), $445 weighted, a 2.2% expected return vs a 10% hurdle; accumulate below about $407.",
+  "view": "Hold at $446.90: a 10% DCF gives $312.06 base ($268.32 downside, $362.80 upside), $311.27 weighted, well below the price.",
   "thesis": [
    "FY2026 net revenue rose 14.8% to $45,903M with a 61.2% operating margin (65.1% excluding litigation).",
    "Value-added services revenue grew from $8.8B in FY2024 to $14.2B in FY2026.",
@@ -3234,40 +3246,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-22)",
-    "value": "$438.72"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$446.90"
    },
    {
-    "label": "P/E FY2027E (valuation EPS $14.56)",
+    "label": "Weighted value (odds 25/55/20)",
+    "value": "$311.27"
+   },
+   {
+    "label": "Buy level",
+    "value": "$311.27"
+   },
+   {
+    "label": "12-month return",
+    "value": "−23.4%"
+   },
+   {
+    "label": "10-year growth used (down/base/up)",
+    "value": "8% / 10% / 12%"
+   },
+   {
+    "label": "P/E FY2027E (valuation EPS $14.56), at $438.72",
     "value": "30.1x"
    },
    {
-    "label": "EV / (FCF - SBC) FY2027E",
+    "label": "EV / (FCF - SBC) FY2027E, at $438.72",
     "value": "31.1x"
    },
    {
-    "label": "FCF-ex-SBC yield FY2027E",
+    "label": "FCF-ex-SBC yield FY2027E, at $438.72",
     "value": "3.2%"
-   },
-   {
-    "label": "Probability-weighted value",
-    "value": "$445"
-   },
-   {
-    "label": "Base exit P/E",
-    "value": "27.0x"
-   },
-   {
-    "label": "Net debt / EBITDA",
-    "value": "0.3x"
-   },
-   {
-    "label": "Net debt / EBITDAR, lease-adjusted",
-    "value": "0.3x"
-   },
-   {
-    "label": "Accumulate below",
-    "value": "$407"
    }
   ],
   "kpis": {
@@ -3392,6 +3400,12 @@
     }
    ]
   },
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "Visa's fiscal year ends in September."
+   ]
+  },
   "transcripts": [
    {
     "title": "AXP - Q3 2026 full earnings call transcript.md",
@@ -3426,27 +3440,21 @@
     "items": [],
     "kpi": null
    }
-  ],
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "Visa's fiscal year ends in September."
-   ]
-  }
+  ]
  },
  "MA": {
   "name": "Mastercard",
   "folder": "https://drive.google.com/drive/folders/1ruo9OhI5PIRXTf9QLUF5uiHWZQDYi6JG",
-  "asOf": "2026-12-29",
-  "summary": "The research keeps Mastercard at Hold, with more conviction after a Dec 29 reverse DCF. At a 10% rate the price needs cash flow to grow about 15.2% a year for 10 years, while the model grows revenue about 11%, which would be worth $496 a share. The scenario values ($727 base, $506 downside, $852 upside) come from exit P/Es and are higher; which method to use is still an open decision. The main risks are US routing legislation, Capital One moving its credit book, and slower services growth.",
+  "asOf": "2026-12-30",
+  "summary": "The research keeps Mastercard at Hold. Scenario values now come from a DCF at 10% with cash flow growing 9%, 11% or 13% a year for 10 years, not exit P/Es, so the base falls to $496.10 from $727 and the weighted value to $494.81 against $683.20. The price needs about 15.2% a year of growth at that rate. The main risks are US routing legislation, Capital One moving its credit book, and slower services growth.",
   "value": {
-   "base": 727,
-   "bull": 852,
-   "bear": 506,
+   "base": 496.1,
+   "bull": 578,
+   "bear": 425.4,
    "currency": "USD",
    "unit": "per share",
-   "doc": "MA - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 41378000000,
@@ -3465,6 +3473,11 @@
    "2026-10-29": "Q3 2026: net revenue $9.807B (+14%), adjusted EPS $5.31 (+21%), VAS +19%, cross-border +11%."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "Run 6 open items - ALLY, BRK.B, MA - 2026-12-29",
     "url": "https://docs.google.com/document/d/1rM0X7R-D7wWChbcLfEpvvd7Rz5ltAW_1j39CoLcLrug/edit?usp=drivesdk",
@@ -3499,14 +3512,9 @@
     "title": "PAYMENTS_V_MA_models_reverse_dcf.md",
     "url": "https://drive.google.com/file/d/19Js0XYV_b0kBVzQ8-bUMO-K79-rssUnp/view?usp=drivesdk",
     "date": "2026-11-19"
-   },
-   {
-    "title": "PAYMENTS_moat_share_stability.md",
-    "url": "https://drive.google.com/file/d/1zdmuhelJDkT3jpRaN54djJDqJ_7r3B1K/view?usp=drivesdk",
-    "date": "2026-11-19"
    }
   ],
-  "view": "Hold at $683.20: base value $727 ($506 downside, $852 upside), but at a 10% rate the price needs about 15% a year growth for 10 years; the model has 11%.",
+  "view": "Hold at $683.20: a 10% DCF gives $496.10 base ($425.40 downside, $578 upside); the price needs about 15% a year growth for 10 years, the model has 11%.",
   "thesis": [
    "GAAP operating margin was 59.5% year to date, and free cash flow has averaged about 100% of net income over five years.",
    "Value-added services grew 20.2% in 9M 2026 to 41.2% of net revenue.",
@@ -3515,11 +3523,11 @@
    "The dividend rose 15% to $1.00 a quarter, with a new $16B buyback behind the current program."
   ],
   "risks": [
-   "US routing legislation or a Capital One credit-book move to its own network anchors the $506 downside case.",
+   "US routing legislation or a Capital One credit-book move to its own network is the main threat behind the downside case.",
    "Capital One's contractual debit payments end in 2027; US debit volume is up only 1.1% year to date.",
    "Prepaid customer incentives took $4,688M of cash in 9M 2026 vs $2,939M a year earlier.",
    "Cross-border volume growth slowed to 11% in Q3 2026 from 15% a year earlier.",
-   "The base 28x exit multiple fits a 10% rate only if growth stays near 15% a year for a decade."
+   "The price fits a 10% rate only if growth stays near 15% a year for a decade."
   ],
   "watch": [
    "Q4 results and the first FY2027 outlook, expected late January.",
@@ -3533,20 +3541,24 @@
     "value": "$683.20"
    },
    {
-    "label": "Weighted value, incl. dividends",
-    "value": "$696.75"
+    "label": "Weighted value (odds 25/55/20)",
+    "value": "$494.81"
    },
    {
     "label": "Buy level",
-    "value": "$637.52"
+    "value": "$494.81"
+   },
+   {
+    "label": "12-month return",
+    "value": "−20.3%"
+   },
+   {
+    "label": "10-year growth used (down/base/up)",
+    "value": "9% / 11% / 13%"
    },
    {
     "label": "10-year growth the price needs at 10%",
     "value": "about 15.2% a year"
-   },
-   {
-    "label": "DCF at 10% with 11% growth",
-    "value": "$496"
    },
    {
     "label": "P/E FY2026E / FY2027E, at $669.88",
@@ -3555,10 +3567,6 @@
    {
     "label": "EV / EBITDA LTM / FY2027E, at $669.88",
     "value": "26.6x / 23.0x"
-   },
-   {
-    "label": "EV / (FCF - SBC) FY2027E, at $669.88",
-    "value": "32.1x"
    }
   ],
   "catalysts": [
@@ -3715,16 +3723,16 @@
  "AXP": {
   "name": "American Express",
   "folder": "https://drive.google.com/drive/folders/1ruo9OhI5PIRXTf9QLUF5uiHWZQDYi6JG",
-  "asOf": "2026-12-24",
-  "summary": "The review rates American Express a buy with moderate conviction. At $300.29 the shares trade at 15.0x FY2027E EPS while ROTCE runs above 40%, the base value is $354 and the expected return of 17.5% clears the 10% hurdle. Known problems, including an OCC consent order, higher rewards costs and card rate-cap proposals, are seen as partly priced. The downside, with write-offs moving to 3% or more, is worth $244.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates American Express a Buy. The Dec 30 re-base replaces market P/Es with the multiples a 10% hurdle justifies (17.5x in the base case, from 15.5x), lifting the base value to $399.17 and the weighted value to $381.82 against $305.93. ROTCE and growth inputs behind those multiples are Claude's. Known problems, including an OCC consent order, higher rewards costs and card rate-cap proposals, are seen as partly priced. The downside, with write-offs moving to 3% or more, is worth $269.29.",
   "value": {
-   "base": 354,
-   "bull": 466,
-   "bear": 244,
+   "base": 399.17,
+   "bull": 474.75,
+   "bear": 269.29,
    "currency": "USD",
    "unit": "per share",
-   "doc": "AXP - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 85978000000,
@@ -3740,6 +3748,11 @@
    "2026-10-23": "Q3 2026: record revenue +9%, adjusted EPS +13% (excludes GBTG stake gain net of restructuring); full-year EPS guide raised."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "AXP - V2 review and model fixes - 2026-12-24 (valuation update)",
     "url": "https://docs.google.com/document/d/13qi5XRqEh4aAHtRmZ36jaEDSjR23n4wFxdVnEn6EO0o/edit?usp=drivesdk",
@@ -3774,14 +3787,9 @@
     "title": "PAYMENTS_industry_model.md",
     "url": "https://drive.google.com/file/d/14OxZIiHiwK1XG43zw6eJpy302afG8MwM/view?usp=drivesdk",
     "date": "2026-11-19"
-   },
-   {
-    "title": "AXP_library_summary.md",
-    "url": "https://drive.google.com/file/d/1TOwAtfIO2K-UJbdlblZ__u_DzB3J07MV/view?usp=drivesdk",
-    "date": "2026-11-19"
    }
   ],
-  "view": "Buy, moderate conviction: base value $354 ($244 downside, $466 upside), $349 weighted vs $300.29; a 17.5% expected return vs a 10% hurdle. Buy below $321.",
+  "view": "Buy at $305.93: base value $399.17 ($269.29 downside, $474.75 upside), $381.82 weighted; buy level $350.93 on the 10% hurdle.",
   "thesis": [
    "Company ROTCE was 41% in FY2025 and 46% year to date (43.5% excluding one-offs).",
    "The shares are down 19% since the end of 2025, to 15.0x FY2027E EPS of $20.00.",
@@ -3793,7 +3801,7 @@
    "An OCC consent order and civil money penalty came in Q3 2026; management says there is no asset cap.",
    "Proposals to cap card interest rates are named in the company's own risk factors.",
    "Rewards and benefit costs are heavier after the Platinum refresh, with more competition for premium customers.",
-   "Write-offs moving toward 3% or more would point to the $244 downside case.",
+   "Write-offs moving toward 3% or more would point to the downside case ($269.29).",
    "Resumed rate hikes are a small drag: an estimated $0.2B to $0.3B on 2027 net interest income."
   ],
   "watch": [
@@ -3804,44 +3812,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-22)",
-    "value": "$300.29"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$305.93"
    },
    {
-    "label": "P/E FY2027E",
-    "value": "15.0x"
-   },
-   {
-    "label": "P/E FY2026E adjusted",
-    "value": "17.0x"
-   },
-   {
-    "label": "Probability-weighted value",
-    "value": "$349"
-   },
-   {
-    "label": "Base P/E on FY2028E EPS",
-    "value": "15.5x"
-   },
-   {
-    "label": "Cap / (LTM adj. earnings - SBC)",
-    "value": "18.4x"
-   },
-   {
-    "label": "CET1 ratio (Sep 2026)",
-    "value": "10.9%"
-   },
-   {
-    "label": "Long-term debt rate (Dec 2025)",
-    "value": "4.72%"
+    "label": "Weighted value (odds 25/55/20)",
+    "value": "$381.82"
    },
    {
     "label": "Buy level",
-    "value": "$321"
+    "value": "$350.93"
    },
    {
-    "label": "Residual-income value (10% cost of equity)",
-    "value": "$307"
+    "label": "12-month return",
+    "value": "+26.2%"
+   },
+   {
+    "label": "Justified forward P/E at 10% (down/base/up)",
+    "value": "13.8x / 17.5x / 19.4x"
+   },
+   {
+    "label": "P/E FY2027E, at $300.29",
+    "value": "15.0x"
+   },
+   {
+    "label": "P/E FY2026E adjusted, at $300.29",
+    "value": "17.0x"
+   },
+   {
+    "label": "Cap / (LTM adj. earnings - SBC), at $300.29",
+    "value": "18.4x"
    }
   ],
   "catalysts": [
@@ -4219,6 +4219,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1dE05_rCs_tTAk3sGaQVp1TqzabDoN8Ka/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:10:03.981Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -4245,19 +4257,7 @@
    "notes": [
     "Venture lending yields are high but loans repay early; prepayment fees show up in total investment income in lumpy quarters."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1dE05_rCs_tTAk3sGaQVp1TqzabDoN8Ka/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:10:03.981Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "GBDC": {
   "name": "Golub Capital BDC, Inc.",
@@ -4527,6 +4527,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/11P6FZ8qA-1AW82HQAn5EljJAi7__0Q5U/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:09:44.101Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -4541,19 +4553,7 @@
    "notes": [
     "Golub's fiscal year ends in September."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/11P6FZ8qA-1AW82HQAn5EljJAi7__0Q5U/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:09:44.101Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "OBDC": {
   "name": "Blue Owl Capital Corporation",
@@ -4754,6 +4754,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1yQR_KXZ6zqG6rHQPoV3XV8rBFPVbcmEp/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:09:22.098Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -4768,19 +4780,7 @@
    "notes": [
     "Blue Owl Capital Corp. pays supplemental distributions on top of its base when earnings run ahead; the model carries the base only."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1yQR_KXZ6zqG6rHQPoV3XV8rBFPVbcmEp/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:09:22.098Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "BXSL": {
   "name": "Blackstone Secured Lending Fund",
@@ -5025,6 +5025,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1gIkpL7Ybn85A8cqC4hbnk8-HjSa8bjV3/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:09:02.018Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -5044,19 +5056,7 @@
    "notes": [
     "Almost all of the portfolio is first-lien senior secured, so realized losses have been small; the gains rate stays near zero."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1gIkpL7Ybn85A8cqC4hbnk8-HjSa8bjV3/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:09:02.018Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "ARCC": {
   "name": "Ares Capital Corporation",
@@ -5298,6 +5298,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1417gCfZ1m-k4aapZYD5VCtoyIm71Ipnk/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T19:08:43.331Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -5312,19 +5324,7 @@
    "notes": [
     "Management backs the $0.48 dividend with about $1.37 a share of taxable spillover."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1417gCfZ1m-k4aapZYD5VCtoyIm71Ipnk/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T19:08:43.331Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "TSLX": {
   "name": "Sixth Street Specialty Lending, Inc.",
@@ -5525,6 +5525,18 @@
     }
    ]
   },
+  "transcripts": [
+   {
+    "title": "transcripts-digest.md",
+    "url": "https://docs.google.com/document/d/1bvmpYSDbfeyYbn0wPm7QH0tiEJAd6cHL/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": null,
+    "fy": null,
+    "modified": "2026-11-20T14:03:20.403Z",
+    "items": [],
+    "kpi": null
+   }
+  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -5548,19 +5560,7 @@
    "notes": [
     "Sixth Street pays supplementals tied to earnings above the base; the model carries the base only."
    ]
-  },
-  "transcripts": [
-   {
-    "title": "transcripts-digest.md",
-    "url": "https://docs.google.com/document/d/1bvmpYSDbfeyYbn0wPm7QH0tiEJAd6cHL/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": null,
-    "fy": null,
-    "modified": "2026-11-20T14:03:20.403Z",
-    "items": [],
-    "kpi": null
-   }
-  ]
+  }
  },
  "GFL": {
   "name": "GFL Environmental Inc.",
@@ -5748,15 +5748,6 @@
     }
    ]
   },
-  "model": {
-   "asOf": "2026-12-01",
-   "notes": [
-    "GFL files annual IFRS statements only (40-F), so the model runs on full years; the quarters split each year evenly by days.",
-    "Operating profit is revenue less cost of sales and SG&A, as GFL presents it; finance costs, FX and disposal gains stay below that line.",
-    "FY2025 net income is mostly the gain on selling Environmental Services, so the dividend and payout use continuing earnings.",
-    "Growth is organic only: your notes show acquisitions drive much of GFL's growth, and the model adds no deals."
-   ]
-  },
   "transcripts": [
    {
     "title": "GFL - Q3 2026 full earnings call transcript.md",
@@ -5768,21 +5759,30 @@
     "items": [],
     "kpi": null
    }
-  ]
+  ],
+  "model": {
+   "asOf": "2026-12-01",
+   "notes": [
+    "GFL files annual IFRS statements only (40-F), so the model runs on full years; the quarters split each year evenly by days.",
+    "Operating profit is revenue less cost of sales and SG&A, as GFL presents it; finance costs, FX and disposal gains stay below that line.",
+    "FY2025 net income is mostly the gain on selling Environmental Services, so the dividend and payout use continuing earnings.",
+    "Growth is organic only: your notes show acquisitions drive much of GFL's growth, and the model adds no deals."
+   ]
+  }
  },
  "RYN": {
   "name": "Rayonier",
   "folder": "https://drive.google.com/drive/folders/1vjICh1fIaOy3dv87KC9ZmukVFmJKxhQY",
-  "asOf": "2026-12-24",
-  "summary": "The review keeps Rayonier at buy but cuts conviction to low. The stock trades at 0.63x a $29.38 base NAV and implies about $1,510 an acre, below recent land deals, and the weighted value is $20.13. Cash flows alone do not support the price: a DCF at the 10% hurdle gives $11.03. The main risk is the dividend, which recurring cash covers only 0.76x in FY27E without extra land sales; the downside case cuts it 27% to $0.76.",
+  "asOf": "2026-12-30",
+  "summary": "The scoreboard now has Rayonier at Hold. The Dec 30 re-base replaces the NAV multiple with the 10% DCF, so the base is $11.03 and the weighted value $11.01 against $19.14. The NAV view, based on private timberland prices, gave a weighted $20.13 and stays as a cross-check. The main risk is the dividend, which recurring cash covers only 0.76x in FY27E without extra land sales; the downside case cuts it 27% to $0.76.",
   "value": {
-   "base": 21.15,
-   "bull": 27.45,
-   "bear": 13.56,
+   "base": 11.03,
+   "bull": 12.27,
+   "bear": 10.13,
    "currency": "USD",
    "unit": "per share",
-   "doc": "RYN - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "ebitda": 439000000,
@@ -5800,6 +5800,11 @@
    "2026-01-30": "All-stock merger with PotlatchDeltic closed; combined company kept the Rayonier name and RYN ticker."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "RYN - V2 review and model fixes - 2026-12-24 (valuation update)",
     "url": "https://docs.google.com/document/d/1AexdH3KdImBODzLii-DPRUjTHj5SrnRQ91YiYZwEPlw/edit?usp=drivesdk",
@@ -5834,14 +5839,9 @@
     "title": "RYN - Q3 supplemental information.pdf",
     "url": "https://drive.google.com/file/d/1ZwltQ9eRYXBQ52IyWXT3uTpEZkdpVqt8/view?usp=drivesdk",
     "date": "2026-11-20"
-   },
-   {
-    "title": "RYN - Q3 earnings release.pdf",
-    "url": "https://drive.google.com/file/d/1ejJMzUmLdBgdX878gdn3bxGBhm5joQGz/view?usp=drivesdk",
-    "date": "2026-11-20"
    }
   ],
-  "view": "Buy, low conviction: 12-month base value $21.15 ($13.56 downside, $27.45 upside) vs $18.56; a 13.6% expected return vs a 10% hurdle. Buy level $19.17.",
+  "view": "Hold at $19.14 (was Buy): a 10% DCF gives $11.03 ($10.13 downside, $12.27 upside); the price rests on private timberland values, not cash flow.",
   "thesis": [
    "The price implies about $1,510 an acre, against $4,028 for Washington land sold and $2,561 for Texas and Alabama land bought in August 2026.",
    "The shares trade at 0.63x a base NAV of $29.38, down from 0.67x in the December 7 note.",
@@ -5864,44 +5864,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-22)",
-    "value": "$18.56"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$19.14"
    },
    {
-    "label": "Price / base NAV ($29.38)",
-    "value": "0.63x"
-   },
-   {
-    "label": "EV / EBITDA FY2026E / FY2027E",
-    "value": "14.3x / 16.0x"
-   },
-   {
-    "label": "EV / EBITDAR FY2027E, lease-adjusted",
-    "value": "15.9x"
-   },
-   {
-    "label": "P/CAD FY2027E",
-    "value": "19.7x"
-   },
-   {
-    "label": "Probability-weighted value",
-    "value": "$20.13"
-   },
-   {
-    "label": "DCF base (10% rate, 2.5% growth)",
-    "value": "$11.03"
-   },
-   {
-    "label": "Net debt / EBITDA LTM",
-    "value": "3.6x"
-   },
-   {
-    "label": "Dividend yield",
-    "value": "5.6%"
+    "label": "Weighted value (odds 30/50/20)",
+    "value": "$11.01"
    },
    {
     "label": "Buy level",
-    "value": "$19.17"
+    "value": "$11.01"
+   },
+   {
+    "label": "12-month return",
+    "value": "−36.7%"
+   },
+   {
+    "label": "Weighted value on the NAV view (Dec 24)",
+    "value": "$20.13"
+   },
+   {
+    "label": "EV / EBITDA FY2026E / FY2027E, at $18.56",
+    "value": "14.3x / 16.0x"
+   },
+   {
+    "label": "EV / EBITDAR FY2027E, lease-adjusted, at $18.56",
+    "value": "15.9x"
+   },
+   {
+    "label": "P/CAD FY2027E, at $18.56",
+    "value": "19.7x"
    }
   ],
   "catalysts": [
@@ -5997,18 +5989,6 @@
     }
    ]
   },
-  "transcripts": [
-   {
-    "title": "RYN - Q3 2026 full earnings call transcript.md",
-    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
-    "date": "2026-11-20",
-    "q": 3,
-    "fy": 2026,
-    "modified": "2026-11-20T04:00:30.877Z",
-    "items": [],
-    "kpi": null
-   }
-  ],
   "model": {
    "asOf": "2026-12-01",
    "drivers": {
@@ -6024,7 +6004,19 @@
     "Rayonier is a timber REIT, so FFO (net income plus depletion and depreciation) is the earnings figure that matters; the page shows it next to EPS.",
     "Land sales are lumpy and sit inside revenue."
    ]
-  }
+  },
+  "transcripts": [
+   {
+    "title": "RYN - Q3 2026 full earnings call transcript.md",
+    "url": "https://docs.google.com/document/d/1wUlIOQp8YPtsIuwMuwIkWMKmpu2Nhbao/edit?usp=drivesdk&rtpof=true&sd=true",
+    "date": "2026-11-20",
+    "q": 3,
+    "fy": 2026,
+    "modified": "2026-11-20T04:00:30.877Z",
+    "items": [],
+    "kpi": null
+   }
+  ]
  },
  "MLM": {
   "name": "Martin Marietta Materials",
@@ -7347,16 +7339,16 @@
  "CLPT": {
   "name": "ClearPoint Neuro, Inc.",
   "folder": "https://drive.google.com/drive/folders/1kIiJvrS1gADlpWuNiBRe-Xevghw9m2mD",
-  "asOf": "2026-12-16",
-  "summary": "The documents see ClearPoint as a real razor-and-blade franchise in MRI-guided brain delivery for gene and cell therapies, but not yet worth buying. Value is put at about $7.12 (economic DCF) to $7.81 (probability-weighted), against $6.90, after the earlier review's $6.50 central value. The main risks are continued cash burn funded by equity and secured debt, and dependence on partners' FDA outcomes, above all AMT-130 on May 1, 2027.",
+  "asOf": "2026-12-30",
+  "summary": "The Dec 30 scoreboard has ClearPoint as a borderline Buy: weighted value $7.20 against $6.38, with 40% odds on an AMT-130 rejection to match the uniQure work. The Dec 16 review said Hold because it used a 15-20% hurdle. The documents see a real razor-and-blade franchise in MRI-guided brain delivery for gene and cell therapies. The main risks are cash burn funded by equity and secured debt, and dependence on partners' FDA outcomes, above all AMT-130 on May 1, 2027.",
   "value": {
    "base": 7.25,
    "bull": 14,
    "bear": 3.5,
    "currency": "USD",
    "unit": "per share",
-   "doc": "CLPT - Initiation & V2 upgrade - 2026-12-16",
-   "date": "2026-12-16"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 60000000,
@@ -7379,6 +7371,11 @@
   },
   "docs": [
    {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
+   {
     "title": "CLPT - Initiation & V2 upgrade - 2026-12-16",
     "url": "https://docs.google.com/document/d/1QGxOD_OCrVuMCVktKJkeKeKip7Z2cKv-YacX-xaJv6k/edit?usp=drivesdk",
     "date": "2026-12-16"
@@ -7389,7 +7386,7 @@
     "date": "2026-11-26"
    }
   ],
-  "view": "Hold / pass at $6.90: economic DCF $7.12 and probability-weighted $7.81, with no margin of safety given cash burn, dilution and a binary FDA date.",
+  "view": "Buy, borderline, at $6.38 (the Dec 16 review said Hold): weighted value $7.20, buy level $6.54; holds only while AMT-130 rejection odds stay under about 41%.",
   "thesis": [
    "Its cannula and navigation suite are written into IND and BLA protocols for 60+ CNS gene and cell therapy partners, so switching is costly.",
    "Razor-and-blade model with a 61.4% gross margin on disposables and services.",
@@ -7412,36 +7409,36 @@
   ],
   "valuation": [
    {
-    "label": "Share price (2026-12-16)",
-    "value": "$6.90"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$6.38"
    },
    {
-    "label": "Market cap (32.05M shares)",
+    "label": "Weighted value (odds 40/39/21)",
+    "value": "$7.20"
+   },
+   {
+    "label": "Buy level",
+    "value": "$6.54"
+   },
+   {
+    "label": "12-month return",
+    "value": "+12.8%"
+   },
+   {
+    "label": "Market cap (32.05M shares), at $6.90",
     "value": "$221M"
    },
    {
-    "label": "EV (ex-leases)",
+    "label": "EV (ex-leases), at $6.90",
     "value": "$228M"
    },
    {
-    "label": "Lease-adjusted EV",
+    "label": "Lease-adjusted EV, at $6.90",
     "value": "$250M"
    },
    {
-    "label": "EV / gross profit FY26E",
+    "label": "EV / gross profit FY26E, at $6.90",
     "value": "7.8x"
-   },
-   {
-    "label": "EV / gross profit FY27E",
-    "value": "6.0x"
-   },
-   {
-    "label": "Price / book TTM",
-    "value": "8.1x"
-   },
-   {
-    "label": "Economic DCF (SBC expensed)",
-    "value": "$7.12"
    }
   ],
   "catalysts": [
@@ -7540,13 +7537,6 @@
     }
    ]
   },
-  "newDocs": [
-   {
-    "title": "CLPT - Initiation & V2 upgrade - 2026-12-16",
-    "url": "https://docs.google.com/document/d/1QGxOD_OCrVuMCVktKJkeKeKip7Z2cKv-YacX-xaJv6k/edit?usp=drivesdk",
-    "date": "2026-12-17"
-   }
-  ],
   "model": {
    "asOf": "2026-12-01",
    "targets": [
@@ -7561,21 +7551,28 @@
    "notes": [
     "ClearPoint reports restricted cash that doesn't fully reconcile in some years; the page shows that gap separately."
    ]
-  }
+  },
+  "newDocs": [
+   {
+    "title": "CLPT - Initiation & V2 upgrade - 2026-12-16",
+    "url": "https://docs.google.com/document/d/1QGxOD_OCrVuMCVktKJkeKeKip7Z2cKv-YacX-xaJv6k/edit?usp=drivesdk",
+    "date": "2026-12-17"
+   }
+  ]
  },
  "BRK.B": {
   "name": "Berkshire Hathaway (Class B)",
   "folder": "https://drive.google.com/drive/folders/17_zBWS6B96WSyoxqRWy6ZPxtJjbw5xSV",
-  "asOf": "2026-12-29",
-  "summary": "The research keeps Berkshire at Hold. The Dec 24 base sum of the parts is $479 per B share ($427 downside, $527 upside) against $590.92. A Dec 29 check values BNSF at the multiple a 10% hurdle would justify, 14.8x rather than 19x; that lowers the base to $467.10, the weighted value to $466.50 and the buy level to $449.54. Which multiple to use is still an open decision. The main risks are the premium valuation, GEICO and wildfire claims.",
+  "asOf": "2026-12-30",
+  "summary": "The research keeps Berkshire at Hold. The sum of the parts now values BNSF at the multiple a 10% hurdle justifies, 14.8x in the base case rather than 19x; that gives $467.10 a B share, $466.50 weighted, against $590.92. The method question left open on Dec 29 is settled: hurdle multiples are used. The main risks are the premium valuation, GEICO and wildfire claims.",
   "value": {
-   "base": 479,
-   "bull": 527,
-   "bear": 427,
+   "base": 467.1,
+   "bull": 511.4,
+   "bear": 420.4,
    "currency": "USD",
    "unit": "per share",
-   "doc": "BRK.B - V2 review and model fixes - 2026-12-24 (valuation update)",
-   "date": "2026-12-24"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "fcf": 40452000000
@@ -7592,6 +7589,11 @@
    "2026-08-08": "Q2-26 release: buybacks resumed under Abel (about $4.5B), the first meaningful repurchases since 2024."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "Run 6 open items - ALLY, BRK.B, MA - 2026-12-29",
     "url": "https://docs.google.com/document/d/1rM0X7R-D7wWChbcLfEpvvd7Rz5ltAW_1j39CoLcLrug/edit?usp=drivesdk",
@@ -7626,14 +7628,9 @@
     "title": "BRK.B-Analyst-Workbook-2026-12-02.xlsx",
     "url": "https://drive.google.com/file/d/14dte_K-Uwmvh32c_wefmfyoW9SeNP1ug/view?usp=drivesdk",
     "date": "2026-12-02"
-   },
-   {
-    "title": "library_summary.md",
-    "url": "https://drive.google.com/file/d/10lX_Kpq92eowW7ESkf2IDIQEwwu-btIc/view?usp=drivesdk",
-    "date": "2026-12-02"
    }
   ],
-  "view": "Hold at $590.92: base sum of the parts $479 ($427 downside, $527 upside); tying BNSF to a 10% hurdle cuts the base to $467.10 and the buy level to $449.54.",
+  "view": "Hold at $590.92: base sum of the parts $467.10 ($420.40 downside, $511.40 upside) with BNSF at a 10%-hurdle multiple; buy level $449.54.",
   "thesis": [
    "$352B of cash and T-bills sits against only $38.6B of Berkshire-backed debt costing 2.4%.",
    "LTM operating earnings were $47.2B; the base model has $48.0B in FY26E.",
@@ -7660,16 +7657,16 @@
     "value": "$590.92"
    },
    {
-    "label": "Weighted value, market multiples (Dec 24)",
-    "value": "$478"
-   },
-   {
-    "label": "Weighted value, BNSF at a 10% hurdle",
+    "label": "Weighted value (odds 25/50/25)",
     "value": "$466.50"
    },
    {
-    "label": "Buy level (Dec 24; BNSF at a 10% hurdle)",
-    "value": "$461; $449.54"
+    "label": "Buy level",
+    "value": "$449.54"
+   },
+   {
+    "label": "12-month return",
+    "value": "−16.3%"
    },
    {
     "label": "BNSF justified P/E at 10% (base)",
@@ -7848,16 +7845,16 @@
  "TPB": {
   "name": "Turning Point Brands, Inc.",
   "folder": "https://drive.google.com/drive/folders/1i62xo3cs28c4_mi5MV8pKqLuTRNy_qB5",
-  "asOf": "2026-12-16",
-  "summary": "The documents see a cash-generating tobacco franchise betting on US nicotine pouches, but after a 23% rise since Dec 2 the stock already prices much of that bet. SOTP gives base $51, bear $26 and bull $97 (probability-weighted $56.31), so the call is Hold with a $38-$40 buy zone. The main risk is regulatory: pouches remain on shelves only under FDA enforcement discretion.",
+  "asOf": "2026-12-30",
+  "summary": "The Dec 30 scoreboard moves Turning Point Brands from Hold to Buy, close to the 12% line. All three cases now use the review's own 10% DCF rather than a market-multiple sum of the parts, giving a weighted $56.52 against $52.43. The documents see a cash-generating tobacco franchise betting on US nicotine pouches, with a very wide range of outcomes: $16.10 to $108.20. The main risk is regulatory: pouches remain on shelves only under FDA enforcement discretion.",
   "value": {
-   "base": 51,
-   "bull": 97,
-   "bear": 26,
+   "base": 50.89,
+   "bull": 108.2,
+   "bear": 16.1,
    "currency": "USD",
    "unit": "per share",
-   "doc": "TPB - Sweep & V2 upgrade - 2026-12-16",
-   "date": "2026-12-16"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "tam": "US pouches rose from 15.4% of oral tobacco volume in 2021 to about 59.8% in 9M 2026, an estimated $6.4B retail market in 2025, with FRE + ALP at about 4.7% share (Nielsen, per the company).",
   "cashConv": "DIO rose from 198.3 to 222.3 days (CCC 181.1 to 194.5 days) in 9M 2026 on an inventory build; FCF / net income averaged 114.4% and FCF / Adjusted EBITDA 52.8% over FY23-25, but fell to 7.5% and 3.9% in 9M 2026.",
@@ -7867,6 +7864,11 @@
    "2026-12-16": "CEO letter sets 2029 targets ($800M sales, $200M Adj. EBITDA), $20M SG&A cut, De Plano as COO; stock up 12.3%."
   },
   "docs": [
+   {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
    {
     "title": "TPB - Sweep & V2 upgrade - 2026-12-16",
     "url": "https://docs.google.com/document/d/12GTOroLxuBztTMYNgui2-SgRTwrjBdsljyH-EQCyYlk/edit?usp=drivesdk",
@@ -7893,7 +7895,7 @@
     "date": "2026-12-02"
    }
   ],
-  "view": "Hold / speculative watchlist at $56.71: probability-weighted SOTP $56.31 implies no return; buy zone $38-$40.",
+  "view": "Buy at $52.43 (was Hold): weighted DCF value $56.52 at a 10% rate (downside $16.10, base $50.89, upside $108.20).",
   "thesis": [
    "Modern Oral pouches (FRE, ALP) grew 102.9% in Q3 2026 to $74M, now 49.2% of net sales.",
    "Management's Dec 16 plan targets $800M sales and $200M Adjusted EBITDA by 2029 plus $20M of SG&A savings.",
@@ -7916,36 +7918,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (Dec 16, 2026)",
-    "value": "$56.71"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$52.43"
    },
    {
-    "label": "Market cap",
+    "label": "Weighted value (odds 25/50/25)",
+    "value": "$56.52"
+   },
+   {
+    "label": "Buy level",
+    "value": "$56.52"
+   },
+   {
+    "label": "12-month return",
+    "value": "+18.6%"
+   },
+   {
+    "label": "Market cap, at $56.71",
     "value": "$1,128M"
    },
    {
-    "label": "Headline EV (ex-NCI)",
+    "label": "Headline EV (ex-NCI), at $56.71",
     "value": "$1,176M"
    },
    {
-    "label": "EV / FY26E Adj. EBITDA (ex-NCI)",
+    "label": "EV / FY26E Adj. EBITDA (ex-NCI), at $56.71",
     "value": "15.7x"
    },
    {
-    "label": "EV / FY27E Adj. EBITDA (ex-NCI, base)",
+    "label": "EV / FY27E Adj. EBITDA (ex-NCI, base), at $56.71",
     "value": "11.1x"
-   },
-   {
-    "label": "EV / LTM (FCF - SBC)",
-    "value": "77.7x"
-   },
-   {
-    "label": "Lease-adjusted EV / FY26E Adj. EBITDAR",
-    "value": "15.2x"
-   },
-   {
-    "label": "Base DCF",
-    "value": "$50.89"
    }
   ],
   "catalysts": [
@@ -8514,16 +8516,16 @@
  "RIG": {
   "name": "Transocean Ltd.",
   "folder": "https://drive.google.com/drive/folders/1BYBdbOji_No5ElVf0dX6iM6md-JToOMd",
-  "asOf": "2026-12-16",
-  "summary": "The documents rate Transocean a Hold after the all-stock Valaris acquisition, with a probability-weighted value of $4.85 (bear $2.31, base $5.15, bull $7.19) against $4.38. The reverse DCF says the price already credits about $2,180M of mid-cycle EBITDA and full synergy capture before any combined guidance exists. The rigs are valued far below replacement cost, but a 2029 to 2031 maturity wall, an oil-price-driven dayrate slide and a history of issuing shares are the main risks.",
+  "asOf": "2026-12-30",
+  "summary": "The research rates Transocean a Hold after the all-stock Valaris acquisition. The scoreboard rebuilt the base DCF and it ties; the weighted value is $4.85 (bear $2.31, base $5.15, bull $7.19) against $4.78. It notes a $220M finance lease and about $105M of pensions left out of net debt. The rigs are valued far below replacement cost, but a 2029 to 2031 maturity wall, an oil-price-driven dayrate slide and a history of issuing shares are the main risks.",
   "value": {
    "base": 5.15,
    "bull": 7.19,
    "bear": 2.31,
    "currency": "USD",
    "unit": "per share",
-   "doc": "RIG - Initiation research - 2026-12-16",
-   "date": "2026-12-16"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "ebitda": 2050000000,
@@ -8540,12 +8542,17 @@
   },
   "docs": [
    {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
+   {
     "title": "RIG - Initiation research - 2026-12-16",
     "url": "https://docs.google.com/document/d/1EV3sxjPh4oKBKkg2w5J8Td-gTzSDqZgOz596KXJtPb8/edit?usp=drivesdk",
     "date": "2026-12-16"
    }
   ],
-  "view": "Hold: probability-weighted value of $4.85 against $4.38, with a buy below $3.50 or on strong February 2027 combined guidance.",
+  "view": "Hold at $4.78: weighted DCF value $4.85 (downside $2.31, base $5.15, upside $7.19), an 11.6% return, just short of the 12% a Buy needs.",
   "thesis": [
    "The Valaris deal (closed Dec 1, 2026) gives 68 rigs incl. 33 UDW drillships and $12.7B of firm backlog, about 24% of active floaters.",
    "Implied value is about $307M per UDW drillship, 62% to 69% below a roughly $1.0B newbuild cost.",
@@ -8568,11 +8575,23 @@
   ],
   "valuation": [
    {
-    "label": "Price (Dec 16, 2026, secondary)",
-    "value": "$4.38"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$4.78"
    },
    {
-    "label": "Pro forma market cap",
+    "label": "Weighted value (odds 25/55/20)",
+    "value": "$4.85"
+   },
+   {
+    "label": "Buy level",
+    "value": "$4.85"
+   },
+   {
+    "label": "12-month return",
+    "value": "+11.6%"
+   },
+   {
+    "label": "Pro forma market cap, at $4.38",
     "value": "$9,526M"
    },
    {
@@ -8580,24 +8599,12 @@
     "value": "$4,956M"
    },
    {
-    "label": "Pro forma EV",
+    "label": "Pro forma EV, at $4.38",
     "value": "$14,482M"
    },
    {
-    "label": "EV / EBITDA FY26E",
+    "label": "EV / EBITDA FY26E, at $4.38",
     "value": "7.9x"
-   },
-   {
-    "label": "EV / EBITDA FY27E",
-    "value": "7.1x"
-   },
-   {
-    "label": "P / FCF FY27E",
-    "value": "8.3x"
-   },
-   {
-    "label": "EV / backlog",
-    "value": "1.1x"
    }
   ],
   "catalysts": [
@@ -11138,16 +11145,16 @@
  "RDDT": {
   "name": "Reddit, Inc.",
   "folder": "https://drive.google.com/drive/folders/13_cvV48VFGpe-DONS2F-_8bmWFbsxfSs",
-  "asOf": "2026-12-07",
-  "summary": "The documents argue the market treats falling Google-referred traffic as the end of growth, when it mainly removes low-value logged-out reach while ad pricing and ad-tech keep compounding. Base value is ~$158 against $96.78, with a ~$47 bear case if the traffic loss spreads to logged-in users and licensing is lost. SBC is treated as a real cost, and data-licensing renewals in 2027 are a binary.",
+  "asOf": "2026-12-30",
+  "summary": "The scoreboard has Reddit at Buy: its 10% DCF was rebuilt and matches the review, and odds of 30/50/20 (the review's 25/50/25 gives $157) put the weighted value at $146.05 against $107.25. The documents argue the market treats falling Google-referred traffic as the end of growth, when it mainly removes low-value logged-out reach while ad pricing keeps compounding. The main risks are the traffic loss spreading to logged-in users and data-licensing renewals in 2027.",
   "value": {
-   "base": 158,
-   "bull": 266,
-   "bear": 47,
+   "base": 157.99,
+   "bull": 265.42,
+   "bear": 46.57,
    "currency": "USD",
    "unit": "per share",
-   "doc": "RDDT - Initiation research - 2026-12-07",
-   "date": "2026-12-07"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 4121000000,
@@ -11167,12 +11174,17 @@
   },
   "docs": [
    {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
+   {
     "title": "RDDT - Initiation research - 2026-12-07",
     "url": "https://docs.google.com/document/d/1XgwAoPEYegprgwYmUx9ovA-fXKmDMSmvfH9W-Ub-pNo/edit?usp=drivesdk",
     "date": "2026-12-07"
    }
   ],
-  "view": "Moderately positive, high uncertainty: base value ~$158 vs $96.78 (bear ~$47, bull ~$266); the price implies only ~4% revenue CAGR for 10 years.",
+  "view": "Buy at $107.25: weighted DCF value $146.05 at 10% (downside $46.57, base $157.99, upside $265.42), with odds tilted down for traffic risk.",
   "thesis": [
    "Revenue grew 53% in Q3 2026; Q4 guided +38% to +42% with ~49% adjusted EBITDA margin.",
    "Logged-in DAUq grew 7% to 53.5M, and US revenue per logged-in DAUq rose ~48% to ~$30.7.",
@@ -11195,36 +11207,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-07)",
-    "value": "$96.78"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$107.25"
    },
    {
-    "label": "Market cap",
+    "label": "Weighted value (odds 30/50/20)",
+    "value": "$146.05"
+   },
+   {
+    "label": "Buy level",
+    "value": "$146.05"
+   },
+   {
+    "label": "12-month return",
+    "value": "+49.8%"
+   },
+   {
+    "label": "Market cap, at $96.78",
     "value": "$19,567M"
    },
    {
-    "label": "EV (ex leases)",
+    "label": "EV (ex leases), at $96.78",
     "value": "$16,533M"
    },
    {
-    "label": "EV / adj. EBITDA CY2026E",
+    "label": "EV / adj. EBITDA CY2026E, at $96.78",
     "value": "11.0x"
    },
    {
-    "label": "EV / GAAP EBITDA CY2026E (SBC as a cost)",
+    "label": "EV / GAAP EBITDA CY2026E (SBC a cost), at $96.78",
     "value": "15.8x"
-   },
-   {
-    "label": "P/E CY2026E (normalized 21% tax)",
-    "value": "21.9x"
-   },
-   {
-    "label": "Market cap / (FCF - SBC) CY2026E",
-    "value": "22.1x"
-   },
-   {
-    "label": "Net cash (9/30/26)",
-    "value": "$3,033M"
    }
   ],
   "catalysts": [
@@ -12751,16 +12763,16 @@
  "PBT": {
   "name": "PBT Land & Minerals, Inc. (formerly Permian Basin Royalty Trust)",
   "folder": "https://drive.google.com/drive/folders/1-oUHq4cw1LKn0mVvKOmTrQHLaBozTIlz",
-  "asOf": "2026-12-17",
-  "summary": "The documents initiate the newly converted PBT at Hold/Watch: the switch to a cost-free royalty plus a surface business is positive, but at $26.69 the stock already trades at a rich 13.5x FY27E EBITDA. The weighted 12-month target is $28.02 (base $28.50, bull $42.25, bear $17.75), and the preferred entry is $22.00 or below. The main risks are NGP's control and share overhang, oil prices, and corporate tax with no dividend yet.",
+  "asOf": "2026-12-30",
+  "summary": "The research keeps PBT at Hold. The Dec 30 re-base cuts the base EV/EBITDA multiple to the 8.5x a 10% hurdle justifies, from 13.5x, so the base falls to $18.36 from $28.50 and the weighted value to $17.61 against $29.01. The switch to a cost-free royalty plus a surface business is still seen as positive. The main risks are NGP's control and share overhang, oil prices, and corporate tax with no dividend yet.",
   "value": {
-   "base": 28.5,
-   "bull": 42.25,
-   "bear": 17.75,
+   "base": 18.36,
+   "bull": 28.31,
+   "bear": 9.21,
    "currency": "USD",
    "unit": "per share",
-   "doc": "PBT - Initiation & V2 upgrade - 2026-12-17",
-   "date": "2026-12-17"
+   "doc": "Coverage scoreboard - 2026-12-30",
+   "date": "2026-12-30"
   },
   "ntm": {
    "revenue": 194000000,
@@ -12777,23 +12789,28 @@
   },
   "docs": [
    {
+    "title": "Coverage scoreboard - 2026-12-30",
+    "url": "https://docs.google.com/spreadsheets/d/1oTiLfWpWIGSXOQjMYRH_h3-FhPPpC3EShMlroXJ6aig/edit?usp=drivesdk",
+    "date": "2026-12-30"
+   },
+   {
     "title": "PBT - Initiation & V2 upgrade - 2026-12-17",
     "url": "https://docs.google.com/document/d/19ysYKbwPXmYwSHAsjcfpxnNnGrZ57MfjIoxj1OvBS5A/edit?usp=drivesdk",
     "date": "2026-12-17"
    }
   ],
-  "view": "Hold/watch at $26.69: 12-month weighted target $28.02 (+5.0%); buy below $22.00, around the March 2027 lock-up expiry.",
+  "view": "Hold at $29.01: weighted 12-month value $17.61 (downside $9.21, base $18.36, upside $28.31) on hurdle multiples; buy level $16.00.",
   "thesis": [
    "The Dec 1, 2026 conversion turned the cost-bearing 75% Waddell Ranch NPI into a cost-free ~15% royalty.",
    "The combined company holds ~111k net royalty acres and ~68k surface acres in the Central Basin Platform.",
    "Field-level EBITDA margins near 85%-90%, with base FY27E EBITDA of $166M and FCF of $138M.",
    "Possible Russell index inclusion in June 2027 and a first dividend or buyback policy with the FY2026 10-K.",
-   "Surface, water and power monetization could support a higher, TPL-like multiple in the bull case ($42.25)."
+   "Surface, water and power monetization could support a higher, TPL-like multiple in the bull case."
   ],
   "risks": [
    "NGP owns 40.7%, controls the Waddell operator and holds a $5M/yr management agreement that is hard to end.",
    "A 32M-share NGP overhang once the 90-day lock-up expires around March 1, 2027.",
-   "Oil at $60/bbl would cut EBITDA and the multiple together, giving a $17.75 bear case (-33.5%).",
+   "Oil at $60/bbl would cut EBITDA and the multiple together, which is the bear case.",
    "Already priced at 13.5x FY27E EBITDA, about double pure mineral peer Viper Energy.",
    "C-Corp tax leakage and no declared dividend, versus the tax-free monthly payouts of the old trust."
   ],
@@ -12805,36 +12822,36 @@
   ],
   "valuation": [
    {
-    "label": "Price (2026-12-17)",
-    "value": "$26.69"
+    "label": "Price (Dec 29, 2026)",
+    "value": "$29.01"
    },
    {
-    "label": "Economic equity value (82.87M shares)",
+    "label": "Weighted value (odds 30/50/20)",
+    "value": "$17.61"
+   },
+   {
+    "label": "Buy level",
+    "value": "$16.00"
+   },
+   {
+    "label": "12-month return",
+    "value": "−39.3%"
+   },
+   {
+    "label": "Justified EV / EBITDA at 10% (down/base/up)",
+    "value": "5.4x / 8.5x / 10.8x"
+   },
+   {
+    "label": "Economic equity value (82.87M shares), at $26.69",
     "value": "$2,212M"
    },
    {
-    "label": "Enterprise value",
+    "label": "Enterprise value, at $26.69",
     "value": "$2,240M"
    },
    {
-    "label": "EV / EBITDA FY26E pro forma",
+    "label": "EV / EBITDA FY26E pro forma, at $26.69",
     "value": "14.2x"
-   },
-   {
-    "label": "EV / EBITDA FY27E",
-    "value": "13.5x"
-   },
-   {
-    "label": "FCF yield FY27E",
-    "value": "6.3%"
-   },
-   {
-    "label": "Net debt at close",
-    "value": "$28M"
-   },
-   {
-    "label": "Net debt / EBITDA FY26E pro forma",
-    "value": "0.2x"
    }
   ],
   "catalysts": [
